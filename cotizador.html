@@ -295,7 +295,7 @@
 
     <!-- Logo KASTON embebido directamente en base64 -->
     <script>
-        const KASTON_LOGO = "logo-kaston.svg";
+        const KASTON_LOGO = "logo-kaston.webp";
     </script>
 
     <!-- El Código de la App envuelto para compilación en caliente -->
@@ -2874,9 +2874,9 @@
         function WelcomeModal({ language, onAccept }) {
             const t = T[language] || T['es'];
             return (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(6px)' }}>
-                    <div className="relative w-full max-w-lg bg-surface rounded-2xl overflow-hidden animate-fade-in" style={{ border: '1px solid rgba(193,138,104,0.2)', borderTop: '3px solid #C18A68' }}>
-                        <div className="p-8 md:p-10 flex flex-col gap-6">
+                <div className="fixed inset-0 z-[100] flex justify-center overflow-y-auto p-4" style={{ background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(6px)' }}>
+                    <div className="relative w-full max-w-lg m-auto bg-surface rounded-2xl overflow-hidden animate-fade-in" style={{ border: '1px solid rgba(193,138,104,0.2)', borderTop: '3px solid #C18A68' }}>
+                        <div className="p-5 sm:p-8 md:p-10 flex flex-col gap-4 sm:gap-6">
                             <div className="flex flex-col gap-2">
                                 <span className="k-kicker">{t.welcomeTag}</span>
                                 <h2 className="text-2xl font-semibold text-white">{t.welcomeTitle}</h2>
@@ -3188,7 +3188,7 @@
                         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between w-full gap-3">
                             <div className="flex items-center gap-3 flex-shrink-0">
                                 {typeof KASTON_LOGO !== 'undefined' ? (
-                                    <img src={KASTON_LOGO} alt="KASTON" width="231" height="130" style={{ height: 'clamp(55px, 10vw, 130px)', width: 'auto', objectFit: 'contain', imageRendering: 'crisp-edges', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))', flexShrink: 0 }} />
+                                    <img src={KASTON_LOGO} alt="KASTON" width="231" height="130" style={{ height: 'clamp(55px, 10vw, 130px)', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))', flexShrink: 0 }} />
                                 ) : (
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded bg-bronze text-[#0D0D0D] flex items-center justify-center font-bold">K</div>
@@ -3489,7 +3489,7 @@
                         {/* Logo */}
                         <div className="flex justify-center">
                             {typeof KASTON_LOGO !== 'undefined'
-                                ? <img src={KASTON_LOGO} alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', imageRendering: 'crisp-edges', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))' }} />
+                                ? <img src={KASTON_LOGO} alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))' }} />
                                 : <div className="flex items-center gap-2"><div className="w-8 h-8 rounded bg-bronze text-graphite flex items-center justify-center font-bold text-lg">K</div><span className="text-xl font-bold tracking-wider text-white">KASTON</span></div>
                             }
                         </div>

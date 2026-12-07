@@ -225,6 +225,11 @@ p {
     opacity: 0.46;
 }
 
+/* sin el botón de reproducir que pone el iPhone encima cuando está en ahorro de batería */
+.hero-bg video::-webkit-media-controls-start-playback-button {
+    display: none;
+}
+
 .hero-bg::after {
     content: '';
     position: absolute;
@@ -927,6 +932,85 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
 
     .nav-links a.nav-cta {
         padding: 14px 24px;
+    }
+
+    /* En pantalla angosta el velo tapaba casi todo el video de portada */
+    .hero-bg video.active {
+        opacity: 0.66;
+    }
+
+    .hero-bg::after {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.74) 27%, rgba(0, 0, 0, 0.42) 44%, rgba(0, 0, 0, 0.42) 72%, #000000 100%);
+    }
+
+    /* Tabla comparativa: columna de KASTON con su logo arriba, y los demás techos al lado de a dos */
+    .comp-scroll {
+        overflow: visible;
+    }
+
+    .comp-table {
+        min-width: 0;
+        font-size: 0.88rem;
+    }
+
+    .comp-table,
+    .comp-table thead,
+    .comp-table tbody,
+    .comp-table td {
+        display: block;
+    }
+
+    .comp-table tr {
+        display: grid;
+        grid-template-columns: minmax(116px, 1.1fr) 1fr 1fr;
+    }
+
+    .comp-table th {
+        display: none;
+    }
+
+    .comp-table th.kcol {
+        display: block;
+        padding: 18px 8px;
+    }
+
+    .comp-table td,
+    .comp-table td:first-child {
+        position: static;
+        padding: 12px 2px 12px 10px;
+        border-bottom: 0;
+        text-align: left;
+        line-height: 1.35;
+    }
+
+    .comp-table td:first-child {
+        grid-column: 1 / -1;
+        padding: 9px 14px;
+        background: var(--surface);
+        font-family: var(--font-heading);
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .comp-table td.kcol {
+        grid-row: 2 / span 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 8px;
+        font-family: var(--font-heading);
+        font-size: clamp(1.05rem, 5vw, 1.3rem);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .comp-table td:not(:first-child):not(.kcol)::before {
+        content: attr(data-techo);
+        display: block;
+        margin-bottom: 4px;
+        font-size: clamp(0.66rem, 3.1vw, 0.75rem);
+        color: #8f8f8f;
     }
 }
 

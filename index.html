@@ -15,6 +15,7 @@
     <meta name="twitter:title" content="KASTON | Cubiertas de Polímero Recuperado">
     <meta name="twitter:description" content="La primera cubierta de polímero recuperado diseñada para durar 500 años.">
     <meta name="twitter:image" content="real-roof-2.jpg">
+    <link rel="preload" as="image" href="portada.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -717,7 +718,7 @@
            ============================================= */
         .comp-table {
             width: 100%;
-            min-width: 640px;
+            min-width: 860px;
             border-collapse: separate;
             border-spacing: 0;
             margin-top: 32px;
@@ -828,6 +829,28 @@
 
         .comp-scroll {
             overflow-x: auto;
+        }
+
+        .comp-sub {
+            text-align: center;
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 36px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .comp-src {
+            color: var(--muted);
+            margin: 20px 0 0;
+            font-size: 0.75rem;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+
+        .comp-src strong {
+            color: var(--white);
+            font-weight: 600;
         }
 
         /* =============================================
@@ -2645,7 +2668,7 @@
      ================================================ -->
     <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="#hero" class="nav-logo"><img src="logo-kaston.svg" alt="KASTON" class="nav-logo-img"></a>
+            <a href="#hero" class="nav-logo"><img src="logo-kaston.webp" alt="KASTON" class="nav-logo-img"></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#solucion" data-i18n="nav.solucion">Nuestras tejas</a></li>
                 <li><a href="#instalacion" data-i18n="nav.instalacion">¿Cómo se instala?</a></li>
@@ -2671,16 +2694,14 @@
      ================================================ -->
     <section class="hero" id="hero">
         <div class="hero-bg">
-            <video id="drone-vid1" autoplay muted playsinline class="active">
-                <source src="drone1.mp4" type="video/mp4">
-            </video>
-            <video id="drone-vid2" muted playsinline>
-                <source src="drone2.mp4" type="video/mp4">
+            <video class="active" autoplay muted loop playsinline poster="portada.jpg">
+                <source src="portada-celular.mp4" type="video/mp4" media="(max-width: 600px)">
+                <source src="portada.mp4" type="video/mp4">
             </video>
         </div>
         <div class="container">
             <div class="fade-in" style="margin-bottom:28px;">
-                <img src="isotipo.svg" alt="KASTON" style="height:160px; width:auto;">
+                <img src="isotipo.webp" alt="KASTON" style="height:160px; width:auto;">
             </div>
             <div class="hero-subtitle fade-in fade-in-d1" data-i18n="hero.subtitle">INNOVACIÓN PARA SIEMPRE</div>
             <h1 class="fade-in fade-in-d2">KASTON</h1>
@@ -3015,9 +3036,9 @@
             <p class="ficha-humano fade-in" data-i18n-html="sp.human"><strong>Qué significa para ti:</strong> no se quiebran con el granizo, soportan que se paren encima de ellas, no se vuelan con vientos de hasta 225 km/h, no se oxidan, no absorben agua y pesan tan poco que tu estructura sale más barata.</p>
 
             <div class="gallery fade-in" style="margin-top:80px;">
-                <video class="gallery-img" src="gallery-video-1.mp4" autoplay loop muted playsinline></video>
-                <video class="gallery-img" src="gallery-video-2.mp4" autoplay loop muted playsinline></video>
-                <video class="gallery-img" src="gallery-video-3.mp4" autoplay loop muted playsinline></video>
+                <video class="gallery-img" src="galeria-1.mp4" poster="galeria-1.jpg" preload="none" loop muted playsinline></video>
+                <video class="gallery-img" src="galeria-2.mp4" poster="galeria-2.jpg" preload="none" loop muted playsinline></video>
+                <video class="gallery-img" src="galeria-3.mp4" poster="galeria-3.jpg" preload="none" loop muted playsinline></video>
             </div>
         </div>
     </section>
@@ -3145,8 +3166,9 @@
     <section id="comparativa">
         <div class="container">
             <div class="section-label fade-in" style="text-align:center;" data-i18n="comp.label">¿Por qué KASTON?</div>
-            <h2 class="fade-in" style="text-align:center;" data-i18n-html="comp.title2">KASTON frente al <span class="gold">barro y el zinc</span></h2>
+            <h2 class="fade-in" style="text-align:center;" data-i18n-html="comp.title2">KASTON frente al <span class="gold">barro, el zinc, la pizarra y el fibrocemento</span></h2>
             <div class="section-divider fade-in" style="margin:24px auto;"></div>
+            <p class="comp-sub fade-in" data-i18n="comp.sub">Datos técnicos de cada material, con sus fuentes al final del cuadro.</p>
 
             <div class="comp-scroll fade-in fade-in-d1">
                 <table class="comp-table">
@@ -3156,73 +3178,55 @@
                             <th class="kcol"><img class="comp-wordmark" src="kaston-wordmark.png" alt="KASTON" width="96" height="26"></th>
                             <th data-i18n="comp.th.clay">Teja de Barro</th>
                             <th>Zinc</th>
+                            <th data-i18n="comp.th.slate">Pizarra</th>
+                            <th data-i18n="comp.th.cement">Fibrocemento</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td data-i18n="comp.lifespan">Vida útil</td>
                             <td class="kcol" data-i18n="comp.lifespan.k">500 años</td>
-                            <td data-i18n="comp.lifespan.clay">20–40 años</td>
-                            <td data-i18n="comp.lifespan.zinc">15–30 años</td>
+                            <td data-i18n="comp.lifespan.clay">50+ años</td>
+                            <td data-i18n="comp.lifespan.zinc">20+ años (pintado)</td>
+                            <td data-i18n="comp.lifespan.slate">75+ años</td>
+                            <td data-i18n="comp.lifespan.cement">≈ 25 años</td>
                         </tr>
                         <tr>
                             <td data-i18n="comp.weight">Peso</td>
                             <td class="kcol" data-i18n="comp.weight.k">12,6 kg/m²</td>
                             <td data-i18n="comp.weight.clay">≈ 44,5 kg/m²</td>
-                            <td data-i18n="comp.weight.zinc">≈ 4 kg/m²</td>
+                            <td data-i18n="comp.weight.zinc">≈ 2 kg/m²</td>
+                            <td data-i18n="comp.weight.slate">20–40 kg/m²</td>
+                            <td data-i18n="comp.weight.cement">≈ 13 kg/m²</td>
                         </tr>
                         <tr>
-                            <td data-i18n="comp.hail">Resistencia a granizo</td>
-                            <td class="kcol"><span class="ok" data-i18n-html="comp.hail.k">Total</span></td>
-                            <td><span class="no" data-i18n-html="comp.hail.clay">Frágil</span></td>
-                            <td data-i18n="comp.hail.zinc">Se abolla</td>
+                            <td data-i18n="comp.moisture">Absorción de agua</td>
+                            <td class="kcol" data-i18n="comp.moisture.k">0%</td>
+                            <td data-i18n="comp.moisture.clay">Hasta 10%</td>
+                            <td data-i18n="comp.moisture.zinc">0% (se oxida)</td>
+                            <td data-i18n="comp.moisture.slate">Hasta 0,25%</td>
+                            <td data-i18n="comp.moisture.cement">Hasta 35%</td>
                         </tr>
                         <tr>
-                            <td data-i18n="comp.moisture">Absorción de humedad</td>
-                            <td class="kcol"><span class="ok" data-i18n-html="comp.moisture.k">Cero</span></td>
-                            <td><span class="no" data-i18n-html="comp.moisture.clay">Alta</span></td>
-                            <td data-i18n="comp.moisture.zinc">Cero (se oxida)</td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="comp.breakage">Rotura en transporte</td>
-                            <td class="kcol"><span class="ok">0%</span></td>
-                            <td><span class="no" data-i18n="comp.breakage.clay">Frecuente</span></td>
-                            <td>0%</td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="comp.thermal">Aislamiento térmico</td>
-                            <td class="kcol"><span class="ok" data-i18n-html="comp.thermal.k">Alto</span></td>
-                            <td data-i18n="comp.thermal.clay">Medio</td>
-                            <td><span class="no" data-i18n-html="comp.thermal.zinc">Mínimo</span></td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="comp.acoustic">Aislamiento acústico</td>
-                            <td class="kcol"><span class="ok" data-i18n-html="comp.acoustic.k">Alto</span></td>
-                            <td data-i18n="comp.acoustic.clay">Medio</td>
-                            <td><span class="no" data-i18n-html="comp.acoustic.zinc">Ruidoso</span></td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="comp.maintenance">Mantenimiento</td>
-                            <td class="kcol"><span class="ok" data-i18n="comp.maintenance.k">Cero</span></td>
-                            <td data-i18n="comp.maintenance.clay">Reemplazo parcial</td>
-                            <td data-i18n="comp.maintenance.zinc">Pintura / anticorrosivo</td>
-                        </tr>
-                        <tr>
-                            <td data-i18n="comp.sustain">Sostenibilidad</td>
-                            <td class="kcol"><span class="ok" data-i18n-html="comp.sustain.k">Recuperado</span>
-                            </td>
-                            <td data-i18n="comp.sustain.clay">Alto consumo energía</td>
-                            <td data-i18n="comp.sustain.zinc">Minería</td>
+                            <td data-i18n="comp.sustain">Material</td>
+                            <td class="kcol" data-i18n="comp.sustain.k">Polímero recuperado</td>
+                            <td data-i18n="comp.sustain.clay">Arcilla cocida a +900 °C</td>
+                            <td data-i18n="comp.sustain.zinc">Acero con capa de zinc</td>
+                            <td data-i18n="comp.sustain.slate">Roca de cantera (se descarta el 75–90%)</td>
+                            <td data-i18n="comp.sustain.cement">Cemento con fibras</td>
                         </tr>
                         <tr>
                             <td data-i18n="comp.assembly">Sistema de ensamble</td>
-                            <td class="kcol"><span class="ok">K-LOCK</span></td>
+                            <td class="kcol">K-LOCK</td>
                             <td data-i18n="comp.assembly.clay">Traslapo simple</td>
                             <td data-i18n="comp.assembly.zinc">Tornillos</td>
+                            <td data-i18n="comp.assembly.slate">Ganchos o clavos</td>
+                            <td data-i18n="comp.assembly.cement">Tornillos o ganchos</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            <p class="comp-src fade-in" data-i18n-html="comp.src"><strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e Instituto Latinoamericano del Zinc (zinc pintado). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento) y ASTM C406 (pizarra). Desecho de pizarra: estudios de canteras. KASTON: ficha técnica KASTON.</p>
         </div>
     </section>
 
@@ -3232,7 +3236,7 @@
     <section class="cta-section" id="cta">
         <div class="container">
             <div class="fade-in" style="margin-bottom:24px;">
-                <img src="isotipo.svg" alt="KASTON" style="height:120px; width:auto;">
+                <img src="isotipo.webp" alt="KASTON" style="height:120px; width:auto;">
             </div>
             <h2 class="fade-in" data-i18n-html="cta.title">¿Listo para Blindar <span class="gold">tu Hogar?</span></h2>
             <p class="tagline fade-in fade-in-d1" data-i18n="cta.tagline">COTIZA TU PROYECTO HOY Y OLVÍDATE DE CAMBIAR
@@ -3294,29 +3298,29 @@
     </footer>
 
     <!-- ================================================
-     DRONE VIDEO LOOP
+     VIDEOS DE PORTADA Y GALERÍA
      ================================================ -->
     <script>
         (function () {
-            var v1 = document.getElementById('drone-vid1');
-            var v2 = document.getElementById('drone-vid2');
-            if (!v1 || !v2) return;
-
-            function switchTo(show, hide) {
-                hide.classList.remove('active');
-                show.currentTime = 0;
-                show.play().catch(function () {});
-                show.classList.add('active');
+            // El iPhone en ahorro de batería no arranca videos solo: la portada arranca con el primer toque
+            var portada = document.querySelector('.hero-bg video');
+            function arrancar() {
+                portada.play().then(function () {
+                    document.removeEventListener('click', arrancar);
+                    document.removeEventListener('touchend', arrancar);
+                }).catch(function () {});
             }
+            document.addEventListener('click', arrancar);
+            document.addEventListener('touchend', arrancar);
 
-            v1.addEventListener('ended', function () { switchTo(v2, v1); });
-            v2.addEventListener('ended', function () { switchTo(v1, v2); });
-
-            // Fallback: si autoplay es bloqueado, intentar al primer click
-            document.addEventListener('click', function onFirstClick() {
-                if (v1.paused) v1.play().catch(function () {});
-                document.removeEventListener('click', onFirstClick);
-            }, { once: true });
+            // La galería se baja y corre solo cuando está por verse
+            var galeria = new IntersectionObserver(function (vistos) {
+                vistos.forEach(function (v) {
+                    if (v.isIntersecting) v.target.play().catch(function () {});
+                    else v.target.pause();
+                });
+            }, { rootMargin: '200px' });
+            document.querySelectorAll('.gallery video').forEach(function (v) { galeria.observe(v); });
         })();
     </script>
 
@@ -3458,11 +3462,12 @@
                     'sp.wind': 'Resistencia al viento',
                     'sp.wind.v': 'Hasta 225 km/h',
                     'sp.human': '<strong>Qué significa para ti:</strong> no se quiebran con el granizo, soportan que se paren encima de ellas, no se vuelan con vientos de hasta 225 km/h, no se oxidan, no absorben agua y pesan tan poco que tu estructura sale más barata.',
-                    'comp.title2': 'KASTON frente al <span class="gold">barro y el zinc</span>',
+                    'comp.title2': 'KASTON frente al <span class="gold">barro, el zinc, la pizarra y el fibrocemento</span>',
                     'comp.weight.k': '12,6 kg/m²',
                     'comp.weight.clay': '≈ 44,5 kg/m²',
-                    'comp.weight.zinc': '≈ 4 kg/m²',
-                    'comp.breakage.clay': 'Frecuente',
+                    'comp.weight.zinc': '≈ 2 kg/m²',
+                    'comp.weight.slate': '20–40 kg/m²',
+                    'comp.weight.cement': '≈ 13 kg/m²',
                     'inst.label': 'Instalación',
                     'inst.title': 'Así se arma <span class="gold">tu techo</span>',
                     'inst.aria': 'Animación: la instalación de la teja Cola de Castor capa por capa y la casa terminada bajo lluvia, granizo y viento.',
@@ -3522,42 +3527,37 @@
                     'quote.step4.title': 'Recibe tu cotización',
                     'quote.step4.desc': 'Descarga el PDF y, si quieres, agenda tu visita técnica por WhatsApp o correo. Crea una cuenta solo si deseas guardar tu proyecto.',
                     'comp.label': '¿Por qué KASTON?',
+                    'comp.sub': 'Datos técnicos de cada material, con sus fuentes al final del cuadro.',
+                    'comp.src': '<strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e Instituto Latinoamericano del Zinc (zinc pintado). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento) y ASTM C406 (pizarra). Desecho de pizarra: estudios de canteras. KASTON: ficha técnica KASTON.',
                     'comp.title': 'Análisis <span class="gold">Competitivo</span>',
                     'comp.th.criteria': 'Criterio',
                     'comp.th.clay': 'Teja de Barro',
+                    'comp.th.slate': 'Pizarra',
+                    'comp.th.cement': 'Fibrocemento',
                     'comp.lifespan': 'Vida útil',
                     'comp.lifespan.k': '500 años',
-                    'comp.lifespan.clay': '20–40 años',
-                    'comp.lifespan.zinc': '15–30 años',
+                    'comp.lifespan.clay': '50+ años',
+                    'comp.lifespan.zinc': '20+ años (pintado)',
+                    'comp.lifespan.slate': '75+ años',
+                    'comp.lifespan.cement': '≈ 25 años',
                     'comp.weight': 'Peso',
-                    'comp.hail': 'Resistencia a granizo',
-                    'comp.hail.k': 'Total',
-                    'comp.hail.clay': 'Frágil',
-                    'comp.hail.zinc': 'Se abolla',
-                    'comp.moisture': 'Absorción de humedad',
-                    'comp.moisture.k': 'Cero',
-                    'comp.moisture.clay': 'Alta',
-                    'comp.moisture.zinc': 'Cero (se oxida)',
-                    'comp.breakage': 'Rotura en transporte',
-                    'comp.thermal': 'Aislamiento térmico',
-                    'comp.thermal.k': 'Alto',
-                    'comp.thermal.clay': 'Medio',
-                    'comp.thermal.zinc': 'Mínimo',
-                    'comp.acoustic': 'Aislamiento acústico',
-                    'comp.acoustic.k': 'Alto',
-                    'comp.acoustic.clay': 'Medio',
-                    'comp.acoustic.zinc': 'Ruidoso',
-                    'comp.maintenance': 'Mantenimiento',
-                    'comp.maintenance.k': 'Cero',
-                    'comp.maintenance.clay': 'Reemplazo parcial',
-                    'comp.maintenance.zinc': 'Pintura / anticorrosivo',
-                    'comp.sustain': 'Sostenibilidad',
-                    'comp.sustain.k': 'Recuperado',
-                    'comp.sustain.clay': 'Alto consumo energía',
-                    'comp.sustain.zinc': 'Minería',
+                    'comp.moisture': 'Absorción de agua',
+                    'comp.moisture.k': '0%',
+                    'comp.moisture.clay': 'Hasta 10%',
+                    'comp.moisture.zinc': '0% (se oxida)',
+                    'comp.moisture.slate': 'Hasta 0,25%',
+                    'comp.moisture.cement': 'Hasta 35%',
+                    'comp.sustain': 'Material',
+                    'comp.sustain.k': 'Polímero recuperado',
+                    'comp.sustain.clay': 'Arcilla cocida a +900 °C',
+                    'comp.sustain.zinc': 'Acero con capa de zinc',
+                    'comp.sustain.slate': 'Roca de cantera (se descarta el 75–90%)',
+                    'comp.sustain.cement': 'Cemento con fibras',
                     'comp.assembly': 'Sistema de ensamble',
                     'comp.assembly.clay': 'Traslapo simple',
                     'comp.assembly.zinc': 'Tornillos',
+                    'comp.assembly.slate': 'Ganchos o clavos',
+                    'comp.assembly.cement': 'Tornillos o ganchos',
                     'cta.title': '¿Listo para Blindar <span class="gold">tu Hogar?</span>',
                     'cta.tagline': 'COTIZA TU PROYECTO HOY Y OLVÍDATE DE CAMBIAR EL TECHO POR 500 AÑOS',
                     'cta.btn': 'INICIAR COTIZACIÓN TÉCNICA',
@@ -3680,11 +3680,12 @@
                     'sp.wind': 'Wind resistance',
                     'sp.wind.v': 'Up to 225 km/h',
                     'sp.human': '<strong>What this means for you:</strong> the tiles don\'t crack under hail, they hold your weight when you stand on them, they don\'t blow off in winds up to 225 km/h, they don\'t rust, they don\'t absorb water, and they\'re so light your structure costs less.',
-                    'comp.title2': 'KASTON vs. <span class="gold">clay and zinc</span>',
+                    'comp.title2': 'KASTON vs. <span class="gold">clay, zinc, slate and fiber cement</span>',
                     'comp.weight.k': '12.6 kg/m²',
                     'comp.weight.clay': '≈ 44.5 kg/m²',
-                    'comp.weight.zinc': '≈ 4 kg/m²',
-                    'comp.breakage.clay': 'Common',
+                    'comp.weight.zinc': '≈ 2 kg/m²',
+                    'comp.weight.slate': '20–40 kg/m²',
+                    'comp.weight.cement': '≈ 13 kg/m²',
                     'inst.label': 'Installation',
                     'inst.title': 'How your roof <span class="gold">comes together</span>',
                     'inst.aria': 'Animation: the Cola de Castor tile installed layer by layer, and the finished house under rain, hail and wind.',
@@ -3744,42 +3745,37 @@
                     'quote.step4.title': 'Get your quote',
                     'quote.step4.desc': 'Download the PDF and, if you want, book your technical visit by WhatsApp or email. Create an account only if you want to save your project.',
                     'comp.label': 'Why KASTON?',
+                    'comp.sub': 'Technical data for each material, with sources below the table.',
+                    'comp.src': '<strong>Sources.</strong> Lifespan: NAHB 2007 study of home component life expectancy (clay and fiber cement), ASTM C406 standard for first-grade roofing slate, grade S1 (slate) and the Latin American Zinc Institute (painted zinc). Weight: technical data sheets from manufacturers. Water absorption: NTC 2086 (clay), NTC 4694 (fiber cement) and ASTM C406 (slate) standards. Slate waste: quarry studies. KASTON: KASTON technical data sheet.',
                     'comp.title': 'Competitive <span class="gold">Analysis</span>',
                     'comp.th.criteria': 'Criteria',
                     'comp.th.clay': 'Clay Tile',
+                    'comp.th.slate': 'Slate',
+                    'comp.th.cement': 'Fiber cement',
                     'comp.lifespan': 'Lifespan',
                     'comp.lifespan.k': '500 years',
-                    'comp.lifespan.clay': '20–40 years',
-                    'comp.lifespan.zinc': '15–30 years',
+                    'comp.lifespan.clay': '50+ years',
+                    'comp.lifespan.zinc': '20+ years (painted)',
+                    'comp.lifespan.slate': '75+ years',
+                    'comp.lifespan.cement': '≈ 25 years',
                     'comp.weight': 'Weight',
-                    'comp.hail': 'Hail resistance',
-                    'comp.hail.k': 'Total',
-                    'comp.hail.clay': 'Fragile',
-                    'comp.hail.zinc': 'Dents',
-                    'comp.moisture': 'Moisture absorption',
-                    'comp.moisture.k': 'Zero',
-                    'comp.moisture.clay': 'High',
-                    'comp.moisture.zinc': 'Zero (rusts)',
-                    'comp.breakage': 'Transport breakage',
-                    'comp.thermal': 'Thermal insulation',
-                    'comp.thermal.k': 'High',
-                    'comp.thermal.clay': 'Medium',
-                    'comp.thermal.zinc': 'Minimal',
-                    'comp.acoustic': 'Acoustic insulation',
-                    'comp.acoustic.k': 'High',
-                    'comp.acoustic.clay': 'Medium',
-                    'comp.acoustic.zinc': 'Noisy',
-                    'comp.maintenance': 'Maintenance',
-                    'comp.maintenance.k': 'Zero',
-                    'comp.maintenance.clay': 'Partial replacement',
-                    'comp.maintenance.zinc': 'Paint / anti-corrosion',
-                    'comp.sustain': 'Sustainability',
-                    'comp.sustain.k': 'Recovered',
-                    'comp.sustain.clay': 'High energy use',
-                    'comp.sustain.zinc': 'Mining',
+                    'comp.moisture': 'Water absorption',
+                    'comp.moisture.k': '0%',
+                    'comp.moisture.clay': 'Up to 10%',
+                    'comp.moisture.zinc': '0% (rusts)',
+                    'comp.moisture.slate': 'Up to 0.25%',
+                    'comp.moisture.cement': 'Up to 35%',
+                    'comp.sustain': 'Material',
+                    'comp.sustain.k': 'Recovered polymer',
+                    'comp.sustain.clay': 'Clay fired at 900 °C+',
+                    'comp.sustain.zinc': 'Zinc-coated steel',
+                    'comp.sustain.slate': 'Quarried rock (75–90% discarded)',
+                    'comp.sustain.cement': 'Cement with fibers',
                     'comp.assembly': 'Assembly system',
                     'comp.assembly.clay': 'Simple overlap',
                     'comp.assembly.zinc': 'Screws',
+                    'comp.assembly.slate': 'Hooks or nails',
+                    'comp.assembly.cement': 'Screws or hooks',
                     'cta.title': 'Ready to Armor <span class="gold">Your Home?</span>',
                     'cta.tagline': 'QUOTE YOUR PROJECT TODAY AND FORGET ABOUT REPLACING YOUR ROOF FOR 500 YEARS',
                     'cta.btn': 'Get a Quote',
@@ -3800,6 +3796,16 @@
             };
 
             var currentLang = localStorage.getItem('kastonLang') || 'es';
+
+            // En celular la tabla comparativa va sin encabezado: cada dato lleva el nombre de su techo
+            function nombrarTechos() {
+                var techos = Array.from(document.querySelectorAll('.comp-table th'), function (th) {
+                    return th.textContent.trim() || 'KASTON';
+                });
+                document.querySelectorAll('.comp-table tbody tr').forEach(function (tr) {
+                    Array.from(tr.cells).forEach(function (td, i) { td.dataset.techo = techos[i]; });
+                });
+            }
 
             function setLang(lang) {
                 if (!lang || lang === currentLang && document.documentElement.lang === lang) return;
@@ -3833,6 +3839,7 @@
                 document.title = lang === 'es'
                     ? 'KASTON | Cubiertas de Polímero Recuperado | 500 Años de Durabilidad'
                     : 'KASTON | Recovered Polymer Roofing | 500 Years of Durability';
+                nombrarTechos();
             }
 
             // --- Language toggle click ---
@@ -3843,6 +3850,7 @@
 
             // Initialize correct language from localStorage on load
             setLang(currentLang);
+            nombrarTechos();
 
             // --- Navbar scroll effect ---
             var navbar = document.getElementById('navbar');
