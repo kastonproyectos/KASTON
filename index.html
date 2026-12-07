@@ -1284,22 +1284,6 @@
             margin-top: 18px;
         }
 
-        .capas-num {
-            font-family: var(--font-heading);
-            font-weight: 600;
-            color: var(--gold);
-            font-size: clamp(3.6rem, 12vw, 8.5rem);
-            line-height: 1;
-            letter-spacing: 0.01em;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .capas-num small {
-            font-size: 0.42em;
-            letter-spacing: 0.04em;
-            margin-left: 0.12em;
-        }
-
         /* --- Capa 1: cielo --- */
         .capas-sky {
             background: linear-gradient(180deg, #000000 0%, #04070b 55%, #0a0f16 100%);
@@ -1334,10 +1318,6 @@
         /* --- Capa 2: tejas K-LOCK --- */
         .capas-roofpanel {
             background: linear-gradient(180deg, #0a0f16 0%, #05080c 45%, #000000 100%);
-        }
-
-        .capas-copy--num {
-            top: max(13%, calc(var(--nav-height) + 12px));
         }
 
         .capas-roof {
@@ -1378,6 +1358,20 @@
             height: 7%;
             background: linear-gradient(180deg, #1d1e20, #0b0b0c);
             border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Sin granizo el cielo queda vacío: panel al 65 % y las tejas del mismo tamaño */
+        .capas:not(.capas--live) .capas-roofpanel {
+            height: clamp(364px, 60vh, 585px);
+        }
+
+        .capas:not(.capas--live) .capas-roof {
+            height: 71%;
+            bottom: 11%;
+        }
+
+        .capas:not(.capas--live) .capas-eave {
+            height: 11%;
         }
 
         /* --- Capa 3: interior --- */
@@ -1520,17 +1514,6 @@
             height: 33.3334%;
         }
 
-        .capas--live .capas-copy--num {
-            opacity: 0;
-            transform: translate3d(0, 24px, 0);
-            transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-        }
-
-        .capas--live .capas-copy--num.is-on {
-            opacity: 1;
-            transform: none;
-        }
-
         .capas--live .capas-hail {
             display: block;
             position: absolute;
@@ -1559,6 +1542,10 @@
 
             .capas-roof {
                 height: 42%;
+            }
+
+            .capas:not(.capas--live) .capas-roof {
+                height: 65%;
             }
         }
 
@@ -2792,10 +2779,6 @@
                         </div>
                     </div>
                     <div class="capas-panel capas-roofpanel">
-                        <div class="capas-copy capas-copy--num" data-capas="num">
-                            <p class="capas-num"><span class="capas-sr">225 km/h</span><span aria-hidden="true"><span class="capas-num-v">225</span><small>km/h</small></span></p>
-                            <p class="capas-p" data-i18n="capas.numb">Vientos que soporta el sistema K-LOCK sin que se vuele una teja. Cada pieza encaja con la siguiente.</p>
-                        </div>
                         <div class="capas-roof" aria-hidden="true">
                             <div class="capas-plane"></div>
                         </div>
@@ -3386,7 +3369,6 @@
                     'hero.claim': 'No se quiebran con el granizo. No se oxidan. No absorben agua.',
                     'capas.t1': 'El clima<br>no lo eliges.',
                     'capas.t1b': 'Va a granizar, va a hacer viento y va a llover. Eso no depende de ti.',
-                    'capas.numb': 'Vientos que soporta el sistema K-LOCK sin que se vuele una teja. Cada pieza encaja con la siguiente.',
                     'capas.t3': 'Tu techo, sí.',
                     'capas.t3b': 'Uno que no se quiebra, no gotea y no se vuela, y que protege a tu familia por generaciones.',
                     'feat.label': 'Características',
@@ -3604,7 +3586,6 @@
                     'hero.claim': 'They don\'t crack in hail. They don\'t rust. They don\'t absorb water.',
                     'capas.t1': 'You don\'t choose<br>the weather.',
                     'capas.t1b': 'It will hail, it will get windy and it will rain. That\'s not up to you.',
-                    'capas.numb': 'Winds the K-LOCK system withstands without a single tile blowing off. Each piece locks into the next.',
                     'capas.t3': 'Your roof, you do.',
                     'capas.t3b': 'One that doesn\'t crack, leak or blow away, and protects your family for generations.',
                     'feat.label': 'Features',
@@ -4036,8 +4017,6 @@
             var plane = sec.querySelector('.capas-plane');
             var canvas = sec.querySelector('.capas-hail');
             var t1 = sec.querySelector('[data-capas="t1"]');
-            var num = sec.querySelector('[data-capas="num"]');
-            var numV = sec.querySelector('.capas-num-v');
             var t3 = sec.querySelector('[data-capas="t3"]');
             var glow = sec.querySelector('.capas-glow');
             var lamp = sec.querySelector('.capas-lamp');
@@ -4105,8 +4084,7 @@
 
             // p va de 0 (entra la sección) a 1 (sale). Guion:
             // 0–.16 cielo · .16–.32 baja al techo · .30–.62 se ensamblan las tejas
-            // (al terminar, el 225 cuenta solo, por tiempo) · .76–.90 baja al interior
-            // · .82–.94 se enciende la casa
+            // · .76–.90 baja al interior · .82–.94 se enciende la casa
             function apply(p) {
                 var cam = p < 0.16 ? 0 : p < 0.32 ? smooth((p - 0.16) / 0.16) :
                     p < 0.76 ? 1 : 1 + smooth((p - 0.76) / 0.14);
@@ -4118,9 +4096,6 @@
                 t1.style.transform = 'translate3d(0,' + (-40 * a) + 'px,0)';
 
                 var q = clamp((p - 0.30) / 0.32);
-                if (q >= 0.9 && !numOn) playNum();
-                else if (p < 0.2 && numOn) resetNum();
-
                 var n = tiles.length, dur = 0.16, step = (1 - dur) / (n - 1);
                 for (var i = 0; i < n; i++) {
                     var t = clamp((q - i * step) / dur);
@@ -4139,30 +4114,6 @@
                 a = smooth((p - 0.88) / 0.07);
                 t3.style.opacity = a;
                 t3.style.transform = 'translate3d(0,' + (30 * (1 - a)) + 'px,0)';
-            }
-
-            // --- 225 km/h: aparece cuando el techo está casi listo y cuenta
-            // solo, por tiempo (no con el scroll). Se reinicia al volver al cielo.
-            var numOn = false, numRaf = 0;
-
-            function playNum() {
-                numOn = true;
-                num.classList.add('is-on');
-                var t0 = 0;
-                cancelAnimationFrame(numRaf);
-                numRaf = requestAnimationFrame(function tick(now) {
-                    if (!t0) t0 = now;
-                    var k = Math.min(1, (now - t0) / 1500);
-                    numV.textContent = Math.round(225 * (1 - Math.pow(1 - k, 3)));
-                    if (k < 1) numRaf = requestAnimationFrame(tick);
-                });
-            }
-
-            function resetNum() {
-                numOn = false;
-                cancelAnimationFrame(numRaf);
-                num.classList.remove('is-on');
-                numV.textContent = '0';
             }
 
             // --- Granizo (canvas) ---
@@ -4270,12 +4221,9 @@
                 var p = progress();
                 live = false;
                 stop();
-                cancelAnimationFrame(numRaf);
-                num.classList.remove('is-on');
                 sec.classList.remove('capas--live');
-                [world, t1, num, t3, glow, lamp].forEach(function (el) { el.removeAttribute('style'); });
+                [world, t1, t3, glow, lamp].forEach(function (el) { el.removeAttribute('style'); });
                 tiles.forEach(function (tl) { tl.el.style.opacity = ''; tl.el.style.transform = ''; });
-                numV.textContent = '225';
                 // Deja al lector en el mismo punto del recorrido
                 if (p > 0 && p < 1) {
                     var top = sec.getBoundingClientRect().top + window.pageYOffset;
@@ -4283,7 +4231,6 @@
                 }
             }
 
-            numV.textContent = '0';
             measure();
             apply(progress());
 
