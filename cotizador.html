@@ -2003,7 +2003,7 @@
             const [manualOpen, setManualOpen] = useState(false);
             const [geoStatus, setGeoStatus] = useState('idle'); // idle | asking | denied | error | unsupported
             const [mapaRoto, setMapaRoto] = useState(false);
-            // Búsqueda por dirección / barrio / código postal
+            // Búsqueda por dirección / municipio / código postal
             const [query, setQuery] = useState('');
             const [buscando, setBuscando] = useState(false);
             const [resultados, setResultados] = useState(null);
@@ -2162,7 +2162,7 @@
 
                     <p className="text-xs text-white/70 leading-relaxed">{mapaRoto ? t.geoWhyNoMap : t.geoWhy}</p>
 
-                    {/* Buscar por dirección, barrio o código postal */}
+                    {/* Buscar por dirección, municipio o código postal */}
                     {!mapaRoto && (
                         <div className="flex flex-col gap-2">
                             <label className="text-[11px] text-white/55 uppercase tracking-widest">{t.geoSearchLabel}</label>
@@ -3796,7 +3796,7 @@
                 geoUnsupported: "Tu navegador no permite compartir la ubicación. Marca tu obra tocando el mapa.",
                 geoManualLink: "No encuentro mi obra · elegir la zona a mano",
                 geoSearchLabel: "Busca tu obra por dirección",
-                geoSearchPlaceholder: "Dirección, barrio, municipio o código postal",
+                geoSearchPlaceholder: "Dirección, municipio o código postal",
                 geoSearchBtn: "Buscar",
                 geoSearching: "Buscando…",
                 geoSearchResults: "¿Cuál es tu obra?",
