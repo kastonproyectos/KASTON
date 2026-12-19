@@ -445,15 +445,15 @@
 
         /* ─────────────────────────────────────────────────────────────
            PDF DE LA COTIZACIÓN
-           Una hoja A4 con la marca: Oswald en títulos, Inter en el texto,
-           negro y cobre. Si las fuentes no cargan, sale en Helvetica.
+           Una hoja A4 con la marca, igual que el sitio: Nohemi, blanco y
+           Negro Grafito. Si las fuentes no cargan, sale en Helvetica.
            Las imágenes se reducen antes de meterlas: el logo SVG a tamaño
            completo inflaba el PDF a más de 10 MB.
            ───────────────────────────────────────────────────────────── */
         const PDF_FUENTES = [
-            { archivo: 'oswald-600.ttf', nombre: 'Oswald', estilo: 'normal' },
-            { archivo: 'inter-400.ttf',  nombre: 'Inter',  estilo: 'normal' },
-            { archivo: 'inter-600.ttf',  nombre: 'Inter',  estilo: 'bold' },
+            // archivos estáticos oficiales de Nohemi (jsPDF no lee la versión variable de la web)
+            { archivo: 'Nohemi-Regular.ttf',  nombre: 'Nohemi', estilo: 'normal' },
+            { archivo: 'Nohemi-SemiBold.ttf', nombre: 'Nohemi', estilo: 'bold' },
         ];
 
         const bufferABase64 = (buffer) => {
@@ -540,13 +540,9 @@
             const enIngles = t.pdfLocale === 'en-US';
 
             const C = {
-                negro:  [0, 0, 0],
-                tarjeta:[17, 17, 17],
-                filo:   [42, 42, 42],
-                cobre:  [193, 138, 104],
                 verde:  [74, 91, 56],
-                tinta:  [26, 26, 26],
-                gris:   [105, 105, 105],
+                tinta:  [20, 20, 20],   // Negro Grafito, como el texto del sitio
+                gris:   [102, 102, 102],
                 grisCl: [188, 188, 188],
                 claro:  [244, 244, 244],
                 linea:  [228, 228, 228],
@@ -559,14 +555,14 @@
                 fuentes.forEach(f => { doc.addFileToVFS(f.archivo, f.base64); doc.addFont(f.archivo, f.nombre, f.estilo); });
             }
             const F = fuentes
-                ? { titulo: ['Oswald', 'normal'], texto: ['Inter', 'normal'], fuerte: ['Inter', 'bold'] }
+                ? { titulo: ['Nohemi', 'bold'], texto: ['Nohemi', 'normal'], fuerte: ['Nohemi', 'bold'] }
                 : { titulo: ['helvetica', 'bold'], texto: ['helvetica', 'normal'], fuerte: ['helvetica', 'bold'] };
             const fuente = (tipo, tam, color) => { doc.setFont(...F[tipo]); doc.setFontSize(tam); doc.setTextColor(...color); };
 
-            // Títulos en Oswald, mayúsculas y con interletra de 0,04 em, como en la web.
+            // Títulos en Nohemi seminegra, un poco más juntos (-0,02 em), como en la web.
             const titulo = (texto, x, y, tam, color, align = 'left') => {
                 fuente('titulo', tam, color);
-                const espacio = tam * 0.04 * 0.3528;
+                const espacio = tam * -0.02 * 0.3528;
                 const ancho = doc.getTextWidth(texto) + espacio * (texto.length - 1);
                 doc.setCharSpace(espacio);
                 doc.text(texto, align === 'right' ? x - ancho : x, y);
@@ -580,21 +576,21 @@
             /* ── Encabezado: completo en la primera hoja, delgado en las siguientes ── */
             const encabezado = (primera) => {
                 const alto = primera ? 34 : 18;
-                doc.setFillColor(...C.negro);
-                doc.rect(0, 0, W, alto, 'F');
-                doc.setFillColor(...C.cobre);
-                doc.rect(0, alto, W, 0.8, 'F');
+                doc.setDrawColor(...C.linea);
+                doc.setLineWidth(0.3);
+                doc.line(M, alto, W - M, alto);
                 const logoH = primera ? 8.5 : 5.5;
                 const logoY = primera ? 13.75 : (alto - logoH) / 2;
                 if (logo) doc.addImage(logo.data, logo.formato, M, logoY, logoH * logo.aspecto, logoH);
-                else titulo('KASTON', M, logoY + logoH, primera ? 18 : 11, C.blanco);
+                else titulo('KASTON', M, logoY + logoH, primera ? 18 : 11, C.tinta);
                 if (primera) {
-                    titulo(t.pdfDocTitle, W - M, 15.5, 20, C.blanco, 'right');
-                    titulo(modalidadTxt.toUpperCase(), W - M, 21.5, 8.5, C.cobre, 'right');
-                    fuente('texto', 7.5, C.grisCl);
+                    titulo(t.pdfDocTitle, W - M, 15.5, 20, C.tinta, 'right');
+                    fuente('texto', 8.5, C.gris);
+                    doc.text(modalidadTxt, W - M, 21.5, { align: 'right' });
+                    fuente('texto', 7.5, C.gris);
                     doc.text(fecha, W - M, 26.5, { align: 'right' });
                 } else {
-                    titulo(t.pdfDocTitle, W - M, 11, 10, C.blanco, 'right');
+                    titulo(t.pdfDocTitle, W - M, 11, 10, C.tinta, 'right');
                 }
                 return alto + 0.8;
             };
@@ -606,7 +602,7 @@
                 y = encabezado(false) + 10;
             };
 
-            const seccion = (texto, color = C.cobre) => {
+            const seccion = (texto, color = C.tinta) => {
                 asegurar(22);
                 titulo(texto, M, y, 10.5, C.tinta);
                 y += 2.6;
@@ -648,36 +644,36 @@
             const hayPrecio = !isSpecialDesign && monto !== null && monto !== undefined && !isNaN(monto);
             {
                 const alto = isSpecialDesign ? 30 : 34;
-                doc.setFillColor(...C.tarjeta);
+                doc.setFillColor(...C.claro);
                 doc.rect(M, y, CW, alto, 'F');
-                doc.setFillColor(...C.cobre);
-                doc.rect(M, y, 1.2, alto, 'F');
                 const xIzq = M + 9;
                 if (isSpecialDesign) {
-                    titulo(t.pdfModSpecial.toUpperCase(), xIzq, y + 11, 15, C.cobre);
-                    fuente('texto', 9, C.claro);
+                    titulo(t.pdfModSpecial, xIzq, y + 11, 15, C.tinta);
+                    fuente('texto', 9, C.tinta);
                     doc.text(doc.splitTextToSize(t.pdfSpecialBody, CW - 18), xIzq, y + 18.5, { lineHeightFactor: 1.5 });
                 } else {
-                    titulo(t.pdfPriceLabel, xIzq, y + 9, 7.5, C.grisCl);
+                    fuente('texto', 8, C.gris);
+                    doc.text(t.pdfPriceLabel, xIzq, y + 9);
                     if (hayPrecio) {
                         const precio = dineroPDF(monto, currency);
-                        const anchoPrecio = titulo(precio, xIzq, y + 20.5, 25, C.cobre);
-                        titulo(currency, xIzq + anchoPrecio + 2, y + 20.5, 10, C.grisCl);
-                        fuente('texto', 8.5, C.grisCl);
+                        const anchoPrecio = titulo(precio, xIzq, y + 20.5, 25, C.tinta);
+                        titulo(currency, xIzq + anchoPrecio + 2, y + 20.5, 10, C.gris);
+                        fuente('texto', 8.5, C.gris);
                         const tarifa = areaM2 > 0 ? monto / areaM2 : 0;
                         doc.text(`${numeroPDF(areaM2, 1)} m²  ×  ${dineroPDF(tarifa, currency)} ${t.pdfPerM2}`, xIzq, y + 27.5);
                     } else {
-                        titulo(t.pdfPriceTbd.toUpperCase(), xIzq, y + 20, 15, C.cobre);
+                        titulo(t.pdfPriceTbd, xIzq, y + 20, 15, C.tinta);
                     }
 
                     const xDer = M + 108;
-                    doc.setDrawColor(...C.filo);
+                    doc.setDrawColor(...C.linea);
                     doc.setLineWidth(0.3);
                     doc.line(xDer - 7, y + 7, xDer - 7, y + alto - 7);
-                    titulo(t.pdfCoversLabel, xDer, y + 9, 7.5, C.grisCl);
-                    fuente('fuerte', 10, C.blanco);
+                    fuente('texto', 8, C.gris);
+                    doc.text(t.pdfCoversLabel, xDer, y + 9);
+                    fuente('fuerte', 10, C.tinta);
                     doc.text(modalidadTxt, xDer, y + 15);
-                    fuente('texto', 8.3, C.claro);
+                    fuente('texto', 8.3, C.tinta);
                     doc.text(doc.splitTextToSize(modality === 'full' ? t.pdfCoversFull : t.pdfCoversSupply, W - M - 8 - xDer),
                         xDer, y + 20.5, { lineHeightFactor: 1.45 });
                 }
@@ -768,7 +764,7 @@
                     const x = M + i * (tw + sep);
                     doc.setFillColor(...C.claro);
                     doc.rect(x, y - 3, tw, th, 'F');
-                    titulo(valor, x + 5, y + 6.5, 14, C.cobre);
+                    titulo(valor, x + 5, y + 6.5, 14, C.tinta);
                     fuente('fuerte', 7.8, C.tinta);
                     doc.text(etiqueta, x + 5, y + 12.2);
                     fuente('texto', 7, C.gris);
@@ -805,7 +801,7 @@
                 const lineas = doc.splitTextToSize(texto, CW - 6);
                 asegurar(lineas.length * 4.3 + 2);
                 fuente('texto', 8.5, C.tinta); // el encabezado de una hoja nueva cambia la letra
-                doc.setFillColor(...C.cobre);
+                doc.setFillColor(...C.tinta);
                 doc.rect(M, y - 2.3, 1.6, 1.6, 'F');
                 doc.text(lineas, M + 5, y, { lineHeightFactor: 1.45 });
                 y += lineas.length * 4.3 + 2.2;
@@ -843,11 +839,9 @@
                 y += (lineasPequenas.length - 1) * 3.2 + 3.5;
             }
 
-            doc.setFillColor(...C.tarjeta);
+            doc.setFillColor(...C.tinta);
             doc.rect(M, y, CW, altoCta, 'F');
-            doc.setFillColor(...C.cobre);
-            doc.rect(M, y, 1.2, altoCta, 'F');
-            const anchoCta = titulo(t.pdfCtaTitle, M + 9, y + 9, 12, C.cobre);
+            const anchoCta = titulo(t.pdfCtaTitle, M + 9, y + 9, 12, C.blanco);
             fuente('texto', 8.5, C.claro);
             const lineasCta = doc.splitTextToSize(t.pdfCtaBody, CW - anchoCta - 24);
             doc.text(lineasCta, M + 9 + anchoCta + 8, y + (lineasCta.length > 1 ? 6 : 8.4), { lineHeightFactor: 1.4 });
@@ -881,9 +875,10 @@
             const total = doc.getNumberOfPages();
             for (let p = 1; p <= total; p++) {
                 doc.setPage(p);
-                doc.setFillColor(...C.negro);
-                doc.rect(0, 284, W, 13, 'F');
-                fuente('texto', 7, C.grisCl);
+                doc.setDrawColor(...C.linea);
+                doc.setLineWidth(0.3);
+                doc.line(M, 285, W - M, 285);
+                fuente('texto', 7, C.gris);
                 doc.text(`KASTON  ·  ${t.pdfAddress}`, M, 291.5);
                 doc.text(`kastonproyectos.com  ·  kaston.proyectos@gmail.com  ·  +57 318 897 8552${total > 1 ? `   ·   ${p}/${total}` : ''}`, W - M, 291.5, { align: 'right' });
             }
@@ -893,7 +888,7 @@
         const descargarCotizacionPDF = async (datos) => {
             const activeRoof = ROOF_TYPES.find(r => r.id === datos.roofType);
             const [logo, techo, fuentes] = await Promise.all([
-                cargarImagenPDF('email/kaston-logo.png', { maxLado: 880 }),
+                cargarImagenPDF('email/kaston-logo-negro.png', { maxLado: 880 }),
                 cargarImagenPDF(activeRoof?.imagePath, { maxLado: 600, fondo: '#F4F4F4' }),
                 cargarFuentesPDF(),
             ]);
@@ -973,7 +968,7 @@
             return <span>{Number(current.toFixed(decimals)).toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>;
         }
 
-        // Encabezado de cada bloque: antetítulo cobre y titular Oswald, como las secciones de la web.
+        // Encabezado de cada bloque: antetítulo gris y titular Nohemi, como las secciones de la web.
         // Separa un título en palabras para animarlas; si no es texto plano lo deja igual
         function Pal({ children }) {
             if (typeof children !== 'string') return children;
@@ -3997,7 +3992,7 @@
                 reqModalDesc: "Seleccione \"Únicamente Teja\" o \"Todo costo\" para activar la descarga del informe.",
                 reqAction: "⚠ Acción requerida",
                 reqActionDesc: "Primero descargar PDF cotización para habilitar el guardado del proyecto",
-                pdfDownloaded: "✓ PDF DESCARGADO",
+                pdfDownloaded: "✓ PDF descargado",
                 downPdfQuote: "Descargar PDF cotización",
                 saveThisProj: "Guardar este proyecto",
                 saveProjAlert: "Debe descargar el reporte en PDF antes de guardar el proyecto.",
@@ -4013,21 +4008,21 @@
                 adviseBtn: "Asesoría",
                 assumeStrBtn: "Asumir estructura",
                 pdfLocale: "es-CO",
-                pdfDocTitle: "COTIZACIÓN",
+                pdfDocTitle: "Cotización",
                 pdfFileName: "Cotización KASTON",
                 pdfModSupply: "Solo tejas",
                 pdfModFull: "Todo costo instalado",
                 pdfModSpecial: "Proyecto especial",
-                pdfPreparedFor: "PREPARADA PARA",
+                pdfPreparedFor: "Preparada para",
                 pdfPhoneShort: "Tel.",
-                pdfPriceLabel: "VALOR ESTIMADO",
+                pdfPriceLabel: "Valor estimado",
                 pdfPerM2: "por m²",
                 pdfPriceTbd: "Por cotizar con un asesor",
-                pdfCoversLabel: "QUÉ INCLUYE",
+                pdfCoversLabel: "Qué incluye",
                 pdfCoversSupply: "El suministro de las tejas KASTON. Tú las instalas con nuestro manual paso a paso.",
                 pdfCoversFull: "Las tejas, los materiales de instalación y el instalador. No tienes que conseguir nada más.",
                 pdfSpecialBody: "Tu techo tiene un diseño especial, así que no le calculamos un precio automático. Un asesor de KASTON te contacta para visitarte sin costo y darte el valor exacto.",
-                pdfProjectTitle: "TU PROYECTO",
+                pdfProjectTitle: "Tu proyecto",
                 pdfArea: "Área del techo",
                 pdfConstr: "Tipo de construcción",
                 pdfRoofType: "Tipo de techo",
@@ -4039,7 +4034,7 @@
                 pdfAt: "a",
                 pdfFromPlant: "de nuestra planta",
                 pdfIllustration: "Ilustración de referencia",
-                pdfRoofTitle: "TU TECHO KASTON",
+                pdfRoofTitle: "Tu techo KASTON",
                 pdfTiles: "Tejas Cola de Castor",
                 pdfTilesSub: "42 por m²",
                 pdfWeight: "Peso total del techo",
@@ -4049,10 +4044,10 @@
                 pdfThick: "Espesor de cada teja",
                 pdfThickSub: "300 g por teja",
                 pdfProductLine: "Teja Cola de Castor con sistema K-LOCK, fabricada en Itagüí con polímero recuperado. No absorbe agua, no se oxida y tiene una vida útil proyectada de más de 500 años. 18 años comprobados en Medellín.",
-                pdfEnvTitle: "IMPACTO AMBIENTAL",
+                pdfEnvTitle: "Impacto ambiental",
                 pdfEnvPolymer: "de polímero recuperado",
                 pdfEnvCO2: "de CO2 evitado",
-                pdfTermsTitle: "CONDICIONES",
+                pdfTermsTitle: "Condiciones",
                 pdfTermsSupply: [
                     "La instalación va por tu cuenta. Con tu compra recibes nuestro manual de instalación paso a paso.",
                     "El precio de $85.000 por m² es el mismo en cualquier parte del país.",
@@ -4070,13 +4065,13 @@
                 ],
                 pdfFinePrint: "Valores calculados con el área que ingresaste en el cotizador. La cantidad final se confirma con las medidas reales de tu techo.",
                 pdfColorNote: "Color: vista de referencia, el tono final puede variar según la luz del día y la pantalla.",
-                pdfObsTitle: "OBSERVACIÓN TÉCNICA",
+                pdfObsTitle: "Observación técnica",
                 pdfObsText: "El cliente manifiesta que cuenta con una empresa para la ejecución de la estructura.",
                 pdfZincWaiver: "Suministro únicamente de material. El cliente manifiesta que ya cuenta con una empresa que le construirá la estructura, certificada para soportar los 12,6 kg por m² del sistema KASTON. La responsabilidad de KASTON se limita a la calidad y la entrega de las tejas; KASTON no asume garantía ni responsabilidad legal sobre la estabilidad, el diseño o la ejecución de estructuras hechas por terceros.",
-                pdfCtaTitle: "¿SEGUIMOS?",
+                pdfCtaTitle: "¿Seguimos?",
                 pdfCtaBody: "Escríbenos por WhatsApp al +57 318 897 8552 con esta cotización y la ubicación de tu obra.",
                 pdfAddress: "Carrera 46 #50-75, Los Naranjos, Itagüí",
-                pdfPhotosTitle: "FOTOS DE TU TECHO",
+                pdfPhotosTitle: "Fotos de tu techo",
                 pdfPhoto: "Foto",
                 pdfPhotosRow: "Fotos del techo",
                 pdfPhotosRowOne: "1 foto, al final de la cotización",
@@ -4362,7 +4357,7 @@
                 reqModalDesc: "Select \"Only Tile\" or \"All-Inclusive\" to activate the report download.",
                 reqAction: "⚠ Action required",
                 reqActionDesc: "First download the quote PDF to enable project saving",
-                pdfDownloaded: "✓ PDF DOWNLOADED",
+                pdfDownloaded: "✓ PDF downloaded",
                 downPdfQuote: "Download quote PDF",
                 saveThisProj: "Save this project",
                 saveProjAlert: "You must download the PDF report before saving the project.",
@@ -4378,21 +4373,21 @@
                 adviseBtn: "Advice",
                 assumeStrBtn: "Assume structure",
                 pdfLocale: "en-US",
-                pdfDocTitle: "QUOTE",
+                pdfDocTitle: "Quote",
                 pdfFileName: "KASTON Quote",
                 pdfModSupply: "Tiles only",
                 pdfModFull: "Fully installed",
                 pdfModSpecial: "Special project",
-                pdfPreparedFor: "PREPARED FOR",
+                pdfPreparedFor: "Prepared for",
                 pdfPhoneShort: "Phone",
-                pdfPriceLabel: "ESTIMATED PRICE",
+                pdfPriceLabel: "Estimated price",
                 pdfPerM2: "per m²",
                 pdfPriceTbd: "To be quoted by an advisor",
-                pdfCoversLabel: "WHAT IT INCLUDES",
+                pdfCoversLabel: "What it includes",
                 pdfCoversSupply: "Supply of KASTON tiles. You install them with our step-by-step manual.",
                 pdfCoversFull: "The tiles, the installation materials and the installer. You don't need to get anything else.",
                 pdfSpecialBody: "Your roof has a special design, so we don't calculate an automatic price. A KASTON advisor will contact you to visit at no cost and give you the exact price.",
-                pdfProjectTitle: "YOUR PROJECT",
+                pdfProjectTitle: "Your project",
                 pdfArea: "Roof area",
                 pdfConstr: "Construction type",
                 pdfRoofType: "Roof type",
@@ -4404,8 +4399,8 @@
                 pdfAt: "",
                 pdfFromPlant: "from our plant",
                 pdfIllustration: "Reference illustration",
-                pdfRoofTitle: "YOUR KASTON ROOF",
-                pdfTiles: "Beaver Tail tiles",
+                pdfRoofTitle: "Your KASTON roof",
+                pdfTiles: "Cola de Castor tiles",
                 pdfTilesSub: "42 per m²",
                 pdfWeight: "Total roof weight",
                 pdfWeightSub: "12.6 kg per m²",
@@ -4413,11 +4408,11 @@
                 pdfWindSub: "K-LOCK anchoring system",
                 pdfThick: "Tile thickness",
                 pdfThickSub: "300 g per tile",
-                pdfProductLine: "Beaver Tail tile with the K-LOCK system, made in Itagüí from recovered polymer. It absorbs no water, does not rust and has a projected service life of over 500 years. 18 proven years in Medellín.",
-                pdfEnvTitle: "ENVIRONMENTAL IMPACT",
+                pdfProductLine: "Cola de Castor tile with the K-LOCK system, made in Itagüí from recovered polymer. It absorbs no water, does not rust and has a projected service life of over 500 years. 18 proven years in Medellín.",
+                pdfEnvTitle: "Environmental impact",
                 pdfEnvPolymer: "of recovered polymer",
                 pdfEnvCO2: "of CO2 avoided",
-                pdfTermsTitle: "TERMS",
+                pdfTermsTitle: "Terms",
                 pdfTermsSupply: [
                     "Installation is up to you. Your purchase includes our step-by-step installation manual.",
                     "The price of COP 85,000 per m² is the same anywhere in the country.",
@@ -4435,13 +4430,13 @@
                 ],
                 pdfFinePrint: "Values calculated with the area you entered in the quote tool. The final quantity is confirmed with your roof's actual measurements.",
                 pdfColorNote: "Color: reference view, the final shade may vary with daylight and screen.",
-                pdfObsTitle: "TECHNICAL NOTE",
+                pdfObsTitle: "Technical note",
                 pdfObsText: "The client states they have a company to build the structure.",
                 pdfZincWaiver: "Material supply only. The client states they already have a company that will build the structure, certified to bear the 12.6 kg per m² of the KASTON system. KASTON's liability is limited to the quality and delivery of the tiles; KASTON assumes no warranty or legal responsibility for the stability, design or execution of structures built by third parties.",
-                pdfCtaTitle: "NEXT STEP",
+                pdfCtaTitle: "Next step",
                 pdfCtaBody: "Message us on WhatsApp at +57 318 897 8552 with this quote and your site location.",
                 pdfAddress: "Carrera 46 #50-75, Los Naranjos, Itagüí, Colombia",
-                pdfPhotosTitle: "PHOTOS OF YOUR ROOF",
+                pdfPhotosTitle: "Photos of your roof",
                 pdfPhoto: "Photo",
                 pdfPhotosRow: "Roof photos",
                 pdfPhotosRowOne: "1 photo, at the end of this quote",

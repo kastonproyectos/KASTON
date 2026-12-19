@@ -209,6 +209,10 @@ function escapar(texto) {
         .replace(/"/g, '&quot;');
 }
 
+function precioHtml(precio) {
+    return escapar(precio).replace(/ (COP|USD|EUR)$/, ' <span style="font-size:15px;color:#666666;letter-spacing:0;">$1</span>');
+}
+
 function enlaceWhatsApp(c) {
     const mensaje = `Hola KASTON, acabo de guardar mi cotización "${c.nombre}" de ${c.area} (${c.modalidad}). Quiero hablar con un asesor.`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
@@ -216,17 +220,18 @@ function enlaceWhatsApp(c) {
 
 // ---------------------------------------------------------------------------
 // Plantillas. Tablas y estilos en linea porque Gmail y Outlook ignoran casi todo
-// lo demas. Oswald e Inter solo cargan en Apple Mail; el resto usa Arial.
+// lo demas. Nohemi solo carga en Apple Mail; el resto usa Helvetica o Arial.
+// Colores del sitio: blanco, Negro Grafito (#141414), gris (#666666) y lineas #E4E4E4.
 // ---------------------------------------------------------------------------
 
-const TITULO = "font-family:Oswald,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;";
-const CUERPO = 'font-family:Inter,Arial,Helvetica,sans-serif;';
+const TITULO = 'font-family:Nohemi,Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-0.5px;';
+const CUERPO = 'font-family:Nohemi,Helvetica,Arial,sans-serif;';
 
 function fila(etiqueta, valor) {
     if (!valor) return '';
     return `<tr>
-      <td style="${CUERPO}padding:12px 0;border-top:1px solid #262626;color:#8a8a8a;font-size:13px;width:42%;vertical-align:top;">${escapar(etiqueta)}</td>
-      <td style="${CUERPO}padding:12px 0;border-top:1px solid #262626;color:#ffffff;font-size:14px;vertical-align:top;">${escapar(valor)}</td>
+      <td style="${CUERPO}padding:12px 0;border-top:1px solid #E4E4E4;color:#666666;font-size:13px;width:42%;vertical-align:top;">${escapar(etiqueta)}</td>
+      <td style="${CUERPO}padding:12px 0;border-top:1px solid #E4E4E4;color:#141414;font-size:14px;vertical-align:top;">${escapar(valor)}</td>
     </tr>`;
 }
 
@@ -236,27 +241,27 @@ function marco(preencabezado, contenido) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<style>@font-face{font-family:Nohemi;src:url(${SITIO}/fonts/nohemi.ttf) format('truetype');font-weight:100 900;}</style>
 <title>KASTON</title>
 </head>
-<body style="margin:0;padding:0;background:#000000;">
+<body style="margin:0;padding:0;background:#ffffff;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapar(preencabezado)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background:#000000;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background:#ffffff;">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
       <tr><td align="center" style="padding:8px 0 28px;">
-        <img src="${SITIO}/email/kaston-logo.png" width="220" alt="KASTON" style="display:block;width:220px;max-width:60%;height:auto;border:0;">
+        <img src="${SITIO}/email/kaston-logo-negro.png" width="200" alt="KASTON" style="display:block;width:200px;max-width:55%;height:auto;border:0;">
       </td></tr>
       ${contenido}
-      <tr><td style="${CUERPO}padding:32px 8px 0;color:#6e6e6e;font-size:12px;line-height:1.7;text-align:center;">
+      <tr><td style="${CUERPO}padding:32px 8px 0;color:#666666;font-size:12px;line-height:1.7;text-align:center;">
         KASTON · Innovación para siempre<br>
         Carrera 46 #50-75, Los Naranjos, Itagüí, Antioquia<br>
-        <a href="mailto:kaston.proyectos@gmail.com" style="color:#8a8a8a;">kaston.proyectos@gmail.com</a> · +57 318 897 8552<br><br>
+        <a href="mailto:kaston.proyectos@gmail.com" style="color:#666666;">kaston.proyectos@gmail.com</a> · +57 318 897 8552<br><br>
         Recibes este correo porque guardaste una cotización en
-        <a href="${SITIO}" style="color:#8a8a8a;">kastonproyectos.com</a>.
-        <a href="${SITIO}/privacidad" style="color:#8a8a8a;">Política de privacidad</a>
+        <a href="${SITIO}" style="color:#666666;">kastonproyectos.com</a>.
+        <a href="${SITIO}/privacidad" style="color:#666666;">Política de privacidad</a>
       </td></tr>
     </table>
   </td></tr>
@@ -268,18 +273,18 @@ function marco(preencabezado, contenido) {
 function correoCliente(c) {
     const saludo = c.cliente ? `Hola, ${escapar(c.cliente.split(' ')[0])}.` : 'Hola.';
     const contenido = `
-      <tr><td bgcolor="#111111" style="background:#111111;border:1px solid #2a2118;border-radius:12px;padding:36px 32px;">
-        <div style="${CUERPO}color:#C18A68;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;">Cotización guardada</div>
-        <h1 style="${TITULO}margin:10px 0 18px;color:#ffffff;font-size:28px;line-height:1.15;">Tu techo, en números</h1>
-        <p style="${CUERPO}margin:0 0 26px;color:#d6d6d6;font-size:15px;line-height:1.65;">
-          ${saludo} Guardamos tu proyecto <strong style="color:#ffffff;">${escapar(c.nombre)}</strong>. Aquí tienes el resumen para que lo tengas a mano.
+      <tr><td bgcolor="#F4F4F4" style="background:#F4F4F4;padding:36px 32px;">
+        <div style="${CUERPO}color:#666666;font-size:14px;font-weight:500;">Cotización guardada</div>
+        <h1 style="${TITULO}margin:10px 0 18px;color:#141414;font-size:28px;line-height:1.15;">Tu techo, en números</h1>
+        <p style="${CUERPO}margin:0 0 26px;color:#141414;font-size:15px;line-height:1.65;">
+          ${saludo} Guardamos tu proyecto <strong style="color:#141414;">${escapar(c.nombre)}</strong>. Aquí tienes el resumen para que lo tengas a mano.
         </p>
 
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-left:3px solid #C18A68;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-left:3px solid #141414;">
           <tr><td style="padding:4px 0 4px 18px;">
-            <div style="${CUERPO}color:#8a8a8a;font-size:12px;letter-spacing:2px;text-transform:uppercase;">${escapar(c.modalidad)}</div>
-            <div style="${TITULO}color:#C18A68;font-size:34px;line-height:1.1;margin-top:6px;letter-spacing:0;">${escapar(c.precio)}</div>
-            <div style="${CUERPO}color:#bcbcbc;font-size:13px;margin-top:6px;">Para ${escapar(c.area)}</div>
+            <div style="${CUERPO}color:#666666;font-size:14px;">${escapar(c.modalidad)}</div>
+            <div style="${TITULO}color:#141414;font-size:34px;line-height:1.1;margin-top:6px;">${precioHtml(c.precio)}</div>
+            <div style="${CUERPO}color:#666666;font-size:13px;margin-top:6px;">Para ${escapar(c.area)}</div>
           </td></tr>
         </table>
 
@@ -295,21 +300,21 @@ function correoCliente(c) {
         </table>
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;">
-          <tr><td bgcolor="#1a1a1a" style="${CUERPO}background:#1a1a1a;border-radius:8px;padding:14px 16px;color:#d6d6d6;font-size:13px;line-height:1.6;">
+          <tr><td bgcolor="#ffffff" style="${CUERPO}background:#ffffff;padding:14px 16px;color:#141414;font-size:13px;line-height:1.6;">
             ${escapar(c.transporte)}
           </td></tr>
         </table>
 
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:30px;">
-          <tr><td bgcolor="#C18A68" style="border-radius:8px;">
-            <a href="${enlaceWhatsApp(c)}" style="${TITULO}display:inline-block;padding:15px 30px;color:#000000;font-size:14px;letter-spacing:2px;text-decoration:none;font-weight:700;">Hablar con un asesor</a>
+          <tr><td bgcolor="#141414">
+            <a href="${enlaceWhatsApp(c)}" style="${CUERPO}display:inline-block;padding:15px 30px;color:#ffffff;font-size:15px;text-decoration:none;font-weight:600;">Hablar con un asesor</a>
           </td></tr>
         </table>
         <p style="${CUERPO}margin:16px 0 0;font-size:13px;">
-          <a href="${SITIO}/cotizador" style="color:#C18A68;">Ver mis proyectos</a>
+          <a href="${SITIO}/cotizador" style="color:#141414;">Ver mis proyectos</a>
         </p>
 
-        <p style="${CUERPO}margin:26px 0 0;color:#6e6e6e;font-size:12px;line-height:1.6;">
+        <p style="${CUERPO}margin:26px 0 0;color:#666666;font-size:12px;line-height:1.6;">
           Es un presupuesto estimado. El valor final lo confirma un asesor al revisar tu obra.
         </p>
       </td></tr>`;
@@ -318,10 +323,10 @@ function correoCliente(c) {
 
 function correoKaston(c) {
     const contenido = `
-      <tr><td bgcolor="#111111" style="background:#111111;border:1px solid #2a2118;border-radius:12px;padding:32px;">
-        <div style="${CUERPO}color:#C18A68;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;">Nueva cotización</div>
-        <h1 style="${TITULO}margin:10px 0 6px;color:#ffffff;font-size:24px;line-height:1.2;">${escapar(c.nombre)}</h1>
-        <div style="${TITULO}color:#C18A68;font-size:26px;letter-spacing:0;margin:10px 0 20px;">${escapar(c.precio)}</div>
+      <tr><td bgcolor="#F4F4F4" style="background:#F4F4F4;padding:32px;">
+        <div style="${CUERPO}color:#666666;font-size:14px;font-weight:500;">Nueva cotización</div>
+        <h1 style="${TITULO}margin:10px 0 6px;color:#141414;font-size:24px;line-height:1.2;">${escapar(c.nombre)}</h1>
+        <div style="${TITULO}color:#141414;font-size:26px;margin:10px 0 20px;">${precioHtml(c.precio)}</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
           ${fila('Cliente', c.cliente)}
           ${fila('Correo', c.correoCliente)}
@@ -334,7 +339,7 @@ function correoKaston(c) {
           ${fila('Fotos del techo', c.fotos ? `${c.fotos} adjunta${c.fotos === 1 ? '' : 's'} en este correo` : '')}
           ${fila('Fecha', c.fecha)}
         </table>
-        <p style="${CUERPO}margin:24px 0 0;color:#bcbcbc;font-size:13px;line-height:1.6;">
+        <p style="${CUERPO}margin:24px 0 0;color:#666666;font-size:13px;line-height:1.6;">
           Responde este correo y le llega directo al cliente. El transporte no está incluido en el precio.
         </p>
       </td></tr>`;
