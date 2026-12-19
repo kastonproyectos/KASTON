@@ -908,11 +908,15 @@
         const formatCurrency = (value, currency = 'COP') => {
             let num = Number(value);
             if (isNaN(num)) return value;
-            return num.toLocaleString('es-CO', {
+            return num.toLocaleString('de-DE', {
                 minimumFractionDigits: currency === 'COP' ? 0 : 2,
                 maximumFractionDigits: currency === 'COP' ? 0 : 2
-            }).replace(/,/g, '.');
+            });
         };
+
+        // Un precio en pesos llevado a la moneda elegida: 85000 → «$85.000», «$21,25» o «€19,55»
+        const precioEnMoneda = (cop, currency, rates) =>
+            `${currency === 'EUR' ? '\u20ac' : '$'}${formatCurrency(cop * (rates[currency] || 1), currency)}`;
 
         const calculateMetrics = (m2, materialType = 'clay', currency = 'COP', rates = exchangeRates, zone = null) => {
             const units = m2 * KASTON_UNITS_PER_M2; // Sin margen de desperdicio 3%
@@ -2872,9 +2876,7 @@
                         </div>
                         <p className="k-num text-muted text-base tracking-wide mt-4 text-center">
                             <span className="sm:hidden">{currency} · </span>
-                            {currency === 'COP'
-                                ? `$${formatCurrency(modality === 'full' ? metrics.tarifaTodoCosto : PRECIO_SOLO_TEJA_M2, 'COP')} / m\u00b2`
-                                : `${currency === 'EUR' ? '\u20ac' : '$'}${formatCurrency((modality === 'full' ? metrics.tarifaTodoCosto : PRECIO_SOLO_TEJA_M2) * (rates[currency] || 1), currency)} / m\u00b2`}
+                            {`${precioEnMoneda(modality === 'full' ? metrics.tarifaTodoCosto : PRECIO_SOLO_TEJA_M2, currency, rates)} / m\u00b2`}
                         </p>
                         <div className="w-12 h-px bg-bronze/40 my-6"></div>
                         <p className="text-sm text-white/60 leading-relaxed max-w-md text-center">{t.pdfVisitNote}</p>
@@ -3259,7 +3261,7 @@
                     </header>
 
                     <main className="w-full flex-grow flex flex-col items-center py-10 px-4 md:px-6" style={{ overflowY: 'visible' }}>
-                        {currentTab === 'triage' && <TriageScreen language={language} onSelectFlow={(flow) => {
+                        {currentTab === 'triage' && <TriageScreen language={language} currency={settings.currency} rates={rates} onSelectFlow={(flow) => {
                             setTriageFlow(flow);
                             setCurrentTab('dashboard');
                         }} />}
@@ -3795,10 +3797,8 @@
                 trStat2: "Resistencia al viento",
                 trStat3Num: "12,6",
                 trStat3: "Peso por m²",
-                routeAPrice: "$85.000",
                 routeAUnit: "por m² · suministro",
                 routeBFrom: "Desde",
-                routeBPrice: "$153.000",
                 routeBUnit: "por m² · instalado",
                 routeCUnit: "Visita sin costo",
                 routeCta: "Cotizar",
@@ -4162,10 +4162,8 @@
                 trStat2: "Wind resistance",
                 trStat3Num: "12.6",
                 trStat3: "Weight per m²",
-                routeAPrice: "$85,000",
                 routeAUnit: "per m² · supply",
                 routeBFrom: "From",
-                routeBPrice: "$153,000",
                 routeBUnit: "per m² · installed",
                 routeCUnit: "Free site visit",
                 routeCta: "Get a quote",
@@ -4596,11 +4594,12 @@
             return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>;
         }
 
-        function TriageScreen({ language, onSelectFlow }) {
+        function TriageScreen({ language, onSelectFlow, currency, rates }) {
             const t = T[language] || T['es'];
+            // Precios de precios.js en la moneda de Perfil; el todo costo arranca en la zona más cercana
             const rutas = [
-                { id: 'supply', num: '01', titulo: t.routeA, desde: '', precio: t.routeAPrice, unidad: t.routeAUnit, desc: t.routeADesc },
-                { id: 'full', num: '02', titulo: t.routeB, desde: t.routeBFrom, precio: t.routeBPrice, unidad: t.routeBUnit, desc: t.routeBDesc },
+                { id: 'supply', num: '01', titulo: t.routeA, desde: '', precio: precioEnMoneda(PRECIO_SOLO_TEJA_M2, currency, rates), unidad: t.routeAUnit, desc: t.routeADesc },
+                { id: 'full', num: '02', titulo: t.routeB, desde: t.routeBFrom, precio: precioEnMoneda(ZONAS_TODO_COSTO[0].precioM2, currency, rates), unidad: t.routeBUnit, desc: t.routeBDesc },
             ];
             // Cifras de la sección de datos oficiales del manual de marca.
             const cifras = [
@@ -4624,6 +4623,7 @@
                                     <div className="flex items-baseline gap-2 flex-wrap">
                                         {r.desde && <span className="text-muted text-sm">{r.desde}</span>}
                                         <span className="k-num text-bronze text-4xl font-semibold">{r.precio}</span>
+                                        {currency !== 'COP' && <span className="k-num text-muted text-sm">{currency}</span>}
                                     </div>
                                     <div className="text-muted text-[11px] uppercase tracking-[2px] mt-1 mb-5">{r.unidad}</div>
                                     <p className="text-sm text-white/70 leading-relaxed flex-grow">{r.desc}</p>
