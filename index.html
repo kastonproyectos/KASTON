@@ -2590,6 +2590,7 @@
   ]
 }
     </script>
+<script>var KOSCURO=matchMedia("(prefers-color-scheme: dark)")</script>
 </head>
 
 <body>
@@ -2600,7 +2601,7 @@
      ================================================ -->
     <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="#hero" class="nav-logo"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></a>
+            <a href="#hero" class="nav-logo"><picture class="logo-modo"><source media="(prefers-color-scheme: dark)" srcset="/logo-kaston.webp"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></picture></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#solucion" data-i18n="nav.solucion">Nuestras tejas</a></li>
                 <li><a href="#instalacion" data-i18n="nav.instalacion">¿Cómo se instala?</a></li>
@@ -3094,7 +3095,7 @@
                     <thead>
                         <tr>
                             <th style="text-align:left;" data-i18n="comp.th.criteria">Criterio</th>
-                            <th class="kcol"><img class="comp-wordmark" src="kaston-wordmark-claro.png" alt="KASTON" width="96" height="26"></th>
+                            <th class="kcol"><picture class="logo-modo"><source media="(prefers-color-scheme: dark)" srcset="/kaston-wordmark.png"><img class="comp-wordmark" src="kaston-wordmark-claro.png" alt="KASTON" width="96" height="26"></picture></th>
                             <th data-i18n="comp.th.clay">Teja de Barro</th>
                             <th>Zinc</th>
                             <th data-i18n="comp.th.slate">Pizarra</th>
@@ -3155,7 +3156,7 @@
     <section class="cta-section" id="cta">
         <div class="container">
             <div class="fade-in" style="margin-bottom:24px;">
-                <img src="isotipo-claro.webp" alt="KASTON" style="height:120px; width:auto;">
+                <picture class="logo-modo"><source media="(prefers-color-scheme: dark)" srcset="/isotipo.webp"><img src="isotipo-claro.webp" alt="KASTON" style="height:120px; width:auto;"></picture>
             </div>
             <h2 class="fade-in" data-i18n-html="cta.title">¿Listo para Blindar <span class="gold">tu Hogar?</span></h2>
             <p class="tagline fade-in fade-in-d1" data-i18n="cta.tagline">COTIZA TU PROYECTO HOY Y OLVÍDATE DE CAMBIAR
@@ -4097,7 +4098,7 @@
                     ctx.moveTo(h.x - h.vx * 0.03, h.y - h.vy * 0.03);
                     ctx.lineTo(h.x, h.y);
                 }
-                ctx.strokeStyle = 'rgba(70,78,84,0.38)';
+                ctx.strokeStyle = KOSCURO.matches ? 'rgba(214,226,240,0.22)' : 'rgba(70,78,84,0.38)';
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
 
@@ -4117,7 +4118,7 @@
                     ctx.moveTo(b.x + 0.9, b.y);
                     ctx.arc(b.x, b.y, 0.9, 0, 6.2832);
                 }
-                ctx.fillStyle = 'rgba(90,98,104,0.8)';
+                ctx.fillStyle = KOSCURO.matches ? 'rgba(226,234,244,0.85)' : 'rgba(90,98,104,0.8)';
                 ctx.fill();
             }
 

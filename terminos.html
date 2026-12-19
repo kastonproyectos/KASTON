@@ -366,13 +366,14 @@
     </style>
     <link rel="stylesheet" href="/premium.css">
     <link rel="stylesheet" href="/tema.css">
+<script>var KOSCURO=matchMedia("(prefers-color-scheme: dark)")</script>
 </head>
 
 <body>
 
     <nav class="navbar" id="navbar">
         <div class="container" style="max-width:1200px;">
-            <a href="/" class="nav-logo"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></a>
+            <a href="/" class="nav-logo"><picture class="logo-modo"><source media="(prefers-color-scheme: dark)" srcset="/logo-kaston.webp"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></picture></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="/#solucion">Nuestras tejas</a></li>
                 <li><a href="/#instalacion">¿Cómo se instala?</a></li>

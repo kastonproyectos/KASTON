@@ -75,3 +75,22 @@ html[data-claro] .sol-cota em{background:var(--surface)}
 .hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:#141414;color:#fff;cursor:pointer;opacity:0;pointer-events:none}
 .hero-pausa:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #fff;outline-offset:-5px}
 .hero-pausa svg{width:20px;height:20px;fill:currentcolor}.hero-pausa[aria-pressed=true] .ic-pausa,.hero-pausa[aria-pressed=false] .ic-play{display:none}
+/* los logos cambian a su versión blanca en modo oscuro */
+.logo-modo{display:contents}
+/* modo oscuro: la misma página, con los colores al revés; lo toma del celular o computador de cada persona */
+@media (prefers-color-scheme:dark){
+:root{--bg:#141414;--white:#ffffff;--light:#f3f3f3;--muted:#c2c2c2;--surface:#1f1f1f;--surface-light:#262626;--gold:#909090;--gold-dark:#6b6b6b;--cobre-claro:#a4a4a4;--sobre:#141414;--ext:#6d6d6d;--k3:20,20,20;--w3:255,255,255;--g3:144,144,144;color-scheme:dark}
+#capas .capas-sky{background:linear-gradient(180deg,#191a1b,#26282a)}
+#capas .capas-clouds{background:radial-gradient(45% 22% at 18% 4%,rgba(200,206,210,.14),transparent 70%),radial-gradient(50% 20% at 78% 0%,rgba(190,196,200,.15),transparent 70%),radial-gradient(35% 16% at 52% 12%,rgba(210,216,220,.1),transparent 70%)}
+#capas .capas-roofpanel{background:linear-gradient(180deg,#26282a,#1e1f20)}
+#capas .capas-h{color:#fff}#capas .capas-p{color:#c2c2c2}
+#capas .capas-home{background:linear-gradient(180deg,#1a1a19 0%,#20201f 66%,#2a2a28 100%)}
+#capas .capas-ceiling{background:repeating-linear-gradient(90deg,#33332f 0 3px,#222221 3px 120px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#capas .capas-glow{background:radial-gradient(55% 45% at 84% 28%,rgba(255,226,180,.16),rgba(255,226,180,.05) 50%,transparent 72%),radial-gradient(60% 18% at 55% 96%,rgba(255,226,180,.05),transparent 70%)}
+#capas .capas-lamp,#capas .capas-lamp span{background:#5c5c5c}
+#capas .capas-window{border-color:#5c5c5c;background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(220,226,232,.14) 13px 14px),linear-gradient(180deg,#191a1b,#26282a)}#capas .capas-window::after{background:#5c5c5c}
+#capas .capas-sofa{background:#4a4a4a;box-shadow:inset 0 10px 0 rgba(255,255,255,.07)}#capas .capas-sofa::before{background:#404040;box-shadow:inset 0 8px 0 rgba(255,255,255,.06)}
+#capas .capas-home .capas-h{color:#fff}#capas .capas-home .capas-p{color:#b0b0b0}
+html[data-claro] a[href^="https://wa.me"][style*="position:fixed"] svg{fill:var(--bg)}
+html[data-claro] .sol-pieza img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+}

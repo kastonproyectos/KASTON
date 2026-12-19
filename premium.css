@@ -228,7 +228,7 @@ p {
     display: none;
 }
 
-.hero .fade-in > img {
+.hero .fade-in img {
     height: 116px !important;
 }
 
@@ -610,7 +610,7 @@ p {
     background: var(--linea);
 }
 
-.cta-section .fade-in > img {
+.cta-section .fade-in img {
     height: 96px !important;
 }
 
@@ -970,7 +970,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
         letter-spacing: 0.18em;
     }
 
-    .hero .fade-in > img {
+    .hero .fade-in img {
         height: 100px !important;
     }
 
