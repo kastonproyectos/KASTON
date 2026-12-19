@@ -80,6 +80,11 @@
         }
         @font-face { font-family: Nohemi; src: url(/fonts/nohemi.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
         @font-face { font-family: NohemiT; src: url(/fonts/nohemi.ttf) format('truetype'); font-weight: 100 900; size-adjust: 80%; font-display: swap; }
+        /* títulos: las palabras suben un poco y se enfocan una tras otra (más suave que en el sitio) */
+        .kp { display: inline-block; }
+        html[data-titulos] .k-pal:not([data-visto]) .kp { opacity: 0; }
+        html[data-titulos] .k-pal[data-visto] .kp { animation: k-pal .9s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i) * 70ms); }
+        @keyframes k-pal { from { opacity: 0; transform: translateY(.3em); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
         /* como en el sitio: sin mayúsculas sostenidas ni letras separadas */
         .uppercase { text-transform: none !important; }
         .tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["] { letter-spacing: .01em !important; }
@@ -322,6 +327,17 @@
     <!-- Logo KASTON embebido directamente en base64 -->
     <script>
         const KASTON_LOGO = "logo-kaston.webp";
+        // Títulos: cada uno se anima la primera vez que entra en pantalla (nada si la persona pidió menos movimiento)
+        (() => {
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.documentElement.setAttribute('data-titulos', '');
+            // lo que queda detrás del aviso de bienvenida espera a que se cierre, para que no se anime sin que nadie lo vea
+            const pend = new Set();
+            const anima = () => { const aviso = document.querySelector('[class~="z-[100]"]'); pend.forEach(h => { if (!aviso || aviso.contains(h)) { h.setAttribute('data-visto', ''); pend.delete(h); } }); };
+            const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { pend.add(e.target); io.unobserve(e.target); } }); anima(); }, { rootMargin: '0px 0px -6% 0px' });
+            const mira = () => { document.querySelectorAll('.k-pal:not([data-mirado])').forEach(h => { h.setAttribute('data-mirado', ''); io.observe(h); }); anima(); };
+            new MutationObserver(mira).observe(document.getElementById('root'), { childList: true, subtree: true });
+        })();
     </script>
 
     <!-- El Código de la App envuelto para compilación en caliente -->
@@ -954,12 +970,18 @@
         }
 
         // Encabezado de cada bloque: antetítulo cobre y titular Oswald, como las secciones de la web.
+        // Separa un título en palabras para animarlas; si no es texto plano lo deja igual
+        function Pal({ children }) {
+            if (typeof children !== 'string') return children;
+            return <span className="k-pal">{children.split(' ').flatMap((w, i) => [i ? ' ' : null, <span key={i} className="kp" style={{ '--i': i }}>{w}</span>])}</span>;
+        }
+
         function PasoTitulo({ antetitulo, titulo, children }) {
             return (
                 <div className="flex flex-col gap-1.5">
                     <div className="k-kicker">{antetitulo}</div>
                     <div className="flex items-center gap-3 flex-wrap">
-                        <h3 className="text-white font-semibold text-xl md:text-2xl">{titulo}</h3>
+                        <h3 className="text-white font-semibold text-xl md:text-2xl"><Pal>{titulo}</Pal></h3>
                         {children}
                     </div>
                 </div>
@@ -1592,7 +1614,7 @@
                     )}
                     <div className="flex flex-col gap-2">
                         <div className="k-kicker">KASTON</div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white">{t.myProjects}</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white"><Pal>{t.myProjects}</Pal></h2>
                         <div className="k-divider mt-3"></div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2777,7 +2799,7 @@
                     {/* Resultado */}
                     <div className="mt-6 flex flex-col gap-2">
                         <div className="k-kicker">{t.resultKicker}</div>
-                        <h2 className="text-white font-bold text-3xl md:text-4xl">{t.resultTitle}</h2>
+                        <h2 className="text-white font-bold text-3xl md:text-4xl"><Pal>{t.resultTitle}</Pal></h2>
                         <div className="k-divider mt-3"></div>
                     </div>
 
@@ -2906,7 +2928,7 @@
                         <div className="p-5 sm:p-8 md:p-10 flex flex-col gap-4 sm:gap-6">
                             <div className="flex flex-col gap-2">
                                 <span className="k-kicker">{t.welcomeTag}</span>
-                                <h2 className="text-2xl font-semibold text-white">{t.welcomeTitle}</h2>
+                                <h2 className="text-2xl font-semibold text-white"><Pal>{t.welcomeTitle}</Pal></h2>
                                 <div className="k-divider mt-3"></div>
                             </div>
                             <p className="text-[15px] text-white/85 font-light leading-7">{t.welcomeBody}</p>
@@ -3215,7 +3237,7 @@
                         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between w-full gap-3">
                             <div className="flex items-center gap-3 flex-shrink-0">
                                 {typeof KASTON_LOGO !== 'undefined' ? (
-                                    <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" width="231" height="130" style={{ height: 'clamp(55px, 10vw, 130px)', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))', flexShrink: 0 }} /></picture>
+                                    <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" width="231" height="130" style={{ height: '130px', width: 'auto', objectFit: 'contain', margin: '-33px 0', flexShrink: 0 }} /></picture>
                                 ) : (
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded bg-bronze text-graphite flex items-center justify-center font-bold">K</div>
@@ -3245,7 +3267,7 @@
                         {currentTab === 'projects' && (
                             (session || projects.length > 0)
                                 ? <ProjectsTab language={language} session={session} projects={projects} onEditProject={handleEditProject} onDeleteProject={handleDeleteProject} onQuoteProject={handleQuoteProject} onWhatsAppQuoteProject={handleWhatsAppQuoteProject} rates={rates} setCurrentTab={setCurrentTab} />
-                                : <div className="w-full flex-grow flex flex-col items-center justify-center p-8 mt-20 text-center animate-fade-in"><p className="text-white/50 tracking-widest uppercase mb-6 text-sm">{t.authReq}</p><h2 className="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-4">{t.loginToView}</h2><button onClick={() => setCurrentTab('profile')} className="k-btn bg-bronze hover:bg-bronzeLight text-graphite px-8 py-4 rounded-xl font-bold uppercase tracking-widest transition-colors cursor-pointer">{t.goToProfile}</button></div>
+                                : <div className="w-full flex-grow flex flex-col items-center justify-center p-8 mt-20 text-center animate-fade-in"><p className="text-white/50 tracking-widest uppercase mb-6 text-sm">{t.authReq}</p><h2 className="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-4"><Pal>{t.loginToView}</Pal></h2><button onClick={() => setCurrentTab('profile')} className="k-btn bg-bronze hover:bg-bronzeLight text-graphite px-8 py-4 rounded-xl font-bold uppercase tracking-widest transition-colors cursor-pointer">{t.goToProfile}</button></div>
                         )}
                         {currentTab === 'profile' && (
                             session ? <ProfileTab language={language} settings={settings} updateSettings={(newSets) => setSettings({ ...settings, ...newSets })} session={session} extraData={extraData} /> :
@@ -3516,7 +3538,7 @@
                         {/* Logo */}
                         <div className="flex justify-center">
                             {typeof KASTON_LOGO !== 'undefined'
-                                ? <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))' }} /></picture>
+                                ? <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', margin: '-96px 0' }} /></picture>
                                 : <div className="flex items-center gap-2"><div className="w-8 h-8 rounded bg-bronze text-graphite flex items-center justify-center font-bold text-lg">K</div><span className="text-xl font-bold tracking-wider text-white">KASTON</span></div>
                             }
                         </div>
@@ -4591,7 +4613,7 @@
                     {/* Modalidades */}
                     <section className="flex flex-col gap-8">
                         <div>
-                            <h1 className="text-white font-bold text-4xl md:text-5xl">{t.trTitle}</h1>
+                            <h1 className="text-white font-bold text-4xl md:text-5xl"><Pal>{t.trTitle}</Pal></h1>
                             <div className="k-divider mt-5"></div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
