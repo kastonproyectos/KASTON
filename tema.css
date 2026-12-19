@@ -71,6 +71,11 @@ html[data-claro] .sol-cota em{background:var(--surface)}
 .kf{display:block;white-space:nowrap;color:rgba(var(--w3),.2)}.kf.lleno{color:var(--white)}.kf .gold{color:inherit}.kg{display:inline-block}.kg span{display:inline-block;padding-right:.32em}
 .kcota{position:absolute;left:0;right:0;bottom:-.02em;height:.14em;border-inline:1px solid currentcolor;background:linear-gradient(currentcolor,currentcolor) center/100% 1px no-repeat;-webkit-text-stroke:0;transform-origin:50% 50%}
 #hero .container{padding-bottom:24px}#problema.prob{padding-top:clamp(56px,6vw,88px)}
+/* íconos: la mancha de color se mueve apenas, como tinta que respira; quieta con movimiento reducido o con la pausa */
+@keyframes tinta{0%,100%{transform:translate(3px,3px)}33%{transform:translate(1.2px,4.4px)}66%{transform:translate(4.5px,1.6px)}}
+@keyframes tinta-chica{0%,100%{transform:translate(1.5px,1.5px)}33%{transform:translate(.6px,2.2px)}66%{transform:translate(2.25px,.8px)}}
+.tinta{animation:tinta 7s ease-in-out infinite}.tinta.chica{animation-name:tinta-chica}
+html[data-quieto] .tinta{animation:none}@media (prefers-reduced-motion:reduce){.tinta{animation:none}}
 /* botón para detener el movimiento */
 .hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:#141414;color:#fff;cursor:pointer;opacity:0;pointer-events:none}
 .hero-pausa:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #fff;outline-offset:-5px}
