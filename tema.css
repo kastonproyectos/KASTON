@@ -71,11 +71,28 @@ html[data-claro] .sol-cota em{background:var(--surface)}
 .kf{display:block;white-space:nowrap;color:rgba(var(--w3),.2)}.kf.lleno{color:var(--white)}.kf .gold{color:inherit}.kg{display:inline-block}.kg span{display:inline-block;padding-right:.32em}
 .kcota{position:absolute;left:0;right:0;bottom:-.02em;height:.14em;border-inline:1px solid currentcolor;background:linear-gradient(currentcolor,currentcolor) center/100% 1px no-repeat;-webkit-text-stroke:0;transform-origin:50% 50%}
 #hero .container{padding-bottom:24px}#problema.prob{padding-top:clamp(56px,6vw,88px)}
-/* íconos: color dentro de la línea; el ícono sube y baja apenas, cada uno a su tiempo; quieto con movimiento reducido o con la pausa */
-@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-@keyframes flota-chica{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
-.flota{animation:flota 6.4s ease-in-out infinite}.flota.chica{animation-name:flota-chica}
-html[data-quieto] .flota{animation:none}@media (prefers-reduced-motion:reduce){.flota{animation:none}}
+/* íconos: color dentro de la línea; cada uno se mueve según lo que cuenta; quietos con movimiento reducido o con la pausa */
+.mueve,.mueve>*{transform-box:fill-box;transform-origin:50% 50%}
+.mov-quiebra{animation:k-golpe 4s ease-out infinite}.mov-quiebra .prob-grieta{stroke-dasharray:40;animation:k-grieta 4s ease-out infinite}
+@keyframes k-golpe{0%,30%,100%{transform:none}33%{transform:rotate(-5deg)}37%{transform:rotate(4deg)}41%{transform:rotate(-2deg)}45%{transform:none}}
+@keyframes k-grieta{0%,28%{stroke-dashoffset:40}42%,100%{stroke-dashoffset:0}}
+.mov-gota{animation:k-gota 3.2s cubic-bezier(.5,0,.5,1) infinite;transform-origin:50% 100%}
+@keyframes k-gota{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}60%{transform:translateY(3px) scale(1.1,.88)}72%{transform:translateY(1px) scale(.96,1.04)}}
+.mov-peso>:not(:last-child){animation:k-peso 3.6s ease-in infinite}
+@keyframes k-peso{0%,100%{transform:none}35%{transform:translateY(-6px)}50%{transform:none}56%{transform:translateY(-1.5px)}62%{transform:none}}
+.mov-blindaje,.mov-escudo{animation:k-late 3.4s ease-in-out infinite}.mov-escudo{animation-duration:4.2s}
+.mov-blindaje>:last-child{stroke-dasharray:22;animation:k-chulo 3.4s ease-out infinite}
+@keyframes k-late{0%,100%{transform:none}12%{transform:scale(1.1)}24%{transform:scale(.97)}34%{transform:none}}
+@keyframes k-chulo{0%,8%{stroke-dashoffset:22}30%,100%{stroke-dashoffset:0}}
+.mov-calor>.tinta{animation:k-mercurio 4s ease-in-out infinite}.mov-calor>:last-child{animation:k-ondas 2s ease-in-out infinite}
+@keyframes k-mercurio{0%,100%{clip-path:inset(40% 0 0 0)}50%{clip-path:inset(8% 0 0 0)}}
+@keyframes k-ondas{0%,100%{opacity:.3;transform:translateX(-3px)}50%{opacity:1;transform:none}}
+.mov-hoja{animation:k-hoja 4.4s ease-in-out infinite;transform-origin:15% 85%}
+@keyframes k-hoja{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg) translateY(-3px)}}
+.mov-doc line,.mov-doc polyline:last-child{stroke-dasharray:8;animation:k-renglon 4s ease-out infinite both}
+.mov-doc line:nth-of-type(1){animation-delay:.4s}.mov-doc line:nth-of-type(2){animation-delay:.8s}
+@keyframes k-renglon{0%,8%{stroke-dashoffset:-8}30%,100%{stroke-dashoffset:0}}
+html[data-quieto] .mueve,html[data-quieto] .mueve *{animation:none!important}@media (prefers-reduced-motion:reduce){.mueve,.mueve *{animation:none!important}}
 /* botón para detener el movimiento */
 .hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:#141414;color:#fff;cursor:pointer;opacity:0;pointer-events:none}
 .hero-pausa:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #fff;outline-offset:-5px}
