@@ -16,15 +16,20 @@ html[data-letra]:not([data-letra=hoy]) :is(.btn,.nav-links a.nav-cta){font-size:
 #capas .capas-clouds{background:radial-gradient(45% 22% at 18% 4%,rgba(120,126,130,.4),transparent 70%),radial-gradient(50% 20% at 78% 0%,rgba(110,116,120,.42),transparent 70%),radial-gradient(35% 16% at 52% 12%,rgba(130,136,140,.3),transparent 70%)}
 #capas .capas-roofpanel{background:linear-gradient(180deg,#e3e4e3,#eeeeec)}
 #capas .capas-eave{background:linear-gradient(180deg,#55585b,#3b3d40);border-top-color:rgba(255,255,255,.3)}
-#capas .capas-window{background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(255,255,255,.13) 13px 14px),linear-gradient(180deg,#2b3135,#41484d)}
 #capas .capas-stage,.capas--live .capas-stage{background:var(--surface)!important}
 #capas .capas-h{color:#141414}#capas .capas-p{color:#3d4042}
 /* color: solo en los íconos, en tonos tierra */
 :root{--c-azul:#7d9aa3;--c-verde:#8b9455;--c-amarillo:#dcaa4a;--c-rojo:#b5553f}
 :is(.prob-ico,.feat-ico){width:58px!important;height:58px!important;overflow:visible;stroke:var(--white)!important}
 svg[stroke="var(--gold)"]{stroke:var(--white);stroke-width:.8;overflow:visible}
-/* «Tu techo, sí.»: la sala cálida de siempre, de noche y con la lámpara prendida; por la ventana se ve el cielo gris de afuera */
-#capas .capas-home{--ext:#4a3426}#capas .capas-home .capas-h{color:#fff}#capas .capas-home .capas-p{color:#bcbcbc}
+/* «Tu techo, sí.»: la misma sala de siempre, en los tonos del sitio, con la lámpara prendida; por la ventana se ve el cielo gris de afuera */
+#capas .capas-home{background:linear-gradient(180deg,#f4f4f2 0%,#ebebe8 66%,#dfdfdb 100%)}
+#capas .capas-ceiling{background:repeating-linear-gradient(90deg,#d6d6d2 0 3px,#e9e9e6 3px 120px);box-shadow:0 12px 30px rgba(0,0,0,.07)}
+#capas .capas-glow{background:radial-gradient(55% 45% at 84% 28%,rgba(255,236,205,.75),rgba(255,236,205,.22) 50%,transparent 72%),radial-gradient(60% 18% at 55% 96%,rgba(0,0,0,.05),transparent 70%)}
+#capas .capas-lamp{background:#353535}#capas .capas-lamp span{background:#353535}#capas .capas-lamp span::after{background:radial-gradient(closest-side,#fff3dc,rgba(255,236,205,0))}
+#capas .capas-window{border-color:#353535;background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(60,66,70,.22) 13px 14px),linear-gradient(180deg,#c9cccd,#e3e4e3);box-shadow:none}#capas .capas-window::after{background:#353535}
+#capas .capas-sofa{background:#666;box-shadow:inset 0 10px 0 rgba(255,255,255,.12)}#capas .capas-sofa::before{background:#5a5a5a;box-shadow:inset 0 8px 0 rgba(255,255,255,.1)}
+#capas .capas-home .capas-h{color:#141414}#capas .capas-home .capas-p{color:#515151}
 /* el video de la instalación conserva su luz */
 .inst-stage{--white:#fff;--light:#f4f4f4;--muted:#bcbcbc;--w3:255,255,255;--k3:0,0,0;color:#fff}
 .btn-gold,.nav-links a.nav-cta:hover{background:var(--white)!important;border-color:var(--white)!important;color:var(--bg)!important}
@@ -65,7 +70,8 @@ html[data-claro] .sol-cota em{background:var(--surface)}
 [data-kt=cinta] .kt{contain:inline-size;overflow:hidden;line-height:1.12}.prob-giro [data-kt=cinta] .kt{width:100vw;margin-left:calc(50% - 50vw)}
 .kf{display:block;white-space:nowrap;color:rgba(var(--w3),.2)}.kf.lleno{color:var(--white)}.kf .gold{color:inherit}.kg{display:inline-block}.kg span{display:inline-block;padding-right:.32em}
 .kcota{position:absolute;left:0;right:0;bottom:-.02em;height:.14em;border-inline:1px solid currentcolor;background:linear-gradient(currentcolor,currentcolor) center/100% 1px no-repeat;-webkit-text-stroke:0;transform-origin:50% 50%}
+#hero .container{padding-bottom:24px}#problema.prob{padding-top:clamp(56px,6vw,88px)}
 /* botón para detener el movimiento */
-.hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:rgba(20,20,20,.62);color:#fff;cursor:pointer}
-.hero-pausa:hover{background:#141414}.hero-pausa:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:#141414;color:#fff;cursor:pointer;opacity:0;pointer-events:none}
+.hero-pausa:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #fff;outline-offset:-5px}
 .hero-pausa svg{width:20px;height:20px;fill:currentcolor}.hero-pausa[aria-pressed=true] .ic-pausa,.hero-pausa[aria-pressed=false] .ic-play{display:none}
