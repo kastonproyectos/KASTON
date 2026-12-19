@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-letra="nohemi" data-claro>
 
 <head>
     <meta charset="UTF-8">
@@ -15,16 +15,9 @@
     <meta name="twitter:title" content="KASTON | Cubiertas de Polímero Recuperado">
     <meta name="twitter:description" content="La primera cubierta de polímero recuperado diseñada para durar 500 años.">
     <meta name="twitter:image" content="real-roof-2.jpg">
-    <link rel="preload" as="image" href="portada.jpg" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="/fonts/nohemi.ttf" as="font" type="font/ttf" crossorigin>
     <style>
-        /* =============================================
-           CUSTOM PROPERTIES
-           ============================================= */
+        
         :root {
             --bg: #000000;
             --gold: #C18A68;
@@ -40,9 +33,7 @@
             --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        /* =============================================
-           RESET & BASE
-           ============================================= */
+        
         *,
         *::before,
         *::after {
@@ -66,9 +57,7 @@
             overflow-x: hidden;
         }
 
-        /* =============================================
-           TYPOGRAPHY
-           ============================================= */
+        
         h1,
         h2,
         h3,
@@ -106,9 +95,7 @@
             color: var(--gold);
         }
 
-        /* =============================================
-           LAYOUT HELPERS
-           ============================================= */
+        
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -145,10 +132,8 @@
             align-items: start;
         }
 
-        /* =============================================
-           NAVBAR
-           ============================================= */
-        /* Barra de avance: cuanto llevas recorrido del inicio */
+        
+        
         .scroll-progress {
             position: fixed;
             top: 0;
@@ -182,7 +167,7 @@
             background: rgba(0, 0, 0, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 1px 0 rgba(193, 138, 104, 0.15);
+            box-shadow: 0 1px 0  rgba(var(--g3), 0.15);
         }
 
         .navbar .container {
@@ -256,13 +241,13 @@
             display: none !important;
         }
 
-        /* Language Toggle */
+        
         .lang-toggle {
             display: flex;
             align-items: center;
             gap: 0;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(193, 138, 104, 0.25);
+            background: rgba(var(--w3), 0.06);
+            border: 1px solid  rgba(var(--g3), 0.25);
             border-radius: 6px;
             overflow: hidden;
             flex-shrink: 0;
@@ -288,10 +273,10 @@
 
         .lang-toggle button:hover:not(.active) {
             color: var(--white);
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(var(--w3), 0.06);
         }
 
-        /* Hamburger */
+        
         .hamburger {
             display: none;
             flex-direction: column;
@@ -328,9 +313,7 @@
             gap: 16px;
         }
 
-        /* =============================================
-           BUTTONS
-           ============================================= */
+        
         .btn {
             display: inline-block;
             font-family: var(--font-heading);
@@ -352,9 +335,9 @@
         }
 
         .btn-gold:hover {
-            background: #d49b76;
+            background: var(--cobre-claro);
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(193, 138, 104, 0.3);
+            box-shadow: 0 8px 30px  rgba(var(--g3), 0.3);
         }
 
         .btn-outline {
@@ -364,13 +347,11 @@
         }
 
         .btn-outline:hover {
-            background: rgba(193, 138, 104, 0.1);
+            background:  rgba(var(--g3), 0.1);
             transform: translateY(-2px);
         }
 
-        /* =============================================
-           HERO
-           ============================================= */
+        
         .hero {
             min-height: 100vh;
             display: flex;
@@ -429,7 +410,7 @@
             transform: scale(1.05);
         }
 
-        /* Gallery */
+        
         .gallery {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -442,7 +423,7 @@
             height: 260px;
             object-fit: cover;
             border-radius: 12px;
-            border: 1px solid rgba(193, 138, 104, 0.15);
+            border: 1px solid  rgba(var(--g3), 0.15);
             transition: transform 0.35s var(--ease);
         }
 
@@ -460,7 +441,7 @@
             }
         }
 
-        /* Specs grid */
+        
         .specs-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -470,7 +451,7 @@
 
         .spec-item {
             background: var(--surface);
-            border: 1px solid rgba(193, 138, 104, 0.12);
+            border: 1px solid  rgba(var(--g3), 0.12);
             border-left: 3px solid var(--gold);
             border-radius: 10px;
             padding: 20px 16px;
@@ -482,7 +463,7 @@
 
         .spec-item:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(193, 138, 104, 0.12);
+            box-shadow: 0 10px 30px  rgba(var(--g3), 0.12);
         }
 
         .spec-item .spec-val {
@@ -568,9 +549,7 @@
             font-weight: 300;
         }
 
-        /* =============================================
-           CARDS
-           ============================================= */
+        
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -579,8 +558,8 @@
 
         .card {
             background: var(--surface);
-            border: 1px solid rgba(193, 138, 104, 0.15);
-            border-left: 3px solid rgba(193, 138, 104, 0.4);
+            border: 1px solid  rgba(var(--g3), 0.15);
+            border-left: 3px solid  rgba(var(--g3), 0.4);
             border-radius: 12px;
             padding: 36px 28px;
             transition: border-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
@@ -592,7 +571,7 @@
             border-color: var(--gold);
             border-left-color: var(--gold);
             transform: translateY(-4px);
-            box-shadow: 0 14px 40px rgba(193, 138, 104, 0.14);
+            box-shadow: 0 14px 40px  rgba(var(--g3), 0.14);
         }
 
         .card-icon {
@@ -601,9 +580,7 @@
             margin-bottom: 20px;
         }
 
-        /* =============================================
-           MOMENTOS INTERACTIVOS: Problema / Solución
-           ============================================= */
+        
         .spot {
             position: relative;
             overflow: hidden;
@@ -613,7 +590,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(193, 138, 104, 0.18), transparent 70%);
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%),  rgba(var(--g3), 0.18), transparent 70%);
             opacity: 0;
             transition: opacity 0.4s ease;
             pointer-events: none;
@@ -629,7 +606,7 @@
             z-index: 1;
         }
 
-        /* Características: el visto se redibuja al pasar el cursor */
+        
         .shield-check {
             stroke-dasharray: 42;
             stroke-dashoffset: 0;
@@ -644,13 +621,13 @@
             to { stroke-dashoffset: 0; }
         }
 
-        /* Características: la onda de calor fluye y se atenúa */
+        
         .card:hover .insul-wave {
             stroke-dasharray: 6 3;
             animation: flowDash 1.1s linear infinite;
         }
 
-        /* Características: el ícono liviano flota */
+        
         .light-icon {
             transform-box: fill-box;
             transform-origin: center;
@@ -677,16 +654,14 @@
             line-height: 1.7;
         }
 
-        /* =============================================
-           FEATURE LIST
-           ============================================= */
+        
         .feature-list {
             list-style: none;
         }
 
         .feature-list li {
             padding: 16px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(var(--w3), 0.06);
             display: flex;
             align-items: flex-start;
             gap: 16px;
@@ -713,9 +688,7 @@
             font-size: 0.92rem;
         }
 
-        /* =============================================
-           COMPARISON TABLE
-           ============================================= */
+        
         .comp-table {
             width: 100%;
             min-width: 860px;
@@ -729,7 +702,7 @@
         .comp-table td {
             padding: 16px 20px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(var(--w3), 0.08);
         }
 
         .comp-table th {
@@ -753,7 +726,7 @@
         }
 
         .comp-table .kcol {
-            background: rgba(193, 138, 104, 0.08);
+            background:  rgba(var(--g3), 0.08);
             color: var(--white);
             font-weight: 600;
         }
@@ -762,7 +735,7 @@
             color: var(--muted);
         }
 
-        /* wordmark oficial, en blanco y por encima de su tamaño mínimo (96 px) */
+        
         .comp-wordmark {
             display: block;
             width: 96px;
@@ -771,29 +744,29 @@
         }
 
         .comp-table th.kcol {
-            border: 1px solid rgba(193, 138, 104, 0.45);
+            border: 1px solid  rgba(var(--g3), 0.45);
             border-bottom: 2px solid var(--gold);
             border-radius: 10px 10px 0 0;
         }
 
         .comp-table td.kcol {
-            border-left: 1px solid rgba(193, 138, 104, 0.45);
-            border-right: 1px solid rgba(193, 138, 104, 0.45);
+            border-left: 1px solid  rgba(var(--g3), 0.45);
+            border-right: 1px solid  rgba(var(--g3), 0.45);
         }
 
         .comp-table tbody tr:last-child td.kcol {
-            border-bottom: 1px solid rgba(193, 138, 104, 0.45);
+            border-bottom: 1px solid  rgba(var(--g3), 0.45);
         }
 
         .comp-table tbody tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(var(--w3), 0.02);
         }
 
         .comp-table tbody tr:hover td.kcol {
-            background: rgba(193, 138, 104, 0.12);
+            background:  rgba(var(--g3), 0.12);
         }
 
-        /* chulito y equis dibujados, no caracteres */
+        
         .comp-table .ok,
         .comp-table .no {
             display: inline-flex;
@@ -853,9 +826,7 @@
             font-weight: 600;
         }
 
-        /* =============================================
-           SWATCHES
-           ============================================= */
+        
         .swatch-row {
             display: flex;
             gap: 24px;
@@ -906,11 +877,8 @@
             color: var(--muted);
         }
 
-        /* =============================================
-           COLORES: vista previa interactiva
-           ============================================= */
-        /* Dos versiones de la MISMA foto, recoloreadas solo en el techo
-           (el fondo queda natural). Se cruzan con opacidad al elegir color. */
+        
+        
         .color-preview {
             position: relative;
             max-width: 760px;
@@ -918,7 +886,7 @@
             margin: 36px auto 0;
             border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(193, 138, 104, 0.18);
+            border: 1px solid  rgba(var(--g3), 0.18);
         }
 
         .cp-layer {
@@ -940,9 +908,9 @@
             position: absolute;
             left: 18px;
             bottom: 16px;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(var(--k3), 0.6);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(193, 138, 104, 0.35);
+            border: 1px solid  rgba(var(--g3), 0.35);
             border-radius: 999px;
             padding: 8px 18px;
             font-family: var(--font-heading);
@@ -967,7 +935,7 @@
         .swatch.active {
             border-color: var(--gold);
             transform: translateY(-4px);
-            box-shadow: 0 14px 40px rgba(193, 138, 104, 0.18);
+            box-shadow: 0 14px 40px  rgba(var(--g3), 0.18);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -976,9 +944,7 @@
             }
         }
 
-        /* =============================================
-           CTA SECTION
-           ============================================= */
+        
         .cta-section {
             text-align: center;
             padding: 100px 0 60px;
@@ -1007,16 +973,14 @@
             margin-bottom: 40px;
         }
 
-        /* =============================================
-           FOOTER
-           ============================================= */
+        
         .footer {
             text-align: center;
             padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(var(--w3), 0.06);
         }
 
-        /* Mapa del sitio */
+        
         .footer-map {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1025,7 +989,7 @@
             max-width: 860px;
             margin: 36px auto 0;
             padding-top: 34px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            border-top: 1px solid rgba(var(--w3), 0.07);
         }
 
         .footer-col h4 {
@@ -1084,9 +1048,9 @@
             gap: 12px;
             margin-top: 20px;
             padding: 15px 32px;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border: 1.5px solid rgba(var(--w3), 0.35);
             border-radius: 100px;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(var(--w3), 0.04);
             color: var(--white);
             text-decoration: none;
             font-family: var(--font-heading);
@@ -1116,9 +1080,7 @@
             }
         }
 
-        /* =============================================
-           ANIMATIONS
-           ============================================= */
+        
         .fade-in {
             opacity: 0;
             transform: translateY(28px);
@@ -1146,9 +1108,7 @@
             transition-delay: 0.4s;
         }
 
-        /* =============================================
-           RESPONSIVE
-           ============================================= */
+        
         @media (max-width: 900px) {
             :root {
                 --nav-height: 90px;
@@ -1168,12 +1128,12 @@
                 top: var(--nav-height);
                 left: 0;
                 right: 0;
-                background: rgba(0, 0, 0, 0.96);
+                background: rgba(var(--k3), 0.96);
                 backdrop-filter: blur(16px);
                 flex-direction: column;
                 padding: 20px 32px 28px;
                 gap: 16px;
-                border-bottom: 1px solid rgba(193, 138, 104, 0.15);
+                border-bottom: 1px solid  rgba(var(--g3), 0.15);
             }
 
             .nav-links.open {
@@ -1227,11 +1187,7 @@
             }
         }
 
-        /* =============================================
-           CAPAS — exterior / techo / familia
-           Por defecto se ve estática (sin JS, movimiento reducido o
-           equipo lento). El JS agrega .capas--live para animarla con el scroll.
-           ============================================= */
+        
         #capas {
             padding: 0;
             background: #000000;
@@ -1284,7 +1240,7 @@
             margin-top: 18px;
         }
 
-        /* --- Capa 1: cielo --- */
+        
         .capas-sky {
             background: linear-gradient(180deg, #000000 0%, #04070b 55%, #0a0f16 100%);
         }
@@ -1298,7 +1254,7 @@
                 radial-gradient(35% 16% at 52% 12%, rgba(48, 56, 68, 0.22), transparent 70%);
         }
 
-        /* Granizo quieto para la versión estática */
+        
         .capas:not(.capas--live) .capas-sky::after {
             content: '';
             position: absolute;
@@ -1315,7 +1271,7 @@
             justify-content: center;
         }
 
-        /* --- Capa 2: tejas K-LOCK --- */
+        
         .capas-roofpanel {
             background: linear-gradient(180deg, #0a0f16 0%, #05080c 45%, #000000 100%);
         }
@@ -1336,11 +1292,11 @@
             transform: rotateX(46deg);
             transform-origin: 50% 100%;
             overflow: hidden;
-            /* manto asfáltico: la base sobre la que se instala */
+            
             background: #0d0d0e repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 255, 255, 0.025) 22px 23px);
         }
 
-        /* teja Cola de Castor: punta redonda abajo; la hilera de arriba tapa su parte alta */
+        
         .capas-tile {
             position: absolute;
             background: linear-gradient(180deg, #26292c 0%, #313438 55%, #45494e 90%, #2b2d30 100%);
@@ -1360,7 +1316,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Sin granizo el cielo queda vacío: panel al 65 % y las tejas del mismo tamaño */
+        
         .capas:not(.capas--live) .capas-roofpanel {
             height: clamp(364px, 60vh, 585px);
         }
@@ -1374,7 +1330,7 @@
             height: 11%;
         }
 
-        /* --- Capa 3: interior --- */
+        
         .capas-home {
             background: linear-gradient(180deg, #130d09 0%, #0c0806 65%, #000000 100%);
         }
@@ -1483,7 +1439,7 @@
             top: max(24%, calc(var(--nav-height) + 40px));
         }
 
-        /* --- Modo animado --- */
+        
         .capas-hail {
             display: none;
         }
@@ -1549,9 +1505,7 @@
             }
         }
 
-        /* =============================================
-           CARACTERÍSTICAS — tres razones, cada una con su dato
-           ============================================= */
+        
         .feat-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1564,13 +1518,13 @@
             flex-direction: column;
             padding: 36px 32px 0;
             background: var(--surface);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(var(--w3), 0.07);
             border-radius: 12px;
             transition: border-color 0.3s, transform 0.3s var(--ease);
         }
 
         .feat-item:hover {
-            border-color: rgba(193, 138, 104, 0.45);
+            border-color:  rgba(var(--g3), 0.45);
             transform: translateY(-4px);
         }
 
@@ -1605,7 +1559,7 @@
         .feat-dato {
             margin: 28px -32px 0;
             padding: 22px 32px 26px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            border-top: 1px solid rgba(var(--w3), 0.07);
         }
 
         .feat-dato b {
@@ -1624,9 +1578,7 @@
             color: var(--muted);
         }
 
-        /* =============================================
-           FICHA TÉCNICA — hoja de datos en dos columnas
-           ============================================= */
+        
         .ficha-head {
             max-width: 760px;
         }
@@ -1653,7 +1605,7 @@
             font-weight: 600;
             letter-spacing: 0.16em;
             color: var(--gold);
-            border-bottom: 1px solid rgba(193, 138, 104, 0.5);
+            border-bottom: 1px solid  rgba(var(--g3), 0.5);
         }
 
         .ficha-col dl div {
@@ -1662,7 +1614,7 @@
             align-items: baseline;
             gap: 24px;
             padding: 16px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid rgba(var(--w3), 0.07);
         }
 
         .ficha-col dt {
@@ -1696,9 +1648,7 @@
             font-weight: 600;
         }
 
-        /* =============================================
-           COTIZAR — riel de cuatro pasos
-           ============================================= */
+        
         .pasos {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1706,7 +1656,7 @@
             margin-top: 64px;
             list-style: none;
             text-align: left;
-            border-top: 1px solid rgba(193, 138, 104, 0.35);
+            border-top: 1px solid  rgba(var(--g3), 0.35);
         }
 
         .paso {
@@ -1764,7 +1714,7 @@
                 gap: 32px;
                 padding-left: 30px;
                 border-top: 0;
-                border-left: 1px solid rgba(193, 138, 104, 0.35);
+                border-left: 1px solid  rgba(var(--g3), 0.35);
             }
 
             .paso {
@@ -1790,9 +1740,7 @@
             }
         }
 
-        /* =============================================
-           PROBLEMA — idea grande, tres fallas y el giro
-           ============================================= */
+        
         #problema {
             padding-bottom: 0;
         }
@@ -1820,7 +1768,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             margin-top: 72px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(var(--w3), 0.12);
         }
 
         .prob-item {
@@ -1829,7 +1777,7 @@
 
         .prob-item + .prob-item {
             padding-left: 36px;
-            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 1px solid rgba(var(--w3), 0.08);
         }
 
         .prob-num {
@@ -1883,14 +1831,14 @@
             line-height: 1.6;
         }
 
-        /* foto real de una cubierta instalada, oscurecida para que el texto mande */
+        
         .prob-giro {
             margin-top: 120px;
             padding: clamp(110px, 16vw, 190px) 0;
             text-align: center;
             background:
-                linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 28%, rgba(0, 0, 0, 0.6) 72%, #0a0f16 100%),
-                url('obra-textura-escamas.jpg') center / cover no-repeat;
+                linear-gradient(180deg, var(--bg) 0%, rgba(var(--k3), 0.6) 28%, rgba(var(--k3), 0.6) 72%, #0a0f16 100%),
+                none center / cover no-repeat;
         }
 
         .prob-giro-cita {
@@ -1915,9 +1863,7 @@
             color: var(--light);
         }
 
-        /* =============================================
-           SOLUCIÓN — el material, tres cifras y la pieza
-           ============================================= */
+        
         .sol-intro {
             display: grid;
             grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -1948,7 +1894,7 @@
         }
 
         .sol-datos {
-            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 1px solid rgba(var(--w3), 0.12);
         }
 
         .sol-dato {
@@ -1956,7 +1902,7 @@
         }
 
         .sol-dato + .sol-dato {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(var(--w3), 0.08);
         }
 
         .sol-dato b {
@@ -1989,8 +1935,8 @@
             grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr);
             margin-top: 80px;
             min-height: 440px;
-            background: #000;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg);
+            border: 1px solid rgba(var(--w3), 0.08);
             border-radius: 12px;
             overflow: hidden;
         }
@@ -2000,10 +1946,10 @@
             align-items: center;
             justify-content: center;
             padding: 40px 24px;
-            background: radial-gradient(circle at 45% 42%, #1d1d1d 0%, #000 68%);
+            background: radial-gradient(circle at 45% 42%, var(--surface) 0%, var(--bg) 68%);
         }
 
-        /* la teja con sus medidas, como un plano */
+        
         .sol-pieza {
             position: relative;
             margin: 0;
@@ -2021,7 +1967,7 @@
         .sol-cota::before,
         .sol-cota::after {
             position: absolute;
-            background: rgba(255, 255, 255, 0.45);
+            background: rgba(var(--w3), 0.45);
         }
 
         .sol-cota::before,
@@ -2074,7 +2020,7 @@
             letter-spacing: 0.08em;
             white-space: nowrap;
             color: var(--gold);
-            background: #000;
+            background: var(--bg);
             transform: translate(-50%, -50%);
         }
 
@@ -2107,7 +2053,7 @@
             margin-top: 28px;
             padding-top: 24px;
             list-style: none;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(var(--w3), 0.08);
         }
 
         .sol-specs b {
@@ -2141,7 +2087,7 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--light);
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(var(--k3), 0.6);
         }
 
         @media (max-width: 900px) {
@@ -2157,7 +2103,7 @@
             }
 
             .prob-item + .prob-item {
-                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                border-top: 1px solid rgba(var(--w3), 0.08);
             }
 
             .prob-num,
@@ -2188,9 +2134,7 @@
             }
         }
 
-        /* =============================================
-           INSTALACIÓN — animación capa por capa
-           ============================================= */
+        
         .inst-head {
             align-items: center;
         }
@@ -2198,7 +2142,7 @@
         .inst-klock {
             padding: 28px 30px;
             background: var(--surface);
-            border: 1px solid rgba(193, 138, 104, 0.12);
+            border: 1px solid  rgba(var(--g3), 0.12);
             border-left: 3px solid var(--gold);
             border-radius: 10px;
         }
@@ -2248,7 +2192,7 @@
             object-fit: cover;
         }
 
-        /* sombra suave detrás del texto, para que se lea sobre el cielo y el jardín */
+        
         .inst-lienzo::after {
             content: '';
             position: absolute;
@@ -2286,7 +2230,7 @@
             transition: opacity 0.2s, transform 0.2s;
         }
 
-        /* el texto nuevo entra cuando el anterior ya salió, para que no se crucen */
+        
         .inst-cap.on {
             opacity: 1;
             transform: none;
@@ -2408,7 +2352,7 @@
             outline-offset: 2px;
         }
 
-        /* en celular el texto va debajo del dibujo, no encima */
+        
         @media (max-width: 760px) {
             .inst-lienzo {
                 aspect-ratio: 4 / 3;
@@ -2438,7 +2382,7 @@
             }
         }
 
-        /* el menú cabe en una sola línea en pantallas medianas */
+        
         .nav-links a {
             white-space: nowrap;
         }
@@ -2459,7 +2403,7 @@
             }
         }
 
-        /* celular: el menú abierto tapa toda la pantalla, sin que el texto de atrás se cuele */
+        
         @media (max-width: 900px) {
             .nav-links {
                 height: calc(100vh - var(--nav-height));
@@ -2468,7 +2412,7 @@
                 gap: 22px;
                 padding: 36px 32px 48px;
                 overflow-y: auto;
-                background: #000;
+                background: var(--bg);
                 -webkit-backdrop-filter: none;
                 backdrop-filter: none;
             }
@@ -2478,7 +2422,7 @@
             }
         }
 
-        /* celular angosto: el idioma y el menú caben sin pegarse al borde */
+        
         @media (max-width: 480px) {
             .nav-right {
                 gap: 10px;
@@ -2489,14 +2433,14 @@
             }
         }
 
-        /* celular: las tarjetas de precios respiran sin tanto relleno */
+        
         @media (max-width: 600px) {
             #modelo-comercial .spec-item {
                 padding: 32px 22px !important;
             }
         }
 
-        /* celular: el texto de la animación arranca siempre a la misma altura */
+        
         @media (max-width: 760px) {
             .inst-cap {
                 align-self: start;
@@ -2504,6 +2448,7 @@
         }
     </style>
     <link rel="stylesheet" href="/premium.css">
+    <link rel="stylesheet" href="/tema.css">
     <!-- Respaldo: si el navegador no ejecuta JS, mostrar todo el contenido igual -->
     <noscript>
         <style>.fade-in{opacity:1 !important;transform:none !important;}</style>
@@ -2655,7 +2600,7 @@
      ================================================ -->
     <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="#hero" class="nav-logo"><img src="logo-kaston.webp" alt="KASTON" class="nav-logo-img"></a>
+            <a href="#hero" class="nav-logo"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#solucion" data-i18n="nav.solucion">Nuestras tejas</a></li>
                 <li><a href="#instalacion" data-i18n="nav.instalacion">¿Cómo se instala?</a></li>
@@ -2680,18 +2625,9 @@
      HERO
      ================================================ -->
     <section class="hero" id="hero">
-        <div class="hero-bg">
-            <video class="active" autoplay muted loop playsinline poster="portada.jpg">
-                <source src="portada-celular.mp4" type="video/mp4" media="(max-width: 600px)">
-                <source src="portada.mp4" type="video/mp4">
-            </video>
-        </div>
+        <div class="hero-bg"><video muted playsinline loop preload="auto" poster="dron.jpg" aria-hidden="true"><source src="dron-celular.mp4" type="video/mp4" media="(max-width: 600px)"><source src="dron.mp4" type="video/mp4"></video><canvas id="cv1" aria-hidden="true"></canvas><button class="hero-pausa" type="button" aria-pressed="false" aria-label="Pausar animación"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-pausa"><rect x="6.5" y="5" width="4" height="14"/><rect x="13.5" y="5" width="4" height="14"/></g><path class="ic-play" d="M8 5v14l11-7z"/></svg></button></div>
         <div class="container">
-            <div class="fade-in" style="margin-bottom:28px;">
-                <img src="isotipo.webp" alt="KASTON" style="height:160px; width:auto;">
-            </div>
-            <div class="hero-subtitle fade-in fade-in-d1" data-i18n="hero.subtitle">INNOVACIÓN PARA SIEMPRE</div>
-            <h1 class="fade-in fade-in-d2">KASTON</h1>
+            <h1 class="oculto" id="frase-sr">KASTON. Tejas que duran toda la vida. Un techo. Una sola vez. Para siempre.</h1>
             <p class="hero-tagline fade-in fade-in-d3" data-i18n-html="hero.tagline">
                 La primera cubierta de polímero recuperado diseñada para durar <strong style="color:var(--gold);">500
                     años.</strong>
@@ -2735,19 +2671,19 @@
             <div class="prob-grid fade-in fade-in-d2">
                 <div class="prob-item">
                     <span class="prob-num">01</span>
-                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10z"/><path class="prob-grieta" d="M25 8l-4 10 6 6-5 9 3 7"/></svg>
+                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10z" transform="translate(3 3)" style="fill:var(--c-rojo);stroke:none"/><path d="M10 8h28v32H10z"/><path class="prob-grieta" d="M25 8l-4 10 6 6-5 9 3 7"/></svg>
                     <h3 data-i18n="prob.card1.title">Se quiebran</h3>
                     <p data-i18n="prob.card1.desc">Con el granizo, en el transporte o cuando alguien se para encima. Muchas llegan rotas a la obra.</p>
                 </div>
                 <div class="prob-item">
                     <span class="prob-num">02</span>
-                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 9 12 15 12 22a12 12 0 0 1-24 0c0-7 5-13 12-22z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg>
+                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 9 12 15 12 22a12 12 0 0 1-24 0c0-7 5-13 12-22z" transform="translate(3 3)" style="fill:var(--c-azul);stroke:none"/><path d="M24 6c7 9 12 15 12 22a12 12 0 0 1-24 0c0-7 5-13 12-22z"/><path d="M18 30a6 6 0 0 0 6 6"/></svg>
                     <h3 data-i18n="prob.card2.title">Absorben humedad</h3>
                     <p data-i18n="prob.card2.desc">Y detrás de la humedad llegan el moho y las goteras que dañan tu casa por dentro.</p>
                 </div>
                 <div class="prob-item">
                     <span class="prob-num">03</span>
-                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 40l5-22h14l5 22z"/><path d="M19 18v-3a5 5 0 0 1 10 0v3"/><path d="M6 44h36"/></svg>
+                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 40l5-22h14l5 22z" transform="translate(3 3)" style="fill:var(--c-amarillo);stroke:none"/><path d="M12 40l5-22h14l5 22z"/><path d="M19 18v-3a5 5 0 0 1 10 0v3"/><path d="M6 44h36"/></svg>
                     <h3 data-i18n="prob.card3.title">Pesan toneladas</h3>
                     <p data-i18n="prob.card3.desc">El barro carga cerca de 44,5 kg por m². Tu estructura tiene que ser más grande y más cara.</p>
                 </div>
@@ -2758,7 +2694,7 @@
         <div class="prob-giro">
             <div class="container">
                 <p class="prob-giro-cita fade-in" data-i18n="prob.quote">Todo lo que has comprado en tu vida todavía existe en la tierra.</p>
-                <p class="prob-giro-titulo fade-in fade-in-d1" data-i18n="prob.eternal">El plástico es eterno.</p>
+                <p class="prob-giro-titulo fade-in fade-in-d1" data-i18n="prob.eternal">El plástico es casi eterno.</p>
                 <p class="prob-giro-sub fade-in fade-in-d2" data-i18n-html="prob.decision">En KASTON decidimos que tu techo <span class="gold">también debería serlo.</span></p>
             </div>
         </div>
@@ -2858,19 +2794,19 @@
 
             <div class="feat-grid fade-in fade-in-d1">
                 <article class="feat-item">
-                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
+                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z" transform="translate(3 3)" style="fill:var(--c-azul);stroke:none"/><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
                     <h3 data-i18n="feat.card1.title">Blindaje total</h3>
                     <p data-i18n="feat.card1.desc">¿Granizo? ¿Pisar el techo? ¿Golpes? Nuestras tejas absorben el impacto sin quebrarse. Cero mermas en obra.</p>
                     <div class="feat-dato"><b data-i18n="feat.d1.v">18 años</b><span data-i18n="feat.d1">comprobados sin una teja rota</span></div>
                 </article>
                 <article class="feat-item">
-                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M24 17v14"/><path d="M34 12h6M34 18h4M34 24h6"/></svg>
+                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z" transform="translate(3 3)" style="fill:var(--c-rojo);stroke:none"/><path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M24 17v14"/><path d="M34 12h6M34 18h4M34 24h6"/></svg>
                     <h3 data-i18n="feat.card2.title">Aislamiento superior</h3>
                     <p data-i18n="feat.card2.desc">A diferencia del zinc, que convierte tu casa en un horno, nuestro polímero denso aísla mejor la temperatura y el ruido.</p>
                     <div class="feat-dato"><b>8 mm</b><span data-i18n="feat.d2">de polímero macizo</span></div>
                 </article>
                 <article class="feat-item">
-                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 8C24 8 13 18 12 36l-4 4"/><path d="M12 36c11 0 21-8 28-28"/><path d="M18 29h9M23 21h8"/></svg>
+                    <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M40 8C24 8 13 18 12 36c11 0 21-8 28-28z" transform="translate(3 3)" style="fill:var(--c-verde);stroke:none"/><path d="M40 8C24 8 13 18 12 36l-4 4"/><path d="M12 36c11 0 21-8 28-28"/><path d="M18 29h9M23 21h8"/></svg>
                     <h3 data-i18n="feat.card3.title">Ultra liviana</h3>
                     <p data-i18n="feat.card3.desc">Mucho más livianas que el barro o el cemento, reduciendo costos en la estructura de madera o metal de tu casa.</p>
                     <div class="feat-dato"><b data-i18n="feat.d3.v">12,6 kg</b><span data-i18n="feat.d3">por m²</span></div>
@@ -3039,9 +2975,9 @@
             <div class="specs-grid fade-in fade-in-d1"
                 style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top:40px; text-align:center; max-width: 1000px; margin-left: auto; margin-right: auto;">
                 <div class="spec-item"
-                    style="padding:48px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; transition: all 0.3s ease;">
+                    style="padding:48px; border: 1px solid rgba(var(--w3),.14); border-radius: 12px; transition: all 0.3s ease;">
                     <div
-                        style="font-size: 1rem; color: rgba(255,255,255,0.5); font-family: var(--font-heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;" data-i18n="svc.card1.label">
+                        style="font-size: 1rem; color: rgba(var(--w3),.62); font-family: var(--font-heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;" data-i18n="svc.card1.label">
                         Solo Tejas (Suministro)</div>
                     <div
                         style="font-size: 3.5rem; font-weight: 700; color: var(--white); font-family: var(--font-heading); line-height:1;">
@@ -3052,7 +2988,7 @@
                 <div class="spec-item"
                     style="padding:48px; border: 2px solid var(--gold); border-radius: 12px; box-shadow: 0 10px 30px rgba(193, 138, 104, 0.2);">
                     <div
-                        style="font-size: 1rem; color: rgba(255,255,255,0.5); font-family: var(--font-heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;" data-i18n="svc.card2.label">
+                        style="font-size: 1rem; color: rgba(var(--w3),.62); font-family: var(--font-heading); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;" data-i18n="svc.card2.label">
                         Todo Costo (Instalado)</div>
                     <div
                         style="font-size: 3.5rem; font-weight: 700; color: var(--gold); font-family: var(--font-heading); line-height:1;">
@@ -3068,7 +3004,7 @@
                 <div class="spec-item" style="padding: 40px; text-align:left;">
                     <div style="width:48px; height:48px; margin-bottom:24px;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                            stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" transform="translate(1.5 1.5)" style="fill:var(--c-amarillo);stroke:none"/>
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                             <polyline points="14 2 14 8 20 8"></polyline>
                             <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -3087,7 +3023,7 @@
                 <div class="spec-item" style="padding: 40px; text-align:left;">
                     <div style="width:48px; height:48px; margin-bottom:24px;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
+                            stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" transform="translate(1.5 1.5)" style="fill:var(--c-verde);stroke:none"/>
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                     </div>
@@ -3158,7 +3094,7 @@
                     <thead>
                         <tr>
                             <th style="text-align:left;" data-i18n="comp.th.criteria">Criterio</th>
-                            <th class="kcol"><img class="comp-wordmark" src="kaston-wordmark.png" alt="KASTON" width="96" height="26"></th>
+                            <th class="kcol"><img class="comp-wordmark" src="kaston-wordmark-claro.png" alt="KASTON" width="96" height="26"></th>
                             <th data-i18n="comp.th.clay">Teja de Barro</th>
                             <th>Zinc</th>
                             <th data-i18n="comp.th.slate">Pizarra</th>
@@ -3219,7 +3155,7 @@
     <section class="cta-section" id="cta">
         <div class="container">
             <div class="fade-in" style="margin-bottom:24px;">
-                <img src="isotipo.webp" alt="KASTON" style="height:120px; width:auto;">
+                <img src="isotipo-claro.webp" alt="KASTON" style="height:120px; width:auto;">
             </div>
             <h2 class="fade-in" data-i18n-html="cta.title">¿Listo para Blindar <span class="gold">tu Hogar?</span></h2>
             <p class="tagline fade-in fade-in-d1" data-i18n="cta.tagline">COTIZA TU PROYECTO HOY Y OLVÍDATE DE CAMBIAR
@@ -3289,6 +3225,7 @@
             var portada = document.querySelector('.hero-bg video');
             function arrancar() {
                 portada.play().then(function () {
+                    if (!(typeof Kin !== "undefined" && Kin.portada && Kin.portada.vivo)) portada.pause();
                     document.removeEventListener('click', arrancar);
                     document.removeEventListener('touchend', arrancar);
                 }).catch(function () {});
@@ -3381,7 +3318,7 @@
                     'prob.label': 'El problema',
                     'prob.title': 'Los techos no tienen por qué tener <span class="gold">fecha de vencimiento.</span>',
                     'prob.quote': 'Todo lo que has comprado en tu vida todavía existe en la tierra.',
-                    'prob.eternal': 'El plástico es eterno.',
+                    'prob.eternal': 'El plástico es casi eterno.',
                     'prob.decision': 'En KASTON decidimos que tu techo <span class="gold">también debería serlo.</span>',
                     'prob.fragile': 'Pero las tejas de barro y fibrocemento la tienen, por una falla de diseño: <strong>son frágiles.</strong>',
                     'prob.card1.title': 'Se quiebran',
@@ -3598,7 +3535,7 @@
                     'prob.label': 'The problem',
                     'prob.title': 'Roofs don\'t have to come with an <span class="gold">expiration date.</span>',
                     'prob.quote': 'Everything you\'ve ever bought still exists somewhere on Earth.',
-                    'prob.eternal': 'Plastic is eternal.',
+                    'prob.eternal': 'Plastic is almost eternal.',
                     'prob.decision': 'At KASTON we decided your roof <span class="gold">should be too.</span>',
                     'prob.fragile': 'But clay and fiber-cement tiles do, because of a design flaw: <strong>they\'re fragile.</strong>',
                     'prob.card1.title': 'They break',
@@ -4160,7 +4097,7 @@
                     ctx.moveTo(h.x - h.vx * 0.03, h.y - h.vy * 0.03);
                     ctx.lineTo(h.x, h.y);
                 }
-                ctx.strokeStyle = 'rgba(214,226,240,0.22)';
+                ctx.strokeStyle = 'rgba(70,78,84,0.38)';
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
 
@@ -4180,7 +4117,7 @@
                     ctx.moveTo(b.x + 0.9, b.y);
                     ctx.arc(b.x, b.y, 0.9, 0, 6.2832);
                 }
-                ctx.fillStyle = 'rgba(226,234,244,0.85)';
+                ctx.fillStyle = 'rgba(90,98,104,0.8)';
                 ctx.fill();
             }
 
@@ -4251,6 +4188,9 @@
         })();
     </script>
     <script src="instalacion.js" defer></script>
+<script src="/kin.js"></script>
+    <script src="/titulos.js"></script>
+    <script src="/portada.js"></script>
 </body>
 
 </html>

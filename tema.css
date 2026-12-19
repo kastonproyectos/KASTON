@@ -1,0 +1,71 @@
+/* KASTON · tema claro (dic 2026): blanco, Negro Grafito y Gris Basalto; letra Nohemi. */
+:root{--bg:#ffffff;--white:#141414;--light:#202020;--muted:#515151;--surface:#f4f4f4;--surface-light:#ededed;--gold:#666666;--gold-dark:#949494;--cobre-claro:#575757;--sobre:#ffffff;--ext:#a6a6a6;--k3:255,255,255;--w3:20,20,20;--g3:102,102,102;--font-heading:'NohemiT',sans-serif;--font-body:'Nohemi',sans-serif;--hw:500;--tt:none;--ls:-.035em;--an-f:'Nohemi',sans-serif;color-scheme:light}
+@font-face{font-family:Nohemi;src:url(/fonts/nohemi.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:NohemiT;src:url(/fonts/nohemi.ttf) format('truetype');font-weight:100 900;size-adjust:80%;font-display:swap}
+:root{--linea:rgba(var(--w3),.12);--linea-fuerte:rgba(var(--w3),.3);--linea-cobre:rgba(var(--g3),.5)}
+.navbar.scrolled{background:rgba(var(--k3),.9)}
+html[data-claro] a[href^="https://wa.me"][style*="position:fixed"]{background:var(--white)!important}
+html:is([data-letra=nohemi],[data-letra=r8]) body{letter-spacing:.008em}
+/* letra nueva en el sitio: misma estructura, solo cambia cómo se escribe */
+html[data-letra]:not([data-letra=hoy]) :is(h1,h2,h3,h4,.prob-giro-titulo,.capas-h,.sol-giro,.inst-klock-nombre,.inst-cap h3){text-transform:var(--tt)!important;letter-spacing:var(--ls)!important;font-weight:var(--hw)!important}
+html[data-letra]:not([data-letra=hoy]) :is(.section-label,.btn,.nav-cta,.hero-subtitle,.comp-table th,.color-preview-tag,.cta-section .tagline,.footer-col h4,.footer .footer-brand,.footer-instagram,.ficha-sub,.ficha-col h3,.prob-num,.paso-num,.inst-num,.sol-cota em,.lang-toggle button,.hero-stat .label,.sol-dato small,.swatch-info h4,#modelo-comercial .specs-grid .spec-item>div:nth-child(1)){font-family:var(--font-body)!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important;font-size:max(1em,.92rem)!important}
+html[data-letra]:not([data-letra=hoy]) :is(.btn,.nav-links a.nav-cta){font-size:1rem!important}
+/* la escena del clima, de día: cielo nublado y casa clara; lo único oscuro es el techo */
+#capas{background:var(--surface)!important}
+#capas .capas-sky{background:linear-gradient(180deg,#c9cccd,#e3e4e3)}
+#capas .capas-clouds{background:radial-gradient(45% 22% at 18% 4%,rgba(120,126,130,.4),transparent 70%),radial-gradient(50% 20% at 78% 0%,rgba(110,116,120,.42),transparent 70%),radial-gradient(35% 16% at 52% 12%,rgba(130,136,140,.3),transparent 70%)}
+#capas .capas-roofpanel{background:linear-gradient(180deg,#e3e4e3,#eeeeec)}
+#capas .capas-eave{background:linear-gradient(180deg,#55585b,#3b3d40);border-top-color:rgba(255,255,255,.3)}
+#capas .capas-window{background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(255,255,255,.13) 13px 14px),linear-gradient(180deg,#2b3135,#41484d)}
+#capas .capas-stage,.capas--live .capas-stage{background:var(--surface)!important}
+#capas .capas-h{color:#141414}#capas .capas-p{color:#3d4042}
+/* color: solo en los íconos, en tonos tierra */
+:root{--c-azul:#7d9aa3;--c-verde:#8b9455;--c-amarillo:#dcaa4a;--c-rojo:#b5553f}
+:is(.prob-ico,.feat-ico){width:58px!important;height:58px!important;overflow:visible;stroke:var(--white)!important}
+svg[stroke="var(--gold)"]{stroke:var(--white);stroke-width:.8;overflow:visible}
+/* «Tu techo, sí.»: la sala cálida de siempre, de noche y con la lámpara prendida; por la ventana se ve el cielo gris de afuera */
+#capas .capas-home{--ext:#4a3426}#capas .capas-home .capas-h{color:#fff}#capas .capas-home .capas-p{color:#bcbcbc}
+/* el video de la instalación conserva su luz */
+.inst-stage{--white:#fff;--light:#f4f4f4;--muted:#bcbcbc;--w3:255,255,255;--k3:0,0,0;color:#fff}
+.btn-gold,.nav-links a.nav-cta:hover{background:var(--white)!important;border-color:var(--white)!important;color:var(--bg)!important}
+.btn-gold:hover{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--sobre)!important}
+.btn-outline,.nav-links a.nav-cta{color:var(--white)!important;border-color:rgba(var(--w3),.45)!important}
+html[data-claro] .sol-teja-foto{background:var(--surface)!important}
+html[data-claro] .sol-pieza img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.28))}
+html[data-claro] .sol-cota em{background:var(--surface)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* portada: el techo de Escamas de lado a lado y debajo, en claro, lo que hay que saber */
+.navbar,.navbar.scrolled{background:rgba(var(--k3),.94)!important}
+.hero{display:block!important;min-height:0!important;padding:var(--nav-height) 0 0!important;text-align:left!important}
+.hero-bg::after,.hero::after{display:none!important}
+.hero-bg{position:relative!important;height:clamp(330px,calc(100svh - var(--nav-height) - 230px),760px);background:#353535}
+.hero-bg video{opacity:1!important;transform:none!important;filter:none!important}#cv1{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hero .container{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:36px 64px;align-items:center;padding-top:44px;padding-bottom:64px}
+.hero-tagline{max-width:27ch!important;margin:0!important;font-size:clamp(1.5rem,2.5vw,2.3rem)!important;line-height:1.22!important;letter-spacing:-.02em;color:var(--white)!important}
+.hero-tagline strong{color:inherit!important;font-weight:600!important}
+.hero-cta-group{margin:0!important;flex-wrap:nowrap!important}
+.hero-stats{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;border-top:1px solid rgba(var(--w3),.2)}
+.hero-stat{text-align:left!important;padding:26px 20px 0 0!important;border:0!important}
+.hero-stat .number{color:var(--white)!important}
+.hero-claim{grid-column:1/-1;margin:0!important;max-width:none!important}
+@media(max-width:900px){.hero .container{grid-template-columns:1fr;gap:28px;padding-top:32px}.hero-cta-group{flex-wrap:wrap!important;justify-content:flex-start!important}.hero-stats{grid-template-columns:1fr 1fr}.hero-bg{height:clamp(320px,calc(100svh - var(--nav-height) - 250px),560px)}}
+.prob-giro{background:var(--surface)!important;overflow:hidden}
+.prob-giro-cita{font-style:normal!important;font-size:clamp(1.1rem,1.7vw,1.4rem)!important}
+.prob-giro-sub{font-size:clamp(1.2rem,2.2vw,1.8rem)!important;color:var(--white)!important}
+/* títulos: cada uno con su movimiento */
+.kt{display:block;position:relative;isolation:isolate}
+.kl{display:block;white-space:nowrap}.kt em{font-style:normal}
+.kp{display:inline-block}.kp i{display:inline-block;font-style:inherit}
+.kr{position:relative;width:fit-content}
+.kv{position:absolute;inset:-.06em -.14em;padding:.06em .14em;color:#fff;clip-path:inset(0 100% 0 0)}
+.kb{display:block;position:relative;overflow:hidden;perspective:9em;-webkit-mask:linear-gradient(transparent 9%,#000 34%,#000 66%,transparent 91%);mask:linear-gradient(transparent 9%,#000 34%,#000 66%,transparent 91%)}
+.kc{position:absolute;left:0;right:0;top:50%;margin-top:-.59em;transform-style:preserve-3d}
+.kq{position:absolute;inset:0;line-height:1.18;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ke{position:absolute;inset:0;z-index:-1;opacity:0;-webkit-text-stroke:1px currentcolor;-webkit-text-fill-color:transparent}
+[data-kt=cinta] .kt{contain:inline-size;overflow:hidden;line-height:1.12}.prob-giro [data-kt=cinta] .kt{width:100vw;margin-left:calc(50% - 50vw)}
+.kf{display:block;white-space:nowrap;color:rgba(var(--w3),.2)}.kf.lleno{color:var(--white)}.kf .gold{color:inherit}.kg{display:inline-block}.kg span{display:inline-block;padding-right:.32em}
+.kcota{position:absolute;left:0;right:0;bottom:-.02em;height:.14em;border-inline:1px solid currentcolor;background:linear-gradient(currentcolor,currentcolor) center/100% 1px no-repeat;-webkit-text-stroke:0;transform-origin:50% 50%}
+/* botón para detener el movimiento */
+.hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:rgba(20,20,20,.62);color:#fff;cursor:pointer}
+.hero-pausa:hover{background:#141414}.hero-pausa:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.hero-pausa svg{width:20px;height:20px;fill:currentcolor}.hero-pausa[aria-pressed=true] .ic-pausa,.hero-pausa[aria-pressed=false] .ic-play{display:none}

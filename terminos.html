@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-letra="nohemi" data-claro>
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Términos y Condiciones | KASTON</title>
     <meta name="description" content="Términos y condiciones de uso de los servicios digitales de KASTON.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/nohemi.ttf" as="font" type="font/ttf" crossorigin>
     <style>
         :root {
             --bg: #000000;
@@ -46,7 +44,7 @@
             width: 100%;
         }
 
-        /* ---- NAVBAR ---- */
+        
         .navbar {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -57,7 +55,7 @@
             background: rgba(0, 0, 0, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 1px 0 rgba(193, 138, 104, 0.15);
+            box-shadow: 0 1px 0  rgba(var(--g3), 0.15);
         }
 
         .navbar .container { max-width: 1200px; display: flex; align-items: center; justify-content: space-between; }
@@ -101,8 +99,8 @@
         .lang-toggle {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(193, 138, 104, 0.25);
+            background: rgba(var(--w3), 0.06);
+            border: 1px solid  rgba(var(--g3), 0.25);
             border-radius: 6px;
             overflow: hidden;
         }
@@ -121,7 +119,7 @@
         }
 
         .lang-toggle button.active { background: var(--gold); color: var(--bg); }
-        .lang-toggle button:hover:not(.active) { color: var(--white); background: rgba(255, 255, 255, 0.06); }
+        .lang-toggle button:hover:not(.active) { color: var(--white); background: rgba(var(--w3), 0.06); }
 
         .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
         .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
@@ -129,7 +127,7 @@
         .hamburger.open span:nth-child(2) { opacity: 0; }
         .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-        /* ---- CONTENIDO ---- */
+        
         .legal-page {
             padding-top: calc(var(--nav-height) + 60px);
             padding-bottom: 80px;
@@ -159,7 +157,7 @@
             color: var(--muted);
             margin-bottom: 48px;
             padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(var(--w3), 0.06);
         }
 
         .legal-page section {
@@ -230,11 +228,11 @@
 
         .back-link:hover { color: var(--gold); }
 
-        /* ---- FOOTER ---- */
+        
         .footer {
             text-align: center;
             padding: 40px 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(var(--w3), 0.06);
         }
 
         .footer p { font-size: 0.8rem; color: var(--muted); }
@@ -253,9 +251,9 @@
             gap: 12px;
             margin-top: 20px;
             padding: 15px 32px;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border: 1.5px solid rgba(var(--w3), 0.35);
             border-radius: 100px;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(var(--w3), 0.04);
             color: var(--white);
             text-decoration: none;
             font-family: var(--font-heading);
@@ -285,8 +283,8 @@
             }
         }
 
-        /* ---- RESPONSIVE ---- */
-        /* Igual que el inicio: el logo cae en el mismo sitio */
+        
+        
         @media (max-width: 900px) {
             .container { padding: 0 20px; }
         }
@@ -300,10 +298,10 @@
                 position: fixed;
                 top: var(--nav-height);
                 left: 0; right: 0;
-                background: rgba(0, 0, 0, 0.97);
+                background: rgba(var(--k3), 0.97);
                 padding: 24px 32px;
                 gap: 20px;
-                border-top: 1px solid rgba(193, 138, 104, 0.15);
+                border-top: 1px solid  rgba(var(--g3), 0.15);
             }
 
             .nav-links.open { display: flex; }
@@ -315,7 +313,7 @@
             .legal-page { padding-top: calc(var(--nav-height) + 40px); }
         }
 
-        /* el menú cabe en una sola línea en pantallas medianas */
+        
         .nav-links a {
             white-space: nowrap;
         }
@@ -336,7 +334,7 @@
             }
         }
 
-        /* celular: el menú abierto tapa toda la pantalla, sin que el texto de atrás se cuele */
+        
         @media (max-width: 900px) {
             .nav-links {
                 height: calc(100vh - var(--nav-height));
@@ -345,7 +343,7 @@
                 gap: 22px;
                 padding: 36px 32px 48px;
                 overflow-y: auto;
-                background: #000;
+                background: var(--bg);
                 -webkit-backdrop-filter: none;
                 backdrop-filter: none;
             }
@@ -355,7 +353,7 @@
             }
         }
 
-        /* celular angosto: el idioma y el menú caben sin pegarse al borde */
+        
         @media (max-width: 480px) {
             .nav-right {
                 gap: 10px;
@@ -367,13 +365,14 @@
         }
     </style>
     <link rel="stylesheet" href="/premium.css">
+    <link rel="stylesheet" href="/tema.css">
 </head>
 
 <body>
 
     <nav class="navbar" id="navbar">
         <div class="container" style="max-width:1200px;">
-            <a href="/" class="nav-logo"><img src="logo-kaston.webp" alt="KASTON" class="nav-logo-img"></a>
+            <a href="/" class="nav-logo"><img src="logo-kaston-claro.webp" alt="KASTON" class="nav-logo-img"></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="/#solucion">Nuestras tejas</a></li>
                 <li><a href="/#instalacion">¿Cómo se instala?</a></li>

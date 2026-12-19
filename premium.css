@@ -1,9 +1,4 @@
-/* =====================================================================
-   KASTON · Capa de acabado
-   Solo cambia cómo se ve: letra, espacio, bordes, luz y movimiento.
-   No toca textos, ni precios, ni los dibujos que explican el producto.
-   Se carga después de los estilos de cada página: quitar el <link> la apaga.
-   ===================================================================== */
+
 
 :root {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -15,11 +10,9 @@
     --cobre-claro: #D49B76;
 }
 
-/* ---------------------------------------------------------------------
-   Base
-   --------------------------------------------------------------------- */
+
 html {
-    scrollbar-color: #2a2a2a #000000;
+    scrollbar-color: #2a2a2a var(--bg);
 }
 
 body {
@@ -29,7 +22,7 @@ body {
 
 ::selection {
     background: var(--gold);
-    color: #000000;
+    color: var(--sobre);
 }
 
 :focus-visible {
@@ -37,9 +30,7 @@ body {
     outline-offset: 3px;
 }
 
-/* ---------------------------------------------------------------------
-   Letra: titulares menos pesados, párrafos sin palabras sueltas
-   --------------------------------------------------------------------- */
+
 h1,
 h2,
 h3,
@@ -91,9 +82,7 @@ p {
     margin-bottom: 40px !important;
 }
 
-/* ---------------------------------------------------------------------
-   Barra de arriba
-   --------------------------------------------------------------------- */
+
 .scroll-progress {
     height: 1px;
     background: var(--gold);
@@ -147,7 +136,7 @@ p {
 .nav-links a.nav-cta:hover {
     background: var(--gold) !important;
     border-color: var(--gold);
-    color: #000000 !important;
+    color: var(--sobre) !important;
     transform: none;
 }
 
@@ -161,7 +150,7 @@ p {
 .lang-toggle button {
     padding: 7px 8px;
     background: none;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(var(--w3), 0.55);
     font-weight: 500;
     letter-spacing: 0.14em;
     transition: color 0.35s var(--ease);
@@ -183,9 +172,7 @@ p {
     border-radius: 0;
 }
 
-/* ---------------------------------------------------------------------
-   Botones: rectos, sin brillo, sin saltos
-   --------------------------------------------------------------------- */
+
 .btn {
     padding: 19px 42px !important;
     border-radius: 0;
@@ -213,9 +200,7 @@ p {
     transform: none;
 }
 
-/* ---------------------------------------------------------------------
-   Portada: se ve el techo real y un solo punto de entrada
-   --------------------------------------------------------------------- */
+
 .hero-bg video {
     filter: saturate(0.5) contrast(1.06);
     transition: opacity 1.6s ease;
@@ -225,7 +210,7 @@ p {
     opacity: 0.46;
 }
 
-/* sin el botón de reproducir que pone el iPhone encima cuando está en ahorro de batería */
+
 .hero-bg video::-webkit-media-controls-start-playback-button {
     display: none;
 }
@@ -235,8 +220,8 @@ p {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse 66% 72% at 50% 42%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 26%, transparent 42%, transparent 60%, #000000 100%);
+        radial-gradient(ellipse 66% 72% at 50% 42%, rgba(var(--k3), 0.72) 0%, rgba(var(--k3), 0.3) 70%, transparent 100%),
+        linear-gradient(180deg, rgba(var(--k3), 0.72) 0%, rgba(var(--k3), 0.2) 26%, transparent 42%, transparent 60%, var(--bg) 100%);
 }
 
 .hero::after {
@@ -292,9 +277,7 @@ p {
     margin-top: 44px;
 }
 
-/* ---------------------------------------------------------------------
-   Bordes rectos y sin sombras de color (manual de marca, sección Color)
-   --------------------------------------------------------------------- */
+
 .card,
 .feat-item,
 .spec-item,
@@ -321,9 +304,7 @@ p {
     transform: none;
 }
 
-/* ---------------------------------------------------------------------
-   El problema
-   --------------------------------------------------------------------- */
+
 .prob-titulo {
     font-weight: 500;
     line-height: 1.04;
@@ -341,16 +322,12 @@ p {
     font-weight: 500;
 }
 
-/* ---------------------------------------------------------------------
-   El clima: solo la letra; el dibujo queda igual
-   --------------------------------------------------------------------- */
+
 .capas-h {
     font-weight: 500;
 }
 
-/* ---------------------------------------------------------------------
-   La solución y la teja
-   --------------------------------------------------------------------- */
+
 .sol-giro {
     font-weight: 500;
 }
@@ -381,13 +358,11 @@ p {
 
 .sol-teja-obra span {
     padding: 6px 10px;
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(var(--k3), 0.72);
     letter-spacing: 0.16em;
 }
 
-/* ---------------------------------------------------------------------
-   Características
-   --------------------------------------------------------------------- */
+
 .feat-grid {
     gap: 0;
 }
@@ -403,7 +378,7 @@ p {
 }
 
 .feat-item:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--w3), 0.02);
     border-color: var(--linea);
 }
 
@@ -415,9 +390,7 @@ p {
     border-top-color: var(--linea);
 }
 
-/* ---------------------------------------------------------------------
-   Instalación: el marco y la letra; la animación queda igual
-   --------------------------------------------------------------------- */
+
 .inst-klock {
     background: transparent;
     border: 1px solid var(--linea);
@@ -433,9 +406,7 @@ p {
     border-radius: 0;
 }
 
-/* ---------------------------------------------------------------------
-   Colores
-   --------------------------------------------------------------------- */
+
 .swatch-row {
     gap: 16px;
     margin-top: 48px;
@@ -472,7 +443,7 @@ p {
 
 .color-preview-tag {
     padding: 9px 14px;
-    background: rgba(0, 0, 0, 0.66);
+    background: rgba(var(--k3), 0.66);
     border: 1px solid var(--linea-fuerte);
     border-radius: 0;
     color: var(--white);
@@ -486,9 +457,7 @@ p {
     font-style: normal;
 }
 
-/* ---------------------------------------------------------------------
-   Ficha técnica
-   --------------------------------------------------------------------- */
+
 .ficha-sub {
     font-size: 0.9rem;
     font-weight: 400;
@@ -527,9 +496,7 @@ p {
     font-weight: 500;
 }
 
-/* ---------------------------------------------------------------------
-   Precios
-   --------------------------------------------------------------------- */
+
 #modelo-comercial .specs-grid {
     gap: 16px !important;
     margin-top: 16px !important;
@@ -588,9 +555,7 @@ p {
     text-wrap: balance;
 }
 
-/* ---------------------------------------------------------------------
-   Pasos para cotizar
-   --------------------------------------------------------------------- */
+
 .pasos {
     border-top-color: var(--linea-cobre);
 }
@@ -613,9 +578,7 @@ p {
     font-weight: 500;
 }
 
-/* ---------------------------------------------------------------------
-   Tabla comparativa
-   --------------------------------------------------------------------- */
+
 .comp-table th,
 .comp-table td {
     border-bottom-color: var(--linea);
@@ -632,7 +595,7 @@ p {
 }
 
 .comp-table .kcol {
-    background: rgba(193, 138, 104, 0.05);
+    background:  rgba(var(--g3), 0.05);
     font-weight: 500;
 }
 
@@ -640,9 +603,7 @@ p {
     font-weight: 400;
 }
 
-/* ---------------------------------------------------------------------
-   Cierre y pie de página
-   --------------------------------------------------------------------- */
+
 .cta-section::before {
     left: 0;
     right: 0;
@@ -694,13 +655,11 @@ p {
     opacity: 1;
 }
 
-/* ---------------------------------------------------------------------
-   Botón de WhatsApp: mismo ícono y mismo lugar, sin verde neón
-   --------------------------------------------------------------------- */
+
 a[href^="https://wa.me"][style*="position:fixed"] {
     width: 54px !important;
     height: 54px !important;
-    background: #111111 !important;
+    background: var(--surface) !important;
     border: 1px solid var(--linea-fuerte) !important;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
     transform: none !important;
@@ -711,9 +670,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
     border-color: var(--gold) !important;
 }
 
-/* ---------------------------------------------------------------------
-   Página Empresa
-   --------------------------------------------------------------------- */
+
 .legal-page h1,
 .legal-page h2,
 .page-head h1,
@@ -747,7 +704,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
 
 .enemigo-box {
     border-left-width: 1px;
-    background: linear-gradient(90deg, rgba(193, 138, 104, 0.05), transparent 70%);
+    background: linear-gradient(90deg,  rgba(var(--g3), 0.05), transparent 70%);
 }
 
 .card,
@@ -761,9 +718,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
     border-color: var(--linea-cobre);
 }
 
-/* ---------------------------------------------------------------------
-   Movimiento: más corto el recorrido, más lenta la llegada
-   --------------------------------------------------------------------- */
+
 .fade-in {
     transform: translateY(14px);
     transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
@@ -790,9 +745,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
     }
 }
 
-/* ---------------------------------------------------------------------
-   Pantalla grande: más aire y más escala
-   --------------------------------------------------------------------- */
+
 @media (min-width: 901px) {
     :root {
         --nav-height: 88px;
@@ -885,7 +838,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
         padding: clamp(40px, 4.4vw, 64px) !important;
     }
 
-    /* los dos precios quedan a la misma altura, con o sin el «Desde» */
+    
     #modelo-comercial .section-divider + .specs-grid .spec-item:nth-child(1) > div:nth-child(2) {
         padding-top: calc(0.85rem + 10px);
     }
@@ -913,9 +866,7 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
     }
 }
 
-/* ---------------------------------------------------------------------
-   Celular
-   --------------------------------------------------------------------- */
+
 @media (max-width: 900px) {
     .feat-item + .feat-item {
         border-left: 1px solid var(--linea);
@@ -933,16 +884,16 @@ a[href^="https://wa.me"][style*="position:fixed"]:hover {
         padding: 14px 24px;
     }
 
-    /* En pantalla angosta el velo tapaba casi todo el video de portada */
+    
     .hero-bg video.active {
         opacity: 0.66;
     }
 
     .hero-bg::after {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.74) 27%, rgba(0, 0, 0, 0.42) 44%, rgba(0, 0, 0, 0.42) 72%, #000000 100%);
+        background: linear-gradient(180deg, rgba(var(--k3), 0.8) 0%, rgba(var(--k3), 0.74) 27%, rgba(var(--k3), 0.42) 44%, rgba(var(--k3), 0.42) 72%, var(--bg) 100%);
     }
 
-    /* Tabla comparativa: columna de KASTON con su logo arriba, y los demás techos al lado de a dos */
+    
     .comp-scroll {
         overflow: visible;
     }
