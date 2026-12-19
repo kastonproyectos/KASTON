@@ -93,6 +93,7 @@ html[data-claro] .sol-cota em{background:var(--surface)}
 .mov-doc line:nth-of-type(1){animation-delay:.4s}.mov-doc line:nth-of-type(2){animation-delay:.8s}
 @keyframes k-renglon{0%,8%{stroke-dashoffset:-8}30%,100%{stroke-dashoffset:0}}
 html[data-quieto] .mueve,html[data-quieto] .mueve *{animation:none!important}@media (prefers-reduced-motion:reduce){.mueve,.mueve *{animation:none!important}}
+.capas-p[data-i18n-html="capas.t3b"]{max-width:46ch} /* la primera frase de «Tu techo, sí.» cabe en una línea */
 /* botón para detener el movimiento */
 .hero-pausa{position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:#141414;color:#fff;cursor:pointer;opacity:0;pointer-events:none}
 .hero-pausa:focus-visible{opacity:1;pointer-events:auto;outline:2px solid #fff;outline-offset:-5px}
