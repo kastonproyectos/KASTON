@@ -22,7 +22,7 @@
     <style>
         /* Oscurece solo las baldosas del mapa para que combinen con el negro KASTON.
            Los anillos y el pin viven en otro pane, asi que no se ven afectados. */
-        .leaflet-tile-pane { filter: brightness(.45) contrast(1.05); }
+        @media (prefers-color-scheme: dark) { .leaflet-tile-pane { filter: brightness(.45) contrast(1.05); } }
     </style>
 
     <script>
@@ -31,19 +31,27 @@
                 extend: {
                     /* Paleta del manual de marca: negro de base, cobre para señalar,
                        verde solo cuando se habla de medio ambiente. */
+                    /* look dic 2026, igual que kastonproyectos.com: los nombres de siempre apuntan a variables
+                       que cambian solas entre modo claro y oscuro (ver :root abajo). «white» es la tinta y «black» el papel. */
                     colors: {
-                        graphite: '#000000',
-                        surface: '#111111',
-                        surfaceHigh: '#1A1A1A',
-                        bronze: '#C18A68',
-                        bronzeDeep: '#8A6F4E',
-                        bronzeLight: '#D49B76',
-                        verde: '#4A5B38',
-                        muted: '#BCBCBC',
+                        white: 'rgb(var(--k-ink) / <alpha-value>)',
+                        black: 'rgb(var(--k-paper) / <alpha-value>)',
+                        graphite: 'rgb(var(--k-paper) / <alpha-value>)',
+                        surface: 'rgb(var(--k-surface) / <alpha-value>)',
+                        surfaceHigh: 'rgb(var(--k-surface-high) / <alpha-value>)',
+                        bronze: 'rgb(var(--k-ink) / <alpha-value>)',
+                        bronzeDeep: 'rgb(var(--k-accent-dark) / <alpha-value>)',
+                        bronzeLight: 'rgb(var(--k-accent) / <alpha-value>)',
+                        verde: 'rgb(var(--k-verde) / <alpha-value>)',
+                        muted: 'rgb(var(--k-muted) / <alpha-value>)',
+                        green: { 400: 'rgb(var(--k-ok) / <alpha-value>)', 500: 'rgb(var(--k-ok) / <alpha-value>)' },
+                        red: { 400: 'rgb(var(--k-err) / <alpha-value>)', 500: 'rgb(var(--k-err) / <alpha-value>)' },
+                        amber: { 400: 'rgb(var(--k-warn) / <alpha-value>)' },
+                        yellow: { 400: 'rgb(var(--k-warn) / <alpha-value>)', 500: 'rgb(var(--k-warn) / <alpha-value>)' },
                     },
                     fontFamily: {
-                        sans: ['Inter', 'Arial', 'sans-serif'],
-                        heading: ['Oswald', 'Arial Narrow', 'Arial', 'sans-serif'],
+                        sans: ['Nohemi', 'Arial', 'sans-serif'],
+                        heading: ['NohemiT', 'Nohemi', 'Arial', 'sans-serif'],
                     },
                     /* Bordes rectos, sin esquinas muy redondeadas (manual, sección Color) */
                     borderRadius: {
@@ -59,94 +67,112 @@
         }
     </script>
     <style>
+        /* Colores del sitio (blanco, Negro Grafito, Gris Basalto) en tripletas para poder darles transparencia */
+        :root { --k-paper: 255 255 255; --k-ink: 20 20 20; --k-surface: 244 244 244; --k-surface-high: 237 237 237; --k-muted: 81 81 81;
+                --k-accent: 102 102 102; --k-accent-dark: 148 148 148; --k-verde: 74 91 56; --k-ok: 21 128 61; --k-err: 185 28 28; --k-warn: 161 98 7; color-scheme: light; }
+        /* el sello va en negro sobre fondo claro (manual); en modo oscuro, blanco */
+        img[src="sello-18-anos.png"] { filter: brightness(0); }
+        /* modo oscuro: la misma página con los colores al revés, como el sitio */
+        @media (prefers-color-scheme: dark) {
+            :root { --k-paper: 20 20 20; --k-ink: 255 255 255; --k-surface: 31 31 31; --k-surface-high: 38 38 38; --k-muted: 194 194 194;
+                    --k-accent: 144 144 144; --k-accent-dark: 107 107 107; --k-verde: 139 148 85; --k-ok: 74 222 128; --k-err: 248 113 113; --k-warn: 251 191 36; color-scheme: dark; }
+            img[src="sello-18-anos.png"] { filter: brightness(0) invert(1); }
+        }
+        @font-face { font-family: Nohemi; src: url(/fonts/nohemi.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: NohemiT; src: url(/fonts/nohemi.ttf) format('truetype'); font-weight: 100 900; size-adjust: 80%; font-display: swap; }
+        /* como en el sitio: sin mayúsculas sostenidas ni letras separadas */
+        .uppercase { text-transform: none !important; }
+        .tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["] { letter-spacing: .01em !important; }
+
         body {
-            background-color: #000000;
-            color: white;
-            font-family: 'Inter', Arial, sans-serif;
+            background-color: rgb(var(--k-paper));
+            color: rgb(var(--k-ink));
+            font-family: 'Nohemi', Arial, sans-serif;
+            letter-spacing: .008em;
             margin: 0;
             padding: 0;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Titulares como en kastonproyectos.com: Oswald, mayúsculas, interletra +0,04 em */
+        /* Titulares como en kastonproyectos.com: Nohemi, sin mayúsculas, interletra cerrada */
         h1, h2, h3, h4 {
-            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
+            font-family: 'NohemiT', 'Nohemi', Arial, sans-serif;
+            text-transform: none;
+            letter-spacing: -0.035em;
             line-height: 1.15;
         }
 
         /* Tarjeta de la web: superficie #111 con borde cobre al 15 % */
         .glass-panel {
-            background-color: #111111;
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background-color: rgb(var(--k-surface));
+            border: 1px solid rgb(var(--k-ink) / .12);
         }
 
         /* Antetítulo cobre (PASO 01, RESULTADO...) */
         .k-kicker {
-            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-            font-size: 0.72rem;
+            font-family: 'Nohemi', Arial, sans-serif;
+            font-size: 0.9rem;
             font-weight: 500;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: #C18A68;
+            letter-spacing: 0.01em;
+            text-transform: none;
+            color: rgb(var(--k-accent));
         }
 
         .k-divider {
             width: 44px;
             height: 1px;
-            background: #C18A68;
+            background: rgb(var(--k-accent));
         }
 
         /* Botón cobre y botón de contorno, iguales a los de la web */
         .k-btn {
-            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+            font-family: 'Nohemi', Arial, sans-serif;
             font-weight: 500;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            text-transform: none;
             border-radius: 0;
             transition: background-color .45s cubic-bezier(.22,1,.36,1), color .45s cubic-bezier(.22,1,.36,1), border-color .45s cubic-bezier(.22,1,.36,1);
         }
 
         .k-btn-gold {
-            background: #C18A68;
-            color: #000;
-            border: 1px solid #C18A68;
+            background: rgb(var(--k-ink));
+            color: rgb(var(--k-paper));
+            border: 1px solid rgb(var(--k-ink));
         }
 
         .k-btn-gold:hover:not(:disabled) {
-            background: #D49B76;
-            border-color: #D49B76;
+            background: rgb(var(--k-accent));
+            border-color: rgb(var(--k-accent));
         }
 
         .k-btn-outline {
             background: transparent;
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: rgb(var(--k-ink));
+            border: 1px solid rgb(var(--k-ink) / .3);
         }
 
         .k-btn-outline:hover:not(:disabled) {
             background: transparent;
-            border-color: #C18A68;
-            color: #C18A68;
+            border-color: rgb(var(--k-accent));
+            color: rgb(var(--k-accent));
         }
 
         /* Tarjetas de modalidad: la .card de la web */
         .k-card {
-            background: #111111;
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgb(var(--k-surface));
+            border: 1px solid rgb(var(--k-ink) / .12);
             border-radius: 0;
             transition: border-color .45s cubic-bezier(.22,1,.36,1);
         }
 
         .k-card-link:hover {
-            border-color: #C18A68;
+            border-color: rgb(var(--k-accent));
         }
 
         /* Cifra con barra cobre a la izquierda, como los datos de la web */
         .k-stat {
-            background: #111111;
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgb(var(--k-surface));
+            border: 1px solid rgb(var(--k-ink) / .12);
             border-radius: 0;
         }
 
@@ -154,25 +180,26 @@
         h1, h2, h3, h4 { text-wrap: balance; }
         h1.font-bold, h2.font-bold, h3.font-bold, h4.font-bold { font-weight: 500; }
 
-        /* Botón de WhatsApp: mismo ícono y mismo lugar, sin verde neón */
+        /* Botón de WhatsApp: mismo ícono y mismo lugar, como en el sitio (tinta con el ícono del color del fondo) */
+        a[title="Chatear con KASTON por WhatsApp"] svg { fill: rgb(var(--k-paper)); }
         a[title="Chatear con KASTON por WhatsApp"] {
-            background: #111111 !important;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
+            background: rgb(var(--k-ink)) !important;
+            border: 1px solid rgb(var(--k-ink));
+            box-shadow: 0 6px 20px rgb(0 0 0 / .18) !important;
             transform: none !important;
             transition: border-color .35s cubic-bezier(.22,1,.36,1) !important;
         }
-        a[title="Chatear con KASTON por WhatsApp"]:hover { border-color: #C18A68; }
+        a[title="Chatear con KASTON por WhatsApp"]:hover { border-color: rgb(var(--k-accent)); }
 
-        ::selection { background: #C18A68; color: #000000; }
+        ::selection { background: rgb(var(--k-ink)); color: rgb(var(--k-paper)); }
 
         /* Filos finos en lugar de barras gruesas a la izquierda */
         div.border-l-2, div.border-l-4 { border-left-width: 1px; }
 
         .k-num {
-            font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+            font-family: 'Nohemi', Arial, sans-serif;
             font-variant-numeric: tabular-nums;
-            letter-spacing: 0.01em;
+            letter-spacing: -0.01em;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -201,10 +228,10 @@
             height: 24px;
             width: 24px;
             border-radius: 50%;
-            background: #C18A68;
+            background: rgb(var(--k-ink));
             cursor: pointer;
             margin-top: -10px;
-            border: 3px solid #000;
+            border: 3px solid rgb(var(--k-paper));
             transition: transform 0.1s;
         }
 
@@ -216,7 +243,7 @@
             width: 100%;
             height: 4px;
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgb(var(--k-ink) / .2);
             border-radius: 2px;
         }
 
@@ -286,8 +313,7 @@
             }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Oswald:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="preload" href="/fonts/nohemi.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 
 <body>
@@ -1031,10 +1057,10 @@
                                 transform: `translate(-50%, ${position.isBelow ? '0' : '-100%'})`,
                                 zIndex: 99999
                             }}
-                            className="w-64 p-4 bg-[#0A0A0A] border border-bronze/60 rounded-lg pointer-events-none"
+                            className="w-64 p-4 bg-surface border border-bronze/60 rounded-lg pointer-events-none"
                         >
                             <div className="text-[11px] uppercase font-bold text-bronze mb-2 border-b border-white/10 pb-2">{title}</div>
-                            {technicalValue && <div className="text-xs font-sans text-white mb-2"><span className="text-[#0066FF] font-bold">Unidad:</span> {technicalValue}</div>}
+                            {technicalValue && <div className="text-xs font-sans text-white mb-2"><span className="text-white font-bold">Unidad:</span> {technicalValue}</div>}
                             <div className="text-[11px] text-white/80 leading-relaxed">
                                 {description}
                             </div>
@@ -1097,7 +1123,7 @@
                             <button key={c.id} onClick={() => onSelectColor(c.id)}
                                 className={`rounded-xl overflow-hidden border-2 transition-all duration-200 cursor-pointer ${selectedColor === c.id ? 'border-white scale-105' : 'border-white/15 hover:border-white/40'}`}>
                                 <div style={{ backgroundColor: c.hex, height:'44px', position:'relative' }}>
-                                    {c.star && <span style={{ position:'absolute', top:'4px', right:'6px', color:'#C18A68', fontSize:'11px' }}>★</span>}
+                                    {c.star && <span style={{ position:'absolute', top:'4px', right:'6px', color:'#ffffff', fontSize:'11px' }}>★</span>}
                                 </div>
                                 <div className="bg-black/50 px-1 py-1.5 text-center">
                                     <p className={`text-[8.5px] uppercase tracking-wide leading-tight font-bold ${selectedColor === c.id ? 'text-white' : 'text-white/50'}`}>
@@ -1156,7 +1182,7 @@
                                             <img src={rt.imagePath} alt={rt.name} className="w-full h-24 object-contain mx-auto p-1" />
                                         ) : (
                                             <div className="mt-1 h-24 w-full flex items-center justify-center">
-                                                <span className="text-5xl font-black text-[#6F767D]">?</span>
+                                                <span className="text-5xl font-black text-muted">?</span>
                                             </div>
                                         )}
                                     </div>
@@ -2019,7 +2045,7 @@
 
             const pinObra = () => window.L.divIcon({
                 className: '',
-                html: '<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C18A68;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)"></div>',
+                html: '<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:rgb(var(--k-ink));border:2px solid rgb(var(--k-paper));box-shadow:0 2px 8px rgb(0 0 0 / .35)"></div>',
                 iconSize: [26, 26], iconAnchor: [13, 26]
             });
 
@@ -2028,33 +2054,34 @@
                 if (!window.L) { setMapaRoto(true); return; }
                 if (!divRef.current || mapRef.current) return;
                 const L = window.L;
+                const oscuro = matchMedia('(prefers-color-scheme: dark)').matches, tinta = oscuro ? '#ffffff' : '#141414', base = oscuro ? 'Dark' : 'Light';
                 try {
                     const map = L.map(divRef.current, { scrollWheelZoom: false, attributionControl: true })
                                  .setView([KASTON_ORIGEN.lat, KASTON_ORIGEN.lng], 9);
 
                     // Base oscura de Esri: no exige API key. Reference trae los nombres encima.
-                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                    L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${base}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
                         attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap',
                         maxZoom: 19, maxNativeZoom: 16
                     }).addTo(map);
-                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+                    L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${base}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
                         maxZoom: 19, maxNativeZoom: 16
                     }).addTo(map);
 
                     // Anillos: hasta 25 km es área metropolitana; hasta 60 km, afueras.
                     L.circle([KASTON_ORIGEN.lat, KASTON_ORIGEN.lng], {
-                        radius: RADIO_AFUERAS_KM * 1000, color: '#C18A68', weight: 1, opacity: 0.45,
-                        fillColor: '#C18A68', fillOpacity: 0.04, interactive: false
+                        radius: RADIO_AFUERAS_KM * 1000, color: tinta, weight: 1, opacity: 0.45,
+                        fillColor: tinta, fillOpacity: 0.04, interactive: false
                     }).addTo(map);
                     L.circle([KASTON_ORIGEN.lat, KASTON_ORIGEN.lng], {
-                        radius: ZONAS_TODO_COSTO[0].maxKm * 1000, color: '#C18A68', weight: 1.5,
-                        fillColor: '#C18A68', fillOpacity: 0.16, interactive: false
+                        radius: ZONAS_TODO_COSTO[0].maxKm * 1000, color: tinta, weight: 1.5,
+                        fillColor: tinta, fillOpacity: 0.16, interactive: false
                     }).addTo(map);
 
                     L.marker([KASTON_ORIGEN.lat, KASTON_ORIGEN.lng], {
                         icon: L.divIcon({
                             className: '',
-                            html: '<div style="width:22px;height:22px;border-radius:4px;background:#0D0D0D;border:2px solid #C18A68;color:#C18A68;font:700 11px/18px Arial;text-align:center">K</div>',
+                            html: '<div style="width:22px;height:22px;border-radius:4px;background:rgb(var(--k-paper));border:2px solid rgb(var(--k-ink));color:rgb(var(--k-ink));font:700 11px/18px Nohemi,Arial;text-align:center">K</div>',
                             iconSize: [22, 22], iconAnchor: [11, 11]
                         })
                     }).addTo(map).bindTooltip(t.geoPlant);
@@ -2205,10 +2232,10 @@
                         <>
                             <div ref={divRef}
                                  className="w-full rounded-xl overflow-hidden border border-white/10"
-                                 style={{ height: '320px', background: '#000000', zIndex: 0 }} />
+                                 style={{ height: '320px', background: 'rgb(var(--k-paper))', zIndex: 0 }} />
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-white/55 uppercase tracking-widest">
-                                <span className="flex items-center gap-1.5"><span style={{ width: 10, height: 10, borderRadius: 2, background: 'rgba(193,138,104,.45)', border: '1px solid #C18A68', display: 'inline-block' }}></span>{t.zoneMetro}</span>
-                                <span className="flex items-center gap-1.5"><span style={{ width: 10, height: 10, borderRadius: 2, background: 'rgba(193,138,104,.12)', border: '1px solid rgba(193,138,104,.45)', display: 'inline-block' }}></span>{t.zoneAfueras}</span>
+                                <span className="flex items-center gap-1.5"><span style={{ width: 10, height: 10, borderRadius: 2, background: 'rgb(var(--k-ink) / .3)', border: '1px solid rgb(var(--k-ink))', display: 'inline-block' }}></span>{t.zoneMetro}</span>
+                                <span className="flex items-center gap-1.5"><span style={{ width: 10, height: 10, borderRadius: 2, background: 'rgb(var(--k-ink) / .06)', border: '1px solid rgb(var(--k-ink) / .45)', display: 'inline-block' }}></span>{t.zoneAfueras}</span>
                             </div>
                         </>
                     )}
@@ -2325,7 +2352,7 @@
                     </div>
 
                     {cargandoGuardadas && <p className="text-xs text-white/50">{t.photosLoadingSaved}</p>}
-                    {sinCargar && <p className="text-xs text-[#D49B76] leading-relaxed">{t.photosLoadError}</p>}
+                    {sinCargar && <p className="text-xs text-amber-400 leading-relaxed">{t.photosLoadError}</p>}
 
                     {fotos.length > 0 && (
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
@@ -2350,7 +2377,7 @@
                         </button>
                     )}
                     <input ref={inputRef} type="file" accept="image/*" multiple className="hidden" onChange={agregar} />
-                    {aviso && <p className="text-xs text-[#D49B76] leading-relaxed">{aviso}</p>}
+                    {aviso && <p className="text-xs text-amber-400 leading-relaxed">{aviso}</p>}
                 </div>
             );
         }
@@ -2628,7 +2655,7 @@
                         <div className="relative z-10">
                             <label className="block font-heading text-xs text-muted uppercase tracking-[2px] mb-2">{t.constType}</label>
                             <select value={constructionType} onChange={(e) => setConstructionType(e.target.value)}
-                                className="w-full bg-black border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-bronze transition-all appearance-none cursor-pointer hover:border-bronze/50" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C18A68' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")", backgroundRepeat: 'no-repeat', backgroundPosition: 'right 16px center' }}>
+                                className="w-full bg-black border border-white/15 rounded-xl px-4 py-3.5 text-white text-sm font-medium focus:outline-none focus:border-bronze transition-all appearance-none cursor-pointer hover:border-bronze/50" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")", backgroundRepeat: 'no-repeat', backgroundPosition: 'right 16px center' }}>
                                 {[{ val: 'Residencial', label: t.constRes }, { val: 'Comercial', label: t.constCom }, { val: 'Industrial', label: t.constInd }, { val: 'Institucional', label: t.constInst }, { val: 'Agropecuario', label: t.constAgro }, { val: 'Otros', label: t.constOth }].map(tipo => (
                                     <option key={tipo.val} value={tipo.val}>{tipo.label}</option>
                                 ))}
@@ -2771,7 +2798,7 @@
                     </div>
 
                     {/* Impacto ambiental: el verde recuperado solo aparece aquí (manual, sección Color) */}
-                    <div className="rounded-2xl p-6 md:p-7 flex flex-col gap-5" style={{ background: '#111111', border: '1px solid rgba(74,91,56,0.45)', borderLeft: '3px solid #4A5B38' }}>
+                    <div className="rounded-2xl p-6 md:p-7 flex flex-col gap-5" style={{ background: 'rgb(var(--k-surface))', border: '1px solid rgb(var(--k-verde) / .45)', borderLeft: '3px solid rgb(var(--k-verde))' }}>
                         <div className="flex items-center gap-3">
                             <span className="inline-block w-2.5 h-2.5 bg-verde"></span>
                             <span className="font-heading text-xs text-muted uppercase tracking-[3px]">{t.esgImpact}</span>
@@ -2808,12 +2835,12 @@
                             </div>
                         </div>
                     ) : (modality === 'full' && !zone) ? (
-                        <div className="rounded-2xl p-8 flex flex-col items-center mt-2 gap-3" style={{ background: '#111111', border: '1px solid rgba(193,138,104,0.2)' }}>
+                        <div className="rounded-2xl p-8 flex flex-col items-center mt-2 gap-3" style={{ background: 'rgb(var(--k-surface))', border: '1px solid rgb(var(--k-ink) / .12)' }}>
                             <div className="k-kicker">{t.estInvest}</div>
                             <p className="text-sm text-white/70 leading-relaxed text-center max-w-md">{t.priceNeedsZone}</p>
                         </div>
                     ) : (
-                    <div className="relative overflow-hidden mt-2 rounded-2xl px-6 py-9 md:px-10 md:py-12 flex flex-col items-center text-center" style={{ background: '#000000', border: '1px solid rgba(193,138,104,0.35)', borderTop: '3px solid #C18A68' }}>
+                    <div className="relative overflow-hidden mt-2 rounded-2xl px-6 py-9 md:px-10 md:py-12 flex flex-col items-center text-center" style={{ background: 'rgb(var(--k-paper))', border: '1px solid rgb(var(--k-ink) / .2)', borderTop: '3px solid rgb(var(--k-ink))' }}>
                         <div className="k-kicker mb-2">{t.estInvest}</div>
                         <h3 className="text-white text-xl md:text-2xl font-semibold mb-6">{modality === 'full' ? t.allInc : t.onlyTile}</h3>
                         <div className="flex items-baseline justify-center gap-1.5 whitespace-nowrap">
@@ -2874,15 +2901,15 @@
         function WelcomeModal({ language, onAccept }) {
             const t = T[language] || T['es'];
             return (
-                <div className="fixed inset-0 z-[100] flex justify-center overflow-y-auto p-4" style={{ background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(6px)' }}>
-                    <div className="relative w-full max-w-lg m-auto bg-surface rounded-2xl overflow-hidden animate-fade-in" style={{ border: '1px solid rgba(193,138,104,0.2)', borderTop: '3px solid #C18A68' }}>
+                <div className="fixed inset-0 z-[100] flex justify-center overflow-y-auto p-4" style={{ background: 'rgb(var(--k-paper) / .85)', backdropFilter: 'blur(6px)' }}>
+                    <div className="relative w-full max-w-lg m-auto bg-surface rounded-2xl overflow-hidden animate-fade-in" style={{ border: '1px solid rgb(var(--k-ink) / .12)', borderTop: '3px solid rgb(var(--k-ink))' }}>
                         <div className="p-5 sm:p-8 md:p-10 flex flex-col gap-4 sm:gap-6">
                             <div className="flex flex-col gap-2">
                                 <span className="k-kicker">{t.welcomeTag}</span>
                                 <h2 className="text-2xl font-semibold text-white">{t.welcomeTitle}</h2>
                                 <div className="k-divider mt-3"></div>
                             </div>
-                            <p className="text-[15px] text-[#F4F4F4] font-light leading-7">{t.welcomeBody}</p>
+                            <p className="text-[15px] text-white/85 font-light leading-7">{t.welcomeBody}</p>
                             <div className="flex flex-col sm:flex-row gap-3 pt-2">
                                 <button
                                     onClick={onAccept}
@@ -3184,21 +3211,21 @@
                             setShowWelcomeModal(false);
                         }} />
                     )}
-                    <header className="w-full sticky top-0 z-50" style={{ backgroundColor: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 1px 0 rgba(193,138,104,0.15)' }}>
+                    <header className="w-full sticky top-0 z-50" style={{ backgroundColor: 'rgb(var(--k-paper) / .92)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 1px 0 rgb(var(--k-ink) / 0.09)' }}>
                         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between w-full gap-3">
                             <div className="flex items-center gap-3 flex-shrink-0">
                                 {typeof KASTON_LOGO !== 'undefined' ? (
-                                    <img src={KASTON_LOGO} alt="KASTON" width="231" height="130" style={{ height: 'clamp(55px, 10vw, 130px)', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))', flexShrink: 0 }} />
+                                    <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" width="231" height="130" style={{ height: 'clamp(55px, 10vw, 130px)', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))', flexShrink: 0 }} /></picture>
                                 ) : (
                                     <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded bg-bronze text-[#0D0D0D] flex items-center justify-center font-bold">K</div>
+                                        <div className="w-8 h-8 rounded bg-bronze text-graphite flex items-center justify-center font-bold">K</div>
                                         <h1 className="text-xl font-bold tracking-wider">KASTON</h1>
                                     </div>
                                 )}
                             </div>
                             <div className="flex items-center gap-4 ml-auto flex-shrink-0">
                                 <a href="/" className="hidden md:inline text-[13px] font-medium text-muted hover:text-bronze transition-colors no-underline">{t.backToSite}</a>
-                                <div className="flex rounded-md overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(193,138,104,0.25)' }}>
+                                <div className="flex rounded-md overflow-hidden" style={{ background: 'rgb(var(--k-ink) / .04)', border: '1px solid rgb(var(--k-ink) / .2)' }}>
                                     <button onClick={() => handleLanguageChange('es')} className={`font-heading px-3 py-1.5 text-[11px] font-semibold tracking-[1.5px] transition-colors cursor-pointer ${language === 'es' ? 'bg-bronze text-graphite' : 'text-muted hover:text-white'}`}>ES</button>
                                     <button onClick={() => handleLanguageChange('en')} className={`font-heading px-3 py-1.5 text-[11px] font-semibold tracking-[1.5px] transition-colors cursor-pointer ${language === 'en' ? 'bg-bronze text-graphite' : 'text-muted hover:text-white'}`}>EN</button>
                                 </div>
@@ -3255,7 +3282,7 @@
                     </a>
 
                     {/* Bottom Tab Bar */}
-                    <div className="fixed bottom-0 left-0 right-0 px-2 z-50 flex justify-center pb-safe" style={{ background: 'rgba(0,0,0,0.94)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 -1px 0 rgba(193,138,104,0.15)' }}>
+                    <div className="fixed bottom-0 left-0 right-0 px-2 z-50 flex justify-center pb-safe" style={{ background: 'rgb(var(--k-paper) / .94)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 -1px 0 rgb(var(--k-ink) / 0.09)' }}>
                         <div className="max-w-md w-full flex justify-around items-center">
                             <button onClick={() => { setCurrentTab('triage'); setTriageFlow(null); }} className={`bottom-nav-btn flex flex-col items-center justify-center p-3 min-w-[6.5rem] w-auto transition-colors duration-300 min-h-[60px] border-t-2 ${currentTab === 'triage' || currentTab === 'dashboard' ? 'text-bronze border-bronze' : 'text-white/55 hover:text-white/80 border-transparent'}`}>
                                 <svg className="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
@@ -3489,7 +3516,7 @@
                         {/* Logo */}
                         <div className="flex justify-center">
                             {typeof KASTON_LOGO !== 'undefined'
-                                ? <img src={KASTON_LOGO} alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))' }} />
+                                ? <picture style={{ display: 'contents' }}><source media="(prefers-color-scheme: dark)" srcSet="/logo-kaston.webp" /><img src="/logo-kaston-claro.webp" alt="KASTON" style={{ height: '280px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.2))' }} /></picture>
                                 : <div className="flex items-center gap-2"><div className="w-8 h-8 rounded bg-bronze text-graphite flex items-center justify-center font-bold text-lg">K</div><span className="text-xl font-bold tracking-wider text-white">KASTON</span></div>
                             }
                         </div>
@@ -3834,11 +3861,11 @@
                 myProjects: "Mis Proyectos",
                 totArea: "Área Total",
                 invTiles: "Inversión Tejas",
-                editProj: "EDITAR PROYECTO",
-                delete: "ELIMINAR",
-                issueQuote: "EMITIR COTIZACIÓN",
-                downPdf: "DESCARGAR PDF",
-                needStruct: "¿NECESITA INSTALAR ESTRUCTURA?",
+                editProj: "Editar proyecto",
+                delete: "Eliminar",
+                issueQuote: "Emitir cotización",
+                downPdf: "Descargar PDF",
+                needStruct: "¿Necesita instalar estructura?",
                 contactUs: "Comuníquese con nosotros para atención personalizada.",
                 contactK: "Contactar KASTON",
                 zincMsg: "REQUERIMIENTO TÉCNICO: Debido al peso de estabilidad del sistema KASTON (12,6 kg/m²), se requiere una estructura portante reforzada. ¿Desea incluir en su proyecto la cotización y acompañamiento de estructura por parte de KASTON?",
@@ -3857,7 +3884,7 @@
                 confPass: "Confirmar Nueva Contraseña",
                 saveChg: "Guardar Cambios",
                 saveExit: "Guardar Perfil y Salir",
-                adj: "AJUSTES",
+                adj: "Ajustes",
                 mastConf: "Configuración Maestra de Cotización",
                 profRole: "Rol Profesional",
                 prefCurr: "Divisa Preferida",
@@ -3888,7 +3915,7 @@
                 idPlace: "Ej: 1023456789",
                 emailPlace: "ingeniero@empresa.com",
                 passPlace: "••••••••",
-                typeAreaProj: "TIPO Y ÁREA DEL PROYECTO",
+                typeAreaProj: "Tipo y área del proyecto",
                 constType: "Tipo de Construcción",
                 constRes: "Residencial",
                 constCom: "Comercial",
@@ -3897,7 +3924,7 @@
                 constAgro: "Agropecuario",
                 constOth: "Otros",
                 limitAlert: "Límite superado automatizado. Escríbanos a kaston.proyectos@gmail.com.",
-                routeBActive: "OPCIÓN B: SOLO MATERIAL (SIN INSTALACIÓN)",
+                routeBActive: "Opción B: solo material (sin instalación)",
                 kastonUnitsReq: "Cantidad de tejas",
                 required: "para tu techo",
                 netSupplyObj: "Conteo exacto sin merma",
@@ -3907,19 +3934,19 @@
                 wasteNote: "Tejas de respaldo: +3% extra para cortes en esquinas. Así no te quedas faltando.",
                 structRelief: "Alivio Estructural",
                 stabLoad: "Carga de Estabilidad",
-                earthqResp: "MEJORA DE RESPUESTA SÍSMICA",
+                earthqResp: "Mejora de respuesta sísmica",
                 deadLoadRed: "Reducción de Carga Muerta",
                 deadLoadDesc: "KASTON pesa mucho menos que el barro, aliviando la estructura de tu casa y protegiéndola significativamente mejor frente a sismos.",
                 substituting: "Sustituyendo",
-                hurricaneAnch: "ANCLAJE HURACANADO Y AISLAMIENTO",
+                hurricaneAnch: "Anclaje huracanado y aislamiento",
                 protectMass: "Masa Protectora",
                 protectMassDesc: "A diferencia del zinc que vuela con el viento, el peso exacto de KASTON estabiliza tu techo, garantizando que no se desprenda en huracanes ni suene con la lluvia.",
                 kastonShield: "Escudo KASTON",
                 microns: "micras",
-                uvInvul: "INVULNERABILIDAD UV",
+                uvInvul: "Invulnerabilidad UV",
                 microShield: "Blindaje Micrométrico",
                 microShieldDesc: "El grosor de la teja asegura que el sol más extremo solo afecte una micra superficial, manteniendo el 97% de tu techo intacto y fuerte por décadas.",
-                operatingTemp: "OPERATIVO: -15°C HASTA 90°C",
+                operatingTemp: "Operativo: -15°C hasta 90°C",
                 thermoRange: "Rango Termodinámico",
                 thermoRangeDesc: "Diseñada para no deformarse nunca, soportando desde el frío de alta montaña (-15°C) hasta el sol directo ardiente (90°C).",
                 flexMod: "MÓD. DE FLEXIÓN: 1406.1 MPa",
@@ -3939,30 +3966,30 @@
                 finEst: "Estimación Financiera",
                 finEstDesc: "Únicamente Teja cubre el valor EXW del material. Todo Costo incluye la teja y los componentes de instalación sugeridos.",
                 onlyTile: "Únicamente Teja",
-                netSupply: "SUMINISTRO NETO",
+                netSupply: "Suministro neto",
                 netSupplyDesc: "Este valor incluye exclusivamente el valor EXW (en bodega) de las tejas KASTON de 8mm (rendimiento de 42 unidades por metro cuadrado). No incluye: materiales de refuerzo, mallas, alambres, remates, perfiles ni mano de obra de instalación.",
                 allInc: "Todo Costo (Instalado)",
-                intSol: "SOLUCIÓN INTEGRAL",
+                intSol: "Solución integral",
                 intSolDesc: "Valorización total bajo estándar de Ingeniería de Protección. Incluye: Suministro de tejas KASTON, malla electrosoldada estándar de refuerzo, alambre de amarre industrial y ejecución por cuadrilla especializada.",
-                reqModal: "⚠ MODALIDAD REQUERIDA",
-                reqModalDesc: "SELECCIONE \"ÚNICAMENTE TEJA\" O \"TODO COSTO\" PARA ACTIVAR LA DESCARGA DEL INFORME.",
-                reqAction: "⚠ ACCIÓN REQUERIDA",
-                reqActionDesc: "PRIMERO DESCARGAR PDF COTIZACIÓN PARA HABILITAR EL GUARDADO DEL PROYECTO",
+                reqModal: "⚠ Modalidad requerida",
+                reqModalDesc: "Seleccione \"Únicamente Teja\" o \"Todo costo\" para activar la descarga del informe.",
+                reqAction: "⚠ Acción requerida",
+                reqActionDesc: "Primero descargar PDF cotización para habilitar el guardado del proyecto",
                 pdfDownloaded: "✓ PDF DESCARGADO",
-                downPdfQuote: "DESCARGAR PDF COTIZACIÓN",
-                saveThisProj: "GUARDAR ESTE PROYECTO",
+                downPdfQuote: "Descargar PDF cotización",
+                saveThisProj: "Guardar este proyecto",
                 saveProjAlert: "Debe descargar el reporte en PDF antes de guardar el proyecto.",
                 loginToSave: "Debe iniciar sesión para guardar proyectos.",
                 transportNoticeAlert: "Recuerda: el transporte no está incluido en esta cotización. Cuando te comuniques con nosotros por WhatsApp o correo electrónico, indícanos tu ubicación para poder calcular su costo.",
                 transportNoticeAlertFull: "Recuerda: el transporte de las tejas hasta tu obra no está incluido en esta cotización. El precio que viste cubre las tejas, los materiales y el instalador; el transporte lo calculamos aparte cuando te comuniques con nosotros.",
-                zincAlertTitle: "REQUERIMIENTO TÉCNICO",
+                zincAlertTitle: "Requerimiento técnico",
                 zincAlertBody1: "Vemos que usted escogió la opción de láminas de zinc. Conociendo los estándares habituales de instalación de este material, lo más probable es que su estructura actual no posea la capacidad de carga requerida para el blindaje KASTON. Para su requerimiento de",
                 zincAlertBody2: "calcularíamos",
                 zincAlertBody3: "tejas",
                 zincAlertBody4: "lo que resultaría en un peso total incorporado de",
                 zincAlertBody5: "en su techo. ¿Desea que lo asesoremos personalizadamente para conocer sus necesidades técnicas? ¿O prefiere usted asumir la adecuación de la estructura por su cuenta?",
-                adviseBtn: "ASESORÍA",
-                assumeStrBtn: "ASUMIR ESTRUCTURA",
+                adviseBtn: "Asesoría",
+                assumeStrBtn: "Asumir estructura",
                 pdfLocale: "es-CO",
                 pdfDocTitle: "COTIZACIÓN",
                 pdfFileName: "Cotización KASTON",
@@ -4201,11 +4228,11 @@
                 myProjects: "My Projects",
                 totArea: "Total Area",
                 invTiles: "Tiles Investment",
-                editProj: "EDIT PROJECT",
-                delete: "DELETE",
-                issueQuote: "ISSUE QUOTE",
-                downPdf: "DOWNLOAD PDF",
-                needStruct: "DO YOU NEED TO INSTALL A STRUCTURE?",
+                editProj: "Edit project",
+                delete: "Delete",
+                issueQuote: "Issue quote",
+                downPdf: "Download PDF",
+                needStruct: "Do you need to install a structure?",
                 contactUs: "Contact us for personalized attention.",
                 contactK: "Contact KASTON",
                 zincMsg: "TECHNICAL REQUIREMENT: Due to the stability weight of the KASTON system (12.6 kg/m2), a reinforced supporting structure is required. Do you want to include the quote and structure accompaniment by KASTON in your project?",
@@ -4224,7 +4251,7 @@
                 confPass: "Confirm New Password",
                 saveChg: "Save Changes",
                 saveExit: "Save Profile and Exit",
-                adj: "SETTINGS",
+                adj: "Settings",
                 mastConf: "Master Quotation Settings",
                 profRole: "Professional Role",
                 prefCurr: "Preferred Currency",
@@ -4255,7 +4282,7 @@
                 idPlace: "Ex: 1023456789",
                 emailPlace: "engineer@company.com",
                 passPlace: "••••••••",
-                typeAreaProj: "PROJECT TYPE AND AREA",
+                typeAreaProj: "Project type and area",
                 constType: "Construction Type",
                 constRes: "Residential",
                 constCom: "Commercial",
@@ -4264,7 +4291,7 @@
                 constAgro: "Agricultural",
                 constOth: "Others",
                 limitAlert: "Automated limit exceeded. Please contact kaston.proyectos@gmail.com.",
-                routeBActive: "OPTION B: MATERIAL ONLY (NO INSTALLATION)",
+                routeBActive: "Option B: material only (no installation)",
                 kastonUnitsReq: "Number of tiles",
                 required: "for your roof",
                 netSupplyObj: "Exact count, no waste",
@@ -4274,19 +4301,19 @@
                 wasteNote: "Backup tiles: +3% extra for corner cuts. So you never run short.",
                 structRelief: "Structural Relief",
                 stabLoad: "Stability Load",
-                earthqResp: "SEISMIC RESPONSE IMPROVEMENT",
+                earthqResp: "Seismic response improvement",
                 deadLoadRed: "Dead Load Reduction",
                 deadLoadDesc: "KASTON weighs much less than clay tiles, relieving your home's structure and protecting it significantly better against earthquakes.",
                 substituting: "Replacing",
-                hurricaneAnch: "HURRICANE ANCHORING AND NOISE INSULATION",
+                hurricaneAnch: "Hurricane anchoring and noise insulation",
                 protectMass: "Protective Mass",
                 protectMassDesc: "Unlike zinc that blows away with the wind, KASTON's exact weight stabilizes your roof, ensuring it won't detach in hurricanes or rattle with the rain.",
                 kastonShield: "KASTON Shield",
                 microns: "microns",
-                uvInvul: "UV INVULNERABILITY",
+                uvInvul: "UV invulnerability",
                 microShield: "Micrometric Shielding",
                 microShieldDesc: "The thickness of the tile ensures that the most extreme sun only affects a superficial micron, keeping 97% of your roof intact and strong for decades.",
-                operatingTemp: "OPERATING: -15°C TO 90°C",
+                operatingTemp: "Operating: -15°C to 90°C",
                 thermoRange: "Thermodynamic Range",
                 thermoRangeDesc: "Designed to never deform, withstanding from high mountain cold (-15°C) to burning direct sun (90°C).",
                 flexMod: "FLEXURAL MODULUS: 1406.1 MPa",
@@ -4306,30 +4333,30 @@
                 finEst: "Financial Estimate",
                 finEstDesc: "Only Tile covers the EXW value of the material. All-Inclusive covers the tile and suggested installation components.",
                 onlyTile: "Only Tile",
-                netSupply: "NET SUPPLY",
+                netSupply: "Net supply",
                 netSupplyDesc: "This value exclusively includes the EXW (ex-warehouse) value of 8mm KASTON tiles (yield of 42 units per square meter). Does not include: reinforcement materials, mesh, wires, trims, profiles, or installation labor.",
                 allInc: "All-Inclusive (Installed)",
-                intSol: "INTEGRAL SOLUTION",
+                intSol: "Integral solution",
                 intSolDesc: "Total valuation under Protection Engineering standard. Includes: Supply of KASTON tiles, standard electro-welded reinforcement mesh, industrial tie wire, and execution by specialized crew.",
-                reqModal: "⚠ REQUIRED MODALITY",
-                reqModalDesc: "SELECT \"ONLY TILE\" OR \"ALL-INCLUSIVE\" TO ACTIVATE THE REPORT DOWNLOAD.",
-                reqAction: "⚠ ACTION REQUIRED",
-                reqActionDesc: "FIRST DOWNLOAD THE QUOTE PDF TO ENABLE PROJECT SAVING",
+                reqModal: "⚠ Required modality",
+                reqModalDesc: "Select \"Only Tile\" or \"All-Inclusive\" to activate the report download.",
+                reqAction: "⚠ Action required",
+                reqActionDesc: "First download the quote PDF to enable project saving",
                 pdfDownloaded: "✓ PDF DOWNLOADED",
-                downPdfQuote: "DOWNLOAD QUOTE PDF",
-                saveThisProj: "SAVE THIS PROJECT",
+                downPdfQuote: "Download quote PDF",
+                saveThisProj: "Save this project",
                 saveProjAlert: "You must download the PDF report before saving the project.",
                 loginToSave: "You must log in to save projects.",
                 transportNoticeAlert: "Please note: transport is not included in this quote. When you contact us via WhatsApp or email, please provide your location so we can calculate its cost.",
                 transportNoticeAlertFull: "Please note: shipping the tiles to your site is not included in this quote. The price you saw covers the tiles, the materials and the installer; we work out shipping separately when you get in touch.",
-                zincAlertTitle: "TECHNICAL REQUIREMENT",
+                zincAlertTitle: "Technical requirement",
                 zincAlertBody1: "We see you chose the zinc sheet option. Knowing the standard installation of this material, it is highly likely that your current structure lacks the load-bearing capacity required for KASTON shielding. For your requirement of",
                 zincAlertBody2: "we calculate",
                 zincAlertBody3: "units",
                 zincAlertBody4: "resulting in an incorporated weight of",
                 zincAlertBody5: "on your roof. Would you like personalized advice for your technical needs, or do you prefer to handle the structural adaptations on your own?",
-                adviseBtn: "ADVICE",
-                assumeStrBtn: "ASSUME STRUCTURE",
+                adviseBtn: "Advice",
+                assumeStrBtn: "Assume structure",
                 pdfLocale: "en-US",
                 pdfDocTitle: "QUOTE",
                 pdfFileName: "KASTON Quote",
