@@ -18,7 +18,7 @@ const Titulos={
     ['tambor','Tambor','Las palabras giran en un cilindro.'],
     ['eco','Eco','El título suelta capas, como un escudo.']],
   // palabras del tambor, para que «al» y «a la» queden bien con cada material
-  TAMBOR:{es:['KASTON frente',['al barro','al zinc','a la pizarra','al fibrocemento']],en:['KASTON vs.',['clay','zinc','slate','fiber cement']]},
+  TAMBOR:{es:['KASTON frente',['al barro','al shingle','a la pizarra','al fibrocemento']],en:['KASTON vs.',['clay','asphalt shingle','slate','fiber cement']]},
   todos(){return[...document.querySelectorAll('section h2,.prob-giro-titulo')]},
   pon(o){const a=JSON.stringify(this.o);this.o={...this.o,...o};if(JSON.stringify(this.o)!==a)this.arma()},
   modo(n){return this.o.orden[n]||this.MODOS[n%13][0]},

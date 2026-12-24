@@ -813,6 +813,15 @@
             line-height: 1.6;
         }
 
+        .comp-nota {
+            margin-top: 36px;
+        }
+
+        .comp-nota strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
         .comp-src {
             color: var(--muted);
             margin: 20px 0 0;
@@ -1766,7 +1775,7 @@
 
         .prob-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             margin-top: 72px;
             border-top: 1px solid rgba(var(--w3), 0.12);
         }
@@ -2666,14 +2675,14 @@
         <div class="container">
             <div class="section-label fade-in" data-i18n="prob.label">El problema</div>
             <h2 class="prob-titulo fade-in" data-i18n-html="prob.title">Los techos no tienen por qué tener <span class="gold">fecha de vencimiento.</span></h2>
-            <p class="prob-lead fade-in fade-in-d1" data-i18n-html="prob.fragile">Pero las tejas de barro y fibrocemento la tienen, por una falla de diseño: <strong>son frágiles.</strong></p>
+            <p class="prob-lead fade-in fade-in-d1" data-i18n-html="prob.fragile">Pero las tejas de siempre la tienen, por una falla de diseño: <strong>se quiebran o se despegan.</strong></p>
 
             <div class="prob-grid fade-in fade-in-d2">
                 <div class="prob-item">
                     <span class="prob-num">01</span>
                     <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><g class="mueve mov-quiebra"><path class="tinta" d="M10 8h28v32H10z" style="fill:var(--c-rojo);stroke:none"/><path d="M10 8h28v32H10z"/><path class="prob-grieta" d="M25 8l-4 10 6 6-5 9 3 7"/></g></svg>
                     <h3 data-i18n="prob.card1.title">Se quiebran</h3>
-                    <p data-i18n="prob.card1.desc">Con el granizo, en el transporte o cuando alguien se para encima. Muchas llegan rotas a la obra.</p>
+                    <p data-i18n="prob.card1.desc">El barro y el fibrocemento, con el granizo, en el transporte o cuando alguien se para encima. Muchas tejas llegan rotas a la obra.</p>
                 </div>
                 <div class="prob-item">
                     <span class="prob-num">02</span>
@@ -2686,6 +2695,12 @@
                     <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><g class="mueve mov-peso"><path class="tinta" d="M12 40l5-22h14l5 22z" style="fill:var(--c-amarillo);stroke:none"/><path d="M12 40l5-22h14l5 22z"/><path d="M19 18v-3a5 5 0 0 1 10 0v3"/><path d="M6 44h36"/></g></svg>
                     <h3 data-i18n="prob.card3.title">Pesan toneladas</h3>
                     <p data-i18n="prob.card3.desc">El barro carga cerca de 44,5 kg por m². Tu estructura tiene que ser más grande y más cara.</p>
+                </div>
+                <div class="prob-item">
+                    <span class="prob-num">04</span>
+                    <svg class="prob-ico" viewBox="0 0 48 48" aria-hidden="true"><g class="mueve mov-despega"><path class="tinta" d="M10 8h28v20L26 40H10z" style="fill:var(--c-verde);stroke:none"/><path d="M10 8h28v20L26 40H10z"/><path d="M38 28H26v12"/></g></svg>
+                    <h3 data-i18n="prob.card4.title">Se despegan</h3>
+                    <p data-i18n="prob.card4.desc">Los bordes del shingle van pegados, y ese pegante falla con los años. Con la humedad le salen lama y musgo: el musgo levanta los bordes y puede causar goteras.</p>
                 </div>
             </div>
         </div>
@@ -2802,7 +2817,7 @@
                 <article class="feat-item">
                     <svg class="feat-ico" viewBox="0 0 48 48" aria-hidden="true"><g class="mueve mov-calor"><path class="tinta" d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z" style="fill:var(--c-rojo);stroke:none"/><path d="M20 28V9a4 4 0 0 1 8 0v19a8 8 0 1 1-8 0z"/><path d="M24 17v14"/><path d="M34 12h6M34 18h4M34 24h6"/></g></svg>
                     <h3 data-i18n="feat.card2.title">Aislamiento superior</h3>
-                    <p data-i18n="feat.card2.desc">A diferencia del zinc, que convierte tu casa en un horno, nuestro polímero denso aísla mejor la temperatura y el ruido.</p>
+                    <p data-i18n="feat.card2.desc">Nuestro polímero denso ayuda a aislar tu casa de la temperatura y el ruido.</p>
                     <div class="feat-dato"><b>8 mm</b><span data-i18n="feat.d2">de polímero macizo</span></div>
                 </article>
                 <article class="feat-item">
@@ -3085,7 +3100,7 @@
     <section id="comparativa">
         <div class="container">
             <div class="section-label fade-in" style="text-align:center;" data-i18n="comp.label">¿Por qué KASTON?</div>
-            <h2 class="fade-in" style="text-align:center;" data-i18n-html="comp.title2">KASTON frente al <span class="gold">barro, el zinc, la pizarra y el fibrocemento</span></h2>
+            <h2 class="fade-in" style="text-align:center;" data-i18n-html="comp.title2">KASTON frente al <span class="gold">barro, el shingle, la pizarra y el fibrocemento</span></h2>
             <div class="section-divider fade-in" style="margin:24px auto;"></div>
             <p class="comp-sub fade-in" data-i18n="comp.sub">Datos técnicos de cada material, con sus fuentes al final del cuadro.</p>
 
@@ -3096,17 +3111,17 @@
                             <th style="text-align:left;" data-i18n="comp.th.criteria">Criterio</th>
                             <th class="kcol"><picture class="logo-modo"><source media="(prefers-color-scheme: dark)" srcset="/kaston-wordmark.png"><img class="comp-wordmark" src="kaston-wordmark-claro.png" alt="KASTON" width="96" height="26"></picture></th>
                             <th data-i18n="comp.th.clay">Teja de Barro</th>
-                            <th>Zinc</th>
+                            <th data-i18n="comp.th.shingle">Teja Shingle</th>
                             <th data-i18n="comp.th.slate">Pizarra</th>
                             <th data-i18n="comp.th.cement">Fibrocemento</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td data-i18n="comp.lifespan">Vida útil</td>
+                            <td data-i18n="comp.lifespan">Vida útil estimada</td>
                             <td class="kcol" data-i18n="comp.lifespan.k">500 años (polímero)</td>
                             <td data-i18n="comp.lifespan.clay">50+ años</td>
-                            <td data-i18n="comp.lifespan.zinc">20+ años (pintado)</td>
+                            <td data-i18n="comp.lifespan.shingle">20–30 años</td>
                             <td data-i18n="comp.lifespan.slate">75+ años</td>
                             <td data-i18n="comp.lifespan.cement">≈ 25 años</td>
                         </tr>
@@ -3114,7 +3129,7 @@
                             <td data-i18n="comp.weight">Peso</td>
                             <td class="kcol" data-i18n="comp.weight.k">12,6 kg/m²</td>
                             <td data-i18n="comp.weight.clay">≈ 44,5 kg/m²</td>
-                            <td data-i18n="comp.weight.zinc">≈ 2 kg/m²</td>
+                            <td data-i18n="comp.weight.shingle">10–15 kg/m²</td>
                             <td data-i18n="comp.weight.slate">20–40 kg/m²</td>
                             <td data-i18n="comp.weight.cement">≈ 13 kg/m²</td>
                         </tr>
@@ -3122,7 +3137,7 @@
                             <td data-i18n="comp.moisture">Absorción de agua</td>
                             <td class="kcol" data-i18n="comp.moisture.k">0%</td>
                             <td data-i18n="comp.moisture.clay">Hasta 10%</td>
-                            <td data-i18n="comp.moisture.zinc">0% (se oxida)</td>
+                            <td data-i18n="comp.moisture.shingle">Menos de 2%</td>
                             <td data-i18n="comp.moisture.slate">Hasta 0,25%</td>
                             <td data-i18n="comp.moisture.cement">Hasta 35%</td>
                         </tr>
@@ -3130,7 +3145,7 @@
                             <td data-i18n="comp.sustain">Material</td>
                             <td class="kcol" data-i18n="comp.sustain.k">Polímero recuperado</td>
                             <td data-i18n="comp.sustain.clay">Arcilla cocida a +900 °C</td>
-                            <td data-i18n="comp.sustain.zinc">Acero con capa de zinc</td>
+                            <td data-i18n="comp.sustain.shingle">Asfalto con fibra de vidrio y gránulos minerales</td>
                             <td data-i18n="comp.sustain.slate">Roca de cantera (se descarta el 75–90%)</td>
                             <td data-i18n="comp.sustain.cement">Cemento con fibras</td>
                         </tr>
@@ -3138,14 +3153,15 @@
                             <td data-i18n="comp.assembly">Sistema de ensamble</td>
                             <td class="kcol">K-LOCK</td>
                             <td data-i18n="comp.assembly.clay">Traslapo simple</td>
-                            <td data-i18n="comp.assembly.zinc">Tornillos</td>
+                            <td data-i18n="comp.assembly.shingle">Clavos y adhesivo</td>
                             <td data-i18n="comp.assembly.slate">Ganchos o clavos</td>
                             <td data-i18n="comp.assembly.cement">Tornillos o ganchos</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="comp-src fade-in" data-i18n-html="comp.src"><strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e Instituto Latinoamericano del Zinc (zinc pintado). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento) y ASTM C406 (pizarra). Desecho de pizarra: estudios de canteras. KASTON: ficha técnica KASTON.</p>
+            <p class="comp-sub comp-nota fade-in" data-i18n-html="comp.nota"><strong>La vida útil es un promedio, no una garantía.</strong> Dice cuánto suele durar un material, no cuánto va a durar tu techo: una teja quebrada o un borde despegado pueden dañarlo mucho antes.</p>
+            <p class="comp-src fade-in" data-i18n-html="comp.src"><strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro, shingle y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e InterNACHI (shingle dimensional). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento), ASTM C406 (pizarra) y EN 544:2005 (shingle). Desecho de pizarra: estudios de canteras. Despegue y musgo en el shingle: Universidad de Florida (2013) y ARMA, el gremio de fabricantes. KASTON: ficha técnica KASTON.</p>
         </div>
     </section>
 
@@ -3318,13 +3334,15 @@
                     'prob.quote': 'Todo lo que has comprado en tu vida todavía existe en la tierra.',
                     'prob.eternal': 'El plástico es casi eterno.',
                     'prob.decision': 'En KASTON decidimos que tu techo <span class="gold">también debería serlo.</span>',
-                    'prob.fragile': 'Pero las tejas de barro y fibrocemento la tienen, por una falla de diseño: <strong>son frágiles.</strong>',
+                    'prob.fragile': 'Pero las tejas de siempre la tienen, por una falla de diseño: <strong>se quiebran o se despegan.</strong>',
                     'prob.card1.title': 'Se quiebran',
-                    'prob.card1.desc': 'Con el granizo, en el transporte o cuando alguien se para encima. Muchas llegan rotas a la obra.',
+                    'prob.card1.desc': 'El barro y el fibrocemento, con el granizo, en el transporte o cuando alguien se para encima. Muchas tejas llegan rotas a la obra.',
                     'prob.card2.title': 'Absorben humedad',
                     'prob.card2.desc': 'Y detrás de la humedad llegan el moho y las goteras que dañan tu casa por dentro.',
                     'prob.card3.title': 'Pesan toneladas',
                     'prob.card3.desc': 'El barro carga cerca de 44,5 kg por m². Tu estructura tiene que ser más grande y más cara.',
+                    'prob.card4.title': 'Se despegan',
+                    'prob.card4.desc': 'Los bordes del shingle van pegados, y ese pegante falla con los años. Con la humedad le salen lama y musgo: el musgo levanta los bordes y puede causar goteras.',
                     'sol.label': 'La solución',
                     'sol.title': 'Polímero recuperado. <span class="gold">Indestructible.</span>',
                     'sol.raw.p1': 'El plástico es uno de los materiales más resistentes que existen. Irónicamente, lo usamos para cosas desechables.',
@@ -3345,7 +3363,7 @@
                     'feat.card1.title': 'Blindaje total',
                     'feat.card2.title': 'Aislamiento superior',
                     'feat.card3.title': 'Ultra liviana',
-                    'feat.card2.desc': 'A diferencia del zinc, que convierte tu casa en un horno, nuestro polímero denso aísla mejor la temperatura y el ruido.',
+                    'feat.card2.desc': 'Nuestro polímero denso ayuda a aislar tu casa de la temperatura y el ruido.',
                     'feat.d1.v': '18 años',
                     'feat.d1': 'comprobados sin una teja rota',
                     'feat.d2': 'de polímero macizo',
@@ -3379,10 +3397,10 @@
                     'sp.wind': 'Resistencia al viento',
                     'sp.wind.v': 'Hasta 225 km/h',
                     'sp.human': '<strong>Qué significa para ti:</strong> no se quiebran con el granizo, soportan que se paren encima de ellas, no se vuelan con vientos de hasta 225 km/h, no se oxidan, no absorben agua y pesan tan poco que ahorras en la estructura.',
-                    'comp.title2': 'KASTON frente al <span class="gold">barro, el zinc, la pizarra y el fibrocemento</span>',
+                    'comp.title2': 'KASTON frente al <span class="gold">barro, el shingle, la pizarra y el fibrocemento</span>',
                     'comp.weight.k': '12,6 kg/m²',
                     'comp.weight.clay': '≈ 44,5 kg/m²',
-                    'comp.weight.zinc': '≈ 2 kg/m²',
+                    'comp.weight.shingle': '10–15 kg/m²',
                     'comp.weight.slate': '20–40 kg/m²',
                     'comp.weight.cement': '≈ 13 kg/m²',
                     'inst.label': 'Instalación',
@@ -3445,34 +3463,36 @@
                     'quote.step4.desc': 'Descarga el PDF y, si quieres, agenda tu visita técnica por WhatsApp o correo. Crea una cuenta solo si deseas guardar tu proyecto.',
                     'comp.label': '¿Por qué KASTON?',
                     'comp.sub': 'Datos técnicos de cada material, con sus fuentes al final del cuadro.',
-                    'comp.src': '<strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e Instituto Latinoamericano del Zinc (zinc pintado). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento) y ASTM C406 (pizarra). Desecho de pizarra: estudios de canteras. KASTON: ficha técnica KASTON.',
+                    'comp.src': '<strong>Fuentes.</strong> Vida útil: estudio de vida útil de componentes de vivienda NAHB 2007 (barro, shingle y fibrocemento), norma ASTM C406 para pizarra de primera calidad, grado S1 (pizarra) e InterNACHI (shingle dimensional). Peso: fichas técnicas de fabricantes. Absorción de agua: normas NTC 2086 (barro), NTC 4694 (fibrocemento), ASTM C406 (pizarra) y EN 544:2005 (shingle). Desecho de pizarra: estudios de canteras. Despegue y musgo en el shingle: Universidad de Florida (2013) y ARMA, el gremio de fabricantes. KASTON: ficha técnica KASTON.',
                     'comp.title': 'Análisis <span class="gold">Competitivo</span>',
                     'comp.th.criteria': 'Criterio',
                     'comp.th.clay': 'Teja de Barro',
+                    'comp.th.shingle': 'Teja Shingle',
                     'comp.th.slate': 'Pizarra',
                     'comp.th.cement': 'Fibrocemento',
-                    'comp.lifespan': 'Vida útil',
+                    'comp.lifespan': 'Vida útil estimada',
+                    'comp.nota': '<strong>La vida útil es un promedio, no una garantía.</strong> Dice cuánto suele durar un material, no cuánto va a durar tu techo: una teja quebrada o un borde despegado pueden dañarlo mucho antes.',
                     'comp.lifespan.k': '500 años (polímero)',
                     'comp.lifespan.clay': '50+ años',
-                    'comp.lifespan.zinc': '20+ años (pintado)',
+                    'comp.lifespan.shingle': '20–30 años',
                     'comp.lifespan.slate': '75+ años',
                     'comp.lifespan.cement': '≈ 25 años',
                     'comp.weight': 'Peso',
                     'comp.moisture': 'Absorción de agua',
                     'comp.moisture.k': '0%',
                     'comp.moisture.clay': 'Hasta 10%',
-                    'comp.moisture.zinc': '0% (se oxida)',
+                    'comp.moisture.shingle': 'Menos de 2%',
                     'comp.moisture.slate': 'Hasta 0,25%',
                     'comp.moisture.cement': 'Hasta 35%',
                     'comp.sustain': 'Material',
                     'comp.sustain.k': 'Polímero recuperado',
                     'comp.sustain.clay': 'Arcilla cocida a +900 °C',
-                    'comp.sustain.zinc': 'Acero con capa de zinc',
+                    'comp.sustain.shingle': 'Asfalto con fibra de vidrio y gránulos minerales',
                     'comp.sustain.slate': 'Roca de cantera (se descarta el 75–90%)',
                     'comp.sustain.cement': 'Cemento con fibras',
                     'comp.assembly': 'Sistema de ensamble',
                     'comp.assembly.clay': 'Traslapo simple',
-                    'comp.assembly.zinc': 'Tornillos',
+                    'comp.assembly.shingle': 'Clavos y adhesivo',
                     'comp.assembly.slate': 'Ganchos o clavos',
                     'comp.assembly.cement': 'Tornillos o ganchos',
                     'cta.title': '¿Listo para Blindar <span class="gold">tu Hogar?</span>',
@@ -3534,13 +3554,15 @@
                     'prob.quote': 'Everything you\'ve ever bought still exists somewhere on Earth.',
                     'prob.eternal': 'Plastic is almost eternal.',
                     'prob.decision': 'At KASTON we decided your roof <span class="gold">should be too.</span>',
-                    'prob.fragile': 'But clay and fiber-cement tiles do, because of a design flaw: <strong>they\'re fragile.</strong>',
+                    'prob.fragile': 'But traditional roofs do, because of a design flaw: <strong>they break or come loose.</strong>',
                     'prob.card1.title': 'They break',
-                    'prob.card1.desc': 'In hail, in transport or when someone steps on them. Many arrive broken at the site.',
+                    'prob.card1.desc': 'Clay and fiber cement, in hail, in transport or when someone steps on them. Many tiles arrive broken at the site.',
                     'prob.card2.title': 'They absorb moisture',
                     'prob.card2.desc': 'And moisture brings mold and leaks that damage your home from the inside.',
                     'prob.card3.title': 'They weigh tons',
                     'prob.card3.desc': 'Clay carries about 44.5 kg per m². Your structure has to be bigger and more expensive.',
+                    'prob.card4.title': 'They come loose',
+                    'prob.card4.desc': 'Shingle edges are glued down, and that adhesive fails with age. Moisture brings algae and moss: moss lifts the edges and can cause leaks.',
                     'sol.label': 'The solution',
                     'sol.title': 'Recovered polymer. <span class="gold">Indestructible.</span>',
                     'sol.raw.p1': 'Plastic is one of the toughest materials there is. Ironically, we use it for disposable things.',
@@ -3561,7 +3583,7 @@
                     'feat.card1.title': 'Total armor',
                     'feat.card2.title': 'Superior insulation',
                     'feat.card3.title': 'Ultra light',
-                    'feat.card2.desc': 'Unlike zinc, which turns your home into an oven, our dense polymer insulates heat and noise better.',
+                    'feat.card2.desc': 'Our dense polymer helps insulate your home from heat and noise.',
                     'feat.d1.v': '18 years',
                     'feat.d1': 'proven without a single broken tile',
                     'feat.d2': 'of solid polymer',
@@ -3595,10 +3617,10 @@
                     'sp.wind': 'Wind resistance',
                     'sp.wind.v': 'Up to 225 km/h',
                     'sp.human': '<strong>What this means for you:</strong> the tiles don\'t crack under hail, they hold your weight when you stand on them, they don\'t blow off in winds up to 225 km/h, they don\'t rust, they don\'t absorb water, and they\'re so light your structure costs less.',
-                    'comp.title2': 'KASTON vs. <span class="gold">clay, zinc, slate and fiber cement</span>',
+                    'comp.title2': 'KASTON vs. <span class="gold">clay, asphalt shingle, slate and fiber cement</span>',
                     'comp.weight.k': '12.6 kg/m²',
                     'comp.weight.clay': '≈ 44.5 kg/m²',
-                    'comp.weight.zinc': '≈ 2 kg/m²',
+                    'comp.weight.shingle': '10–15 kg/m²',
                     'comp.weight.slate': '20–40 kg/m²',
                     'comp.weight.cement': '≈ 13 kg/m²',
                     'inst.label': 'Installation',
@@ -3661,34 +3683,36 @@
                     'quote.step4.desc': 'Download the PDF and, if you want, book your technical visit by WhatsApp or email. Create an account only if you want to save your project.',
                     'comp.label': 'Why KASTON?',
                     'comp.sub': 'Technical data for each material, with sources below the table.',
-                    'comp.src': '<strong>Sources.</strong> Lifespan: NAHB 2007 study of home component life expectancy (clay and fiber cement), ASTM C406 standard for first-grade roofing slate, grade S1 (slate) and the Latin American Zinc Institute (painted zinc). Weight: technical data sheets from manufacturers. Water absorption: NTC 2086 (clay), NTC 4694 (fiber cement) and ASTM C406 (slate) standards. Slate waste: quarry studies. KASTON: KASTON technical data sheet.',
+                    'comp.src': '<strong>Sources.</strong> Lifespan: NAHB 2007 study of home component life expectancy (clay, asphalt shingle and fiber cement), ASTM C406 standard for first-grade roofing slate, grade S1 (slate) and InterNACHI (architectural shingle). Weight: technical data sheets from manufacturers. Water absorption: NTC 2086 (clay), NTC 4694 (fiber cement), ASTM C406 (slate) and EN 544:2005 (asphalt shingle) standards. Slate waste: quarry studies. Loose shingles and moss: University of Florida (2013) and ARMA, the manufacturers association. KASTON: KASTON technical data sheet.',
                     'comp.title': 'Competitive <span class="gold">Analysis</span>',
                     'comp.th.criteria': 'Criteria',
                     'comp.th.clay': 'Clay Tile',
+                    'comp.th.shingle': 'Asphalt Shingle',
                     'comp.th.slate': 'Slate',
                     'comp.th.cement': 'Fiber cement',
-                    'comp.lifespan': 'Lifespan',
+                    'comp.lifespan': 'Estimated lifespan',
+                    'comp.nota': '<strong>Lifespan is an average, not a guarantee.</strong> It tells you how long a material usually lasts, not how long your roof will: one cracked tile or one lifted edge can damage it much sooner.',
                     'comp.lifespan.k': '500 years (polymer)',
                     'comp.lifespan.clay': '50+ years',
-                    'comp.lifespan.zinc': '20+ years (painted)',
+                    'comp.lifespan.shingle': '20–30 years',
                     'comp.lifespan.slate': '75+ years',
                     'comp.lifespan.cement': '≈ 25 years',
                     'comp.weight': 'Weight',
                     'comp.moisture': 'Water absorption',
                     'comp.moisture.k': '0%',
                     'comp.moisture.clay': 'Up to 10%',
-                    'comp.moisture.zinc': '0% (rusts)',
+                    'comp.moisture.shingle': 'Under 2%',
                     'comp.moisture.slate': 'Up to 0.25%',
                     'comp.moisture.cement': 'Up to 35%',
                     'comp.sustain': 'Material',
                     'comp.sustain.k': 'Recovered polymer',
                     'comp.sustain.clay': 'Clay fired at 900 °C+',
-                    'comp.sustain.zinc': 'Zinc-coated steel',
+                    'comp.sustain.shingle': 'Asphalt with fiberglass and mineral granules',
                     'comp.sustain.slate': 'Quarried rock (75–90% discarded)',
                     'comp.sustain.cement': 'Cement with fibers',
                     'comp.assembly': 'Assembly system',
                     'comp.assembly.clay': 'Simple overlap',
-                    'comp.assembly.zinc': 'Screws',
+                    'comp.assembly.shingle': 'Nails and adhesive',
                     'comp.assembly.slate': 'Hooks or nails',
                     'comp.assembly.cement': 'Screws or hooks',
                     'cta.title': 'Ready to Armor <span class="gold">Your Home?</span>',
